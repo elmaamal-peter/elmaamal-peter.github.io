@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="منصة المعمل - أ/ بيتر مجدي | كيمياء الثانوية العامة (1ث - 2ث - 3ث)">
 <meta name="twitter:description" content="منصة المعمل التعليمية للأستاذ بيتر مجدي لتدريس مادة الكيمياء لطلاب الصف الأول والثاني والثالث الثانوي - شروحات مسجلة، مذكرات، واختبارات إلكترونية.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"منصة المعمل - أ/ بيتر مجدي","description":"منصة المعمل التعليمية للأستاذ بيتر مجدي لتدريس مادة الكيمياء لطلاب الصف الأول والثاني والثالث الثانوي - شروحات مسجلة، مذكرات، واختبارات إلكترونية.","inLanguage":"ar","knowsAbout":["كيمياء الصف الأول الثانوي","كيمياء الصف الثاني الثانوي","كيمياء الصف الثالث الثانوي"]}</script>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <!-- منصة المعمل: حسابات الطلاب عبر Google Apps Script (انظر Code.gs و STUDENTS_API_URL أسفل الكود) -->
 <style>
 :root{--bg:#000000;--card:#111111;--inp:#0a0a0a;--line:#262626;--txt:#FFFFFF;--mut:#a3a3a3;--gold:#6366F1;--blue:#818CF8;--btn:#4F46E5;--btn2:#4338CA;--gold-rgb:99,102,241;--blue-rgb:129,140,248;--card-rgb:17,17,17;--err:#ff6b6b}
@@ -128,29 +128,146 @@ table.st td[dir=ltr]{text-align:right}
 .logo-btn svg,.top svg,.gc svg,.photo svg{color:var(--gold)}
 :root[data-theme=light] #bg{opacity:.35}
 :root[data-theme=light] .card,:root[data-theme=light] .unit,:root[data-theme=light] .gc{box-shadow:0 6px 24px rgba(15,23,42,.08)}
+
+/* ===================== الدفعة الثانية: الواجهة الخارجية + واجهة الطالب ===================== */
+.wrap{max-width:1120px}
+#themeBtn{display:none}
+.pubnav,.stbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px;margin-bottom:18px;border:1px solid rgba(var(--gold-rgb),.18);border-radius:16px;background:rgba(var(--card-rgb),.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);position:sticky;top:8px;z-index:20}
+.nb-right,.sb-r{display:flex;align-items:center;gap:10px}
+.sb-r{flex:1;min-width:200px}
+.nb-right .logo-btn{margin:0}.nb-right .logo-btn svg{width:46px;height:46px}
+.stbar svg{width:46px;height:46px;color:var(--gold)}
+.nb-t b{display:block;color:var(--gold);font-size:1rem;line-height:1.35}
+.nb-t small{display:block;color:var(--mut);font-size:.76rem}
+.nb-links{display:flex;gap:4px;flex-wrap:wrap}
+.nb-links a{color:var(--txt);text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px;font-size:.92rem;cursor:pointer}
+.nb-links a:hover{background:rgba(var(--gold-rgb),.14);color:var(--gold)}
+.nb-left,.sb-l{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.theme-toggle{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:1.1rem;cursor:pointer;flex:none}
+.btn.royal{background:#4F46E5;color:#fff}
+.btn.sm2{padding:9px 14px;font-size:.88rem}
+@media(max-width:860px){.nb-links{order:3;width:100%;justify-content:center}}
+@media(max-width:520px){.nb-t b{font-size:.88rem}.btn.sm2{padding:8px 10px;font-size:.8rem}}
+
+#landing{padding-bottom:64px}
+.hero2{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:8px 4px 26px}
+@media(max-width:860px){.hero2{grid-template-columns:1fr}}
+.verse{font-family:'Amiri','Cairo',serif;font-size:clamp(1.8rem,4.4vw,2.8rem);color:var(--gold);line-height:1.9;text-shadow:0 0 26px rgba(var(--gold-rgb),.35);margin-bottom:6px}
+.eq{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin:14px 0 8px;padding:14px 16px;border:1px dashed rgba(var(--gold-rgb),.5);border-radius:16px;background:rgba(var(--gold-rgb),.07);font-weight:800;font-size:clamp(1rem,2.4vw,1.25rem)}
+.eq i{font-style:normal;color:var(--gold)}
+.eq .arr{display:flex;flex-direction:column;align-items:center;color:var(--blue);font-size:.74rem;font-weight:600;min-width:120px}
+.eq .arr svg{width:100%;max-width:130px;height:14px}
+.eq .fm{color:#fff;background:#4F46E5;border-radius:10px;padding:4px 12px;direction:ltr}
+.slogan{color:var(--mut);margin:6px 0}.slogan b{color:var(--gold)}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.badges span{padding:6px 14px;border-radius:99px;border:1px solid var(--gold);color:var(--gold);font-weight:800;font-size:.85rem;background:rgba(var(--gold-rgb),.08)}
+.hero-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.hero-act .btn{flex:1 1 150px}
+.hero-vis{display:flex;flex-direction:column;align-items:center}
+.hexwrap{position:relative;width:min(340px,82vw);aspect-ratio:1}
+.benz{position:absolute;inset:0;width:100%;height:100%;color:var(--gold);animation:spin 70s linear infinite}
+.hexglow{position:absolute;top:12%;bottom:12%;left:17%;right:17%;filter:drop-shadow(0 0 18px rgba(var(--gold-rgb),.45))}
+.hexframe{width:100%;height:100%;padding:5px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(135deg,#818CF8,#4F46E5 55%,#6366F1)}
+.hexin{width:100%;height:100%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--card)}
+.photo2{width:100%;height:100%}.photo2 img{width:100%;height:100%;object-fit:cover;display:block}
+.phfb{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(160deg,rgba(var(--gold-rgb),.25),rgba(var(--gold-rgb),.05));color:var(--gold)}
+.phfb svg{width:50%;height:auto}.phfb b{font-size:.95rem}
+.gl{position:absolute;color:var(--gold);filter:drop-shadow(0 0 8px rgba(var(--gold-rgb),.5));animation:flt 5s ease-in-out infinite}
+.gl svg{width:100%;height:auto;display:block}
+.gl1{top:1%;right:3%;width:15%}.gl2{bottom:3%;left:3%;width:14%;animation-delay:-1.5s}.gl3{top:12%;left:0;width:12%;animation-delay:-3s}.gl4{bottom:9%;right:0;width:13%;animation-delay:-2s}
+@keyframes flt{50%{transform:translateY(-8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.idcard{margin-top:-4px;text-align:center;padding:12px 22px;border-radius:16px;border:1px solid rgba(var(--gold-rgb),.35);background:rgba(var(--card-rgb),.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 28px rgba(0,0,0,.25)}
+.idcard b{display:block;color:var(--gold);font-size:1.1rem}.idcard span{color:var(--mut);font-size:.9rem}
+.sec-t{text-align:center;color:var(--gold);margin:8px 0 4px;scroll-margin-top:90px}
+#gradeBadges{scroll-margin-top:90px}
+.eqbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#4F46E5;color:#fff;overflow:hidden;padding:11px 0;font-weight:800;direction:ltr;box-shadow:0 -4px 18px rgba(0,0,0,.3)}
+.eqtrack{display:flex;width:max-content;animation:eqm 45s linear infinite}
+.eqtrack span{white-space:nowrap;padding:0 22px}
+@keyframes eqm{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.benz,.gl,.eqtrack{animation:none}}
+
+.av{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#4F46E5;color:#fff;font-weight:800;font-size:.85rem;flex:none}
+.av.big{width:84px;height:84px;font-size:2.3rem}
+.welcome{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,#4F46E5,#6366F1);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:14px;font-weight:800;box-shadow:0 8px 24px rgba(79,70,229,.35);animation:wIn .5s ease}
+.welcome button{background:rgba(255,255,255,.22);border:0;color:#fff;width:34px;height:34px;border-radius:50%;font-size:1rem;cursor:pointer;flex:none}
+@keyframes wIn{from{opacity:0;transform:translateY(-10px)}}
+.pgbox{background:rgba(var(--card-rgb),.72);border:1px solid rgba(var(--gold-rgb),.18);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.pgbox b{color:var(--gold)}
+.pg-bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+#pgFill{height:100%;width:0;background:linear-gradient(90deg,#4F46E5,#818CF8);border-radius:99px;transition:width .4s}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.lrow .lt{margin:0}
+.dn{flex:none;padding:5px 10px;border-radius:99px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
+.dn.on{background:#22c55e;border-color:#22c55e;color:#000}
+.fab{position:fixed;bottom:20px;right:20px;z-index:60;background:#4F46E5;color:#fff;border:0;border-radius:99px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(79,70,229,.5)}
+.chatp{position:fixed;bottom:80px;right:20px;z-index:60;width:min(340px,calc(100vw - 40px));background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 12px 36px rgba(0,0,0,.45)}
+.chat-h{display:flex;justify-content:space-between;align-items:center;color:var(--gold)}
+.chat-h button{background:none;border:0;color:var(--txt);font-size:1.1rem;cursor:pointer}
+#chatTx,#grEx{width:100%}
+#chatTx{margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--txt);font:inherit;resize:vertical}
+.acc-h{display:flex;align-items:center;gap:16px;margin-bottom:6px}.acc-h h2{color:var(--gold);font-size:1.25rem}.acc-h div div{color:var(--mut);font-size:.9rem}
+.acc-l{margin:14px 0}.acc-l div{display:flex;justify-content:space-between;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line)}.acc-l span{color:var(--mut)}.acc-l b{font-weight:800}.acc-l b.ok{color:#22c55e}
+table.rs{width:100%;border-collapse:collapse;font-size:.92rem}
+table.rs th{color:var(--gold);text-align:right;padding:10px 8px;border-bottom:1px solid var(--gold);white-space:nowrap}
+table.rs td{padding:10px 8px;border-bottom:1px solid var(--line)}
+.gr-b{display:inline-block;padding:2px 10px;border-radius:99px;background:rgba(var(--gold-rgb),.15);color:var(--gold);font-weight:800;font-size:.82rem}
 </style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
-<button id="themeBtn" type="button"></button>
 <div class="wrap">
 
 <!-- ========== الشعار ========== -->
-<div id="brand">
-  <button class="logo-btn" id="logoBtn" aria-label="شعار المنصة"></button>
-  <h1>منصة المعمل</h1>
-  <div class="sub">أ/ بيتر مجدي · كيمياء الثانوية العامة</div>
-</div>
+<header id="brand" class="pubnav">
+  <div class="nb-right">
+    <button class="logo-btn" id="logoBtn" aria-label="شعار المنصة"></button>
+    <div class="nb-t"><b>منصة المعمل - دكتور بيتر مجدي</b><small>صانع المنصة: أحمد محمد أحمد</small></div>
+  </div>
+  <nav class="nb-links" aria-label="التنقل">
+    <a href="#coursesSec" data-go="coursesSec">الكورسات</a>
+    <a href="#gradeBadges" data-go="gradeBadges">الصفوف الدراسية</a>
+    <a id="navSupport" target="_blank" rel="noopener">الدعم الفني</a>
+  </nav>
+  <div class="nb-left">
+    <button class="theme-toggle" type="button"></button>
+    <button class="btn ghost sm2" id="navLogin" type="button">تسجيل الدخول</button>
+    <button class="btn royal sm2" id="navSignup" type="button">إنشاء حساب</button>
+  </div>
+</header>
 
 <!-- ========== الصفحة الرئيسية ========== -->
 <section id="landing" class="hidden">
-  <div class="card hero">
-    <div class="photo" id="tPhoto"></div>
-    <h2>أ/ بيتر مجدي</h2>
-    <p class="bio" id="tBio"></p>
+  <div class="hero2">
+    <div class="hero-txt">
+      <div class="verse">﴿وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ﴾</div>
+      <div class="eq" aria-label="طالب + دكتور بيتر مجدي يساوي Full Mark">
+        <span>طالب</span><i>+</i><span>دكتور بيتر مجدي</span>
+        <span class="arr"><em style="font-style:normal">(مذاكرة + متابعة)</em><svg viewBox="0 0 120 14" aria-hidden="true"><line x1="118" y1="7" x2="10" y2="7" stroke="currentColor" stroke-width="2.2"/><polygon points="0,7 12,1.5 12,12.5" fill="currentColor"/></svg></span>
+        <b class="fm">Full Mark</b>
+      </div>
+      <p class="slogan">معادلة موزونة ومجربة — <b>#معاك_لحد_الدرجة_النهائية</b></p>
+      <div class="badges" id="gradeBadges"><span>1 ثانوي عام</span><span>2 ثانوي عام</span><span>3 ثانوي عام</span></div>
+      <div class="hero-act">
+        <a class="btn green" id="heroWa" target="_blank" rel="noopener">واتساب 📲</a>
+        <a class="btn ghost" id="heroCall">اتصال 📞</a>
+        <button class="btn" id="enterBtn" type="button">دخول المنصة / تسجيل طالب جديد</button>
+      </div>
+    </div>
+    <div class="hero-vis">
+      <div class="hexwrap">
+        <svg class="benz" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 91.6,26 91.6,74 50,98 8.4,74 8.4,26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" opacity=".7"/><g stroke="currentColor" stroke-width="1.6" opacity=".7"><line x1="50" y1="9" x2="85.5" y2="29.5"/><line x1="85.5" y1="70.5" x2="50" y2="91"/><line x1="14.5" y1="70.5" x2="14.5" y2="29.5"/></g></svg>
+        <div class="hexglow"><div class="hexframe"><div class="hexin"><div class="photo2" id="tPhoto"></div></div></div></div>
+        <span class="gl gl1" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4h10M21 4v12L8 40a3 3 0 0 0 3 5h26a3 3 0 0 0 3-5L27 16V4"/><path d="M13 33h22"/></svg></span>
+        <span class="gl gl2" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6h26M14 6v32a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V6"/><path d="M14 24h20"/></svg></span>
+        <span class="gl gl3" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4h14M20 4v33a4 4 0 0 0 8 0V4"/><path d="M20 26h8"/></svg></span>
+        <span class="gl gl4" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4h10M21 4v12L8 40a3 3 0 0 0 3 5h26a3 3 0 0 0 3-5L27 16V4"/><path d="M13 33h22"/></svg></span>
+      </div>
+      <div class="idcard"><b>دكتور بيتر مجدي</b><span>معاك لحد باب الكلية</span></div>
+    </div>
   </div>
+  <h2 class="sec-t" id="coursesSec">الكورسات</h2>
+  <p class="bio note" id="tBio" style="max-width:60ch;margin:0 auto"></p>
   <div class="grid g3" id="gradeCards"></div>
-  <button class="btn big" id="enterBtn" type="button">دخول المنصة / تسجيل طالب جديد</button>
+  <div class="eqbar" aria-label="معادلات كيميائية موزونة"><div class="eqtrack"><span>2CO + O₂ → 2CO₂</span><span>2H₂ + O₂ → 2H₂O</span><span>CH₄ + 2O₂ → CO₂ + 2H₂O</span><span>NaOH + HCl → NaCl + H₂O</span><span>N₂ + 3H₂ ⇌ 2NH₃</span><span>2CO + O₂ → 2CO₂</span><span>2H₂ + O₂ → 2H₂O</span><span>CH₄ + 2O₂ → CO₂ + 2H₂O</span><span>NaOH + HCl → NaCl + H₂O</span><span>N₂ + 3H₂ ⇌ 2NH₃</span><span>2CO + O₂ → 2CO₂</span><span>2H₂ + O₂ → 2H₂O</span><span>CH₄ + 2O₂ → CO₂ + 2H₂O</span><span>NaOH + HCl → NaCl + H₂O</span><span>N₂ + 3H₂ ⇌ 2NH₃</span><span>2CO + O₂ → 2CO₂</span><span>2H₂ + O₂ → 2H₂O</span><span>CH₄ + 2O₂ → CO₂ + 2H₂O</span><span>NaOH + HCl → NaCl + H₂O</span><span>N₂ + 3H₂ ⇌ 2NH₃</span></div></div>
 </section>
 
 <!-- ========== 1) التسجيل ========== -->
@@ -202,14 +319,55 @@ table.st td[dir=ltr]{text-align:right}
 </section>
 
 <!-- ========== 4) صفحة الصف ========== -->
-<section id="classScreen" class="hidden">
-  <div class="top">
+<header id="stTop" class="stbar hidden">
+  <div class="sb-r">
     <div id="gradeLogo"></div>
-    <div class="who"><b id="stName"></b><span id="stGrade"></span></div>
-    <button class="btn ghost" id="logoutBtn" type="button">تسجيل الخروج</button>
+    <div class="nb-t"><b>منصة المعمل</b><small>صانع المنصة: أحمد محمد أحمد</small></div>
+    <div class="who hidden"><b id="stName"></b><span id="stGrade"></span></div>
   </div>
+  <div class="sb-l">
+    <button class="btn ghost sm2" id="accBtn" type="button"><span class="av" id="avTop"></span> حسابي 👤</button>
+    <button class="btn ghost sm2" id="resBtn" type="button">نتائج الامتحانات 📝</button>
+    <button class="theme-toggle" type="button"></button>
+  </div>
+</header>
+<section id="classScreen" class="hidden">
+  <div id="welcome" class="welcome hidden" role="status"><span id="wlcTxt"></span><button id="wlcX" type="button" aria-label="إغلاق الرسالة">✕</button></div>
+  <div class="pgbox"><b id="pgTxt"></b><div class="pg-bar" id="pgBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="pgFill"></div></div></div>
   <p class="note hidden" id="saveWarn" style="color:var(--err)">تنبيه: متصفحك لا يسمح بحفظ الدخول (ربما وضع التصفح الخفي)، وقد تحتاج لإدخال كود التفعيل في كل زيارة.</p>
   <div class="grid" id="units"></div>
+  <button class="fab" id="chatFab" type="button">اسأل المساعد 💬</button>
+  <div class="chatp hidden" id="chatPanel" role="dialog" aria-label="اسأل المساعد">
+    <div class="chat-h"><b>اسأل المساعد 💬</b><button id="chatX" type="button" aria-label="إغلاق">✕</button></div>
+    <p class="note" style="text-align:right">اكتب استفسارك وسيصل للمستر على واتساب مع اسمك وصفك تلقائيًا.</p>
+    <textarea id="chatTx" rows="4" maxlength="600" placeholder="اكتب سؤالك هنا..."></textarea>
+    <div class="err" id="chatErr"></div>
+    <button class="btn full" id="chatSend" type="button">إرسال عبر واتساب 📲</button>
+  </div>
+</section>
+
+<!-- ========== صفحة حسابي ========== -->
+<section id="accScreen" class="hidden">
+  <div class="card" style="max-width:640px">
+    <div class="acc-h"><div class="av big" id="avBig"></div><div><h2 id="accName"></h2><div id="accMail" dir="ltr" style="text-align:right"></div></div></div>
+    <div class="acc-l">
+      <div><span>الصف الدراسي</span><b id="accGrade"></b></div>
+      <div><span>رقم الطالب</span><b id="accPhone" dir="ltr"></b></div>
+      <div><span>رقم ولي الأمر</span><b id="accParent" dir="ltr"></b></div>
+      <div><span>حالة الاشتراك</span><b class="ok">مُفعّل ✓</b></div>
+    </div>
+    <div class="row"><button class="btn ghost" id="accBack" type="button">← العودة للأبواب</button><button class="btn" id="logoutBtn" type="button">تسجيل الخروج</button></div>
+  </div>
+</section>
+
+<!-- ========== صفحة نتائج الامتحانات ========== -->
+<section id="resScreen" class="hidden">
+  <div class="card" style="max-width:760px">
+    <h2 style="color:var(--gold);text-align:center">نتائج الامتحانات 📝</h2>
+    <p class="note" id="resNote"></p>
+    <div class="tbl-w"><table class="rs"><thead><tr><th>اسم الامتحان</th><th>الدرجة</th><th>التقدير</th><th>تاريخ الأداء</th></tr></thead><tbody id="resBody"></tbody></table></div>
+    <div class="row"><button class="btn ghost" id="resBack" type="button">← العودة للأبواب</button><button class="btn" id="resRef" type="button">🔄 تحديث</button></div>
+  </div>
 </section>
 </div>
 
@@ -235,7 +393,7 @@ table.st td[dir=ltr]{text-align:right}
       <button class="btn full" id="tEnter" type="button">دخول</button>
     </div>
     <div id="tTool" class="hidden">
-      <div class="tabs"><button class="btn" id="tbStu" type="button">سجل الطلاب</button><button class="btn ghost" id="tbCnt" type="button">إدارة الحصص والمحتوى</button></div>
+      <div class="tabs"><button class="btn" id="tbStu" type="button">سجل الطلاب</button><button class="btn ghost" id="tbCnt" type="button">إدارة الحصص والمحتوى</button><button class="btn ghost" id="tbGr" type="button">الدرجات</button></div>
       <div id="tabCnt" class="hidden">
         <label for="edGrade">الصف الدراسي</label>
         <select id="edGrade"><option value="1">الصف الأول الثانوي (1ث)</option><option value="2">الصف الثاني الثانوي (2ث)</option><option value="3">الصف الثالث الثانوي (3ث)</option></select>
@@ -245,6 +403,15 @@ table.st td[dir=ltr]{text-align:right}
         <p class="note" id="saveMsg" style="color:#22c55e;font-weight:800"></p>
         <textarea id="exOut" class="hidden" readonly></textarea>
         <p class="note" id="exNote"></p>
+      </div>
+      <div id="tabGr" class="hidden">
+        <label for="grQ">بحث عن الطالب</label><input id="grQ" placeholder="اسم، رقم، أو كود...">
+        <label for="grSt">الطالب</label><select id="grSt" size="5"></select>
+        <label for="grEx">اسم الامتحان</label><input id="grEx" placeholder="مثال: اختبار الحصة الأولى - الباب الأول">
+        <div class="row"><div style="flex:1;min-width:110px"><label for="grSc">الدرجة</label><input id="grSc" inputmode="decimal"></div><div style="flex:1;min-width:110px"><label for="grMx">من</label><input id="grMx" value="100" inputmode="decimal"></div><div style="flex:1;min-width:150px"><label for="grDt">التاريخ</label><input id="grDt" type="date"></div></div>
+        <div class="err" id="grErr"></div>
+        <button class="btn full" id="grAdd" type="button">إضافة الدرجة للجدول</button>
+        <p class="note" id="grMsg"></p>
       </div>
       <div id="tabStu" class="hidden">
         <div class="row"><button class="btn" id="stRefresh" type="button">🔄 تحديث القائمة</button><button class="btn blue" id="stExport" type="button">تصدير السجل (Excel / CSV)</button></div>
@@ -325,7 +492,7 @@ const logoSVG=(txt,size)=>`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2
 
 
 /* ===================== العرض ===================== */
-function show(id){["landing","regScreen","waitScreen","classScreen"].forEach(s=>$(s).classList.toggle("hidden",s!==id));$("brand").classList.toggle("hidden",id==="classScreen")}
+function show(id){["landing","regScreen","waitScreen","classScreen","accScreen","resScreen"].forEach(s=>$(s).classList.toggle("hidden",s!==id));const st=["classScreen","accScreen","resScreen"].includes(id);$("brand").classList.toggle("hidden",st);$("stTop").classList.toggle("hidden",!st)}
 function route(){
   const s=store.get(K_SESS);
   if(s&&s.code&&DATA[s.grade]){openClass(s);verifySession(s)}else show("landing");
@@ -375,7 +542,7 @@ $("copyBtn").onclick=async()=>{const ok=await copyTxt($("myCode").textContent);$
 function saveSession(st){
   const s={name:st.name,phone:st.phone,parent:st.parent,mail:st.mail,grade:String(st.grade),code:st.code};
   store.set(K_SESS,s);store.set("lab_has_acct",1);const ok=!!store.get(K_SESS);
-  openClass(s);$("saveWarn").classList.toggle("hidden",ok);$("l_pass").value="";
+  openClass(s);showWelcome();$("saveWarn").classList.toggle("hidden",ok);$("l_pass").value="";
 }
 async function doLogin(){
   const id=$("l_id").value.trim(),pw=$("l_pass").value;
@@ -406,15 +573,15 @@ const okL=v=>!!v&&v!=="#";
 const sEsc=v=>String(v==null?"":v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 let CUR=null;
 function openClass(r){
-  CUR=r;const g=DATA[r.grade];
+  CUR=r;const g=DATA[r.grade];const ds=doneSet();
   $("gradeLogo").innerHTML=logoSVG(g.short);
   $("stName").textContent=r.name;$("stGrade").textContent=g.name;
   const lnk=(h,t)=>okL(h)?`<a class="btn ghost" href="${sEsc(h)}" target="_blank" rel="noopener">${t}</a>`:`<button class="btn ghost" type="button" disabled>${t}</button>`;
   $("units").innerHTML=g.units.map((u,i)=>`<article class="unit"><button class="uhead" type="button" aria-expanded="false" data-tg><span><small>${bLabel(i)}</small><b>${sEsc(u.t)}</b></span><span class="chev" aria-hidden="true">⌄</span></button>
-   <div class="lessons"><div class="lin">${u.lessons.length?u.lessons.map((l,j)=>`<div class="les"><small>${lLabel(j)}</small><span class="lt">${sEsc(l.t)}</span><div class="lacts">
+   <div class="lessons"><div class="lin">${u.lessons.length?u.lessons.map((l,j)=>`<div class="les"><small>${lLabel(j)}</small><div class="lrow"><span class="lt">${sEsc(l.t)}</span><button class="dn${ds.has(dkey(u,l))?" on":""}" type="button" data-d="${i}-${j}" aria-pressed="${ds.has(dkey(u,l))}">تمت المذاكرة ✓</button></div><div class="lacts">
      ${l.video?`<button class="btn blue" type="button" data-v="${i}-${j}">▶ مشاهدة فيديو الحصة</button>`:`<button class="btn blue" type="button" disabled>▶ الفيديو قريبًا</button>`}
      ${lnk(l.pdf,"⬇ تحميل مذكرة الحصة PDF")}${lnk(l.quiz,"✎ حل اختبار الحصة")}</div></div>`).join(""):'<div class="empty">لا توجد حصص في هذا الباب بعد.</div>'}</div></div></article>`).join("")||'<p class="note">لا يوجد محتوى لهذا الصف بعد.</p>';
-  show("classScreen");
+  setTop();updProgress();show("classScreen");
 }
 $("units").addEventListener("click",e=>{
   const h=e.target.closest("[data-tg]");
@@ -483,7 +650,7 @@ document.addEventListener("dragstart",e=>e.preventDefault());
 
 /* ===================== الصفحة الرئيسية ===================== */
 function renderLanding(){
-  $("tPhoto").classList.toggle("has",!!TEACHER_PHOTO);$("tPhoto").innerHTML=TEACHER_PHOTO?`<img src="${TEACHER_PHOTO}" alt="أ/ بيتر مجدي" onerror="this.remove()">`:logoSVG("المعمل");
+  $("tPhoto").innerHTML=`<img src="${TEACHER_PHOTO||"peter.png"}" alt="د/ بيتر مجدي" onerror="this.outerHTML='<div class=phfb>'+logoSVG('المعمل')+'<b>د/ بيتر مجدي</b></div>'">`;
   $("tBio").textContent=TEACHER_BIO;
   $("gradeCards").innerHTML=[1,2,3].map(g=>`<div class="gc">${logoSVG(DATA[g].short)}<b>${DATA[g].name}</b><span>${DATA[g].units.length} أبواب · ${DATA[g].units.reduce((n,u)=>n+u.lessons.length,0)} حصة</span></div>`).join("");
 }
@@ -494,7 +661,7 @@ let taps=0,tapT=null;
 $("logoBtn").onclick=()=>{taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;$("tModal").classList.remove("hidden");$("tPass").focus()}};
 $("tEnter").onclick=async()=>{const er=await adminAuth($("tPass").value);if(er){$("tErr").textContent=er;return}$("tErr").textContent="";openAdmin()};
 $("tPass").addEventListener("keydown",e=>{if(e.key==="Enter")$("tEnter").click()});
-function tab(n){[["cnt","tabCnt","tbCnt"],["stu","tabStu","tbStu"]].forEach(([k,p,b])=>{$(p).classList.toggle("hidden",n!==k);$(b).classList.toggle("ghost",n!==k)});if(n==="stu")loadStudents()}
+function tab(n){[["cnt","tabCnt","tbCnt"],["stu","tabStu","tbStu"],["gr","tabGr","tbGr"]].forEach(([k,p,b])=>{$(p).classList.toggle("hidden",n!==k);$(b).classList.toggle("ghost",n!==k)});if(n==="stu")loadStudents();if(n==="gr"){if(!$("grDt").value)$("grDt").value=new Date().toISOString().slice(0,10);loadStudents().then(fillGrSel)}}
 $("tbCnt").onclick=()=>tab("cnt");$("tbStu").onclick=()=>tab("stu");
 const closeAdmin=()=>{$("tModal").classList.add("hidden");$("tLogin").classList.remove("hidden");$("tTool").classList.add("hidden");$("tPass").value="";$("tErr").textContent="";$("exOut").classList.add("hidden");$("exNote").textContent="";$("saveMsg").textContent="";$("stSearch").value="";$("pwPanel").classList.add("hidden");$("csvOut").classList.add("hidden");$("csvNote").textContent="";ADMIN_PASS="";tab("cnt")};
 $("tClose").onclick=closeAdmin;$("tCloseTop").onclick=closeAdmin;
@@ -597,9 +764,100 @@ $("stExport").onclick=()=>{
 };
 
 /* ===================== الوضع الليلي / النهاري ===================== */
-(function(){const b=$("themeBtn"),r=document.documentElement;
-  const apply=t=>{r.dataset.theme=t;b.textContent=t==="dark"?"☀️":"🌙";b.setAttribute("aria-label",t==="dark"?"الوضع النهاري":"الوضع الليلي");try{localStorage.setItem("lab_theme",t)}catch(e){}};
-  apply(r.dataset.theme==="light"?"light":"dark");b.onclick=()=>apply(r.dataset.theme==="dark"?"light":"dark")})();
+(function(){const bs=[...document.querySelectorAll(".theme-toggle")],r=document.documentElement;
+  const apply=t=>{r.dataset.theme=t;bs.forEach(b=>{b.textContent=t==="dark"?"☀️":"🌙";b.setAttribute("aria-label",t==="dark"?"الوضع النهاري":"الوضع الليلي")});try{localStorage.setItem("lab_theme",t)}catch(e){}};
+  apply(r.dataset.theme==="light"?"light":"dark");bs.forEach(b=>b.onclick=()=>apply(r.dataset.theme==="dark"?"light":"dark"))})();
+
+/* ===================== الدفعة الثانية: الواجهة الخارجية وواجهة الطالب ===================== */
+const initial=n=>(String(n||"").trim()[0]||"؟");
+const dkey=(u,l)=>u.t+"‖"+l.t;
+const dStore=()=>"lab_done_"+(CUR&&CUR.code);
+function doneSet(){const a=store.get(dStore());return new Set(Array.isArray(a)?a:[])}
+function updProgress(){
+  if(!CUR||!DATA[CUR.grade])return;
+  const ds=doneSet();let tot=0,dn=0;
+  DATA[CUR.grade].units.forEach(u=>u.lessons.forEach(l=>{tot++;if(ds.has(dkey(u,l)))dn++}));
+  const p=tot?Math.round(dn*100/tot):0;
+  $("pgTxt").textContent=`أنجزت ${dn} من ${tot} حصة — ${p}%`;
+  $("pgFill").style.width=p+"%";$("pgBar").setAttribute("aria-valuenow",p);
+}
+function setTop(){$("avTop").textContent=initial(CUR&&CUR.name)}
+$("units").addEventListener("click",e=>{
+  const b=e.target.closest("[data-d]");if(!b||!CUR)return;
+  const [i,j]=b.dataset.d.split("-").map(Number);const u=DATA[CUR.grade].units[i],l=u&&u.lessons[j];if(!l)return;
+  const ds=doneSet(),k=dkey(u,l);if(ds.has(k))ds.delete(k);else ds.add(k);
+  store.set(dStore(),[...ds]);const on=ds.has(k);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);updProgress();
+});
+
+/* رسالة الترحيب */
+function showWelcome(){if(!CUR)return;$("wlcTxt").textContent=`أهلاً بك يا ${CUR.name} في منصة دكتور بيتر 👋`;$("welcome").classList.remove("hidden")}
+$("wlcX").onclick=()=>$("welcome").classList.add("hidden");
+
+/* المساعد (واتساب) */
+const chatOpen=o=>{$("chatPanel").classList.toggle("hidden",!o);if(o)$("chatTx").focus()};
+$("chatFab").onclick=()=>chatOpen($("chatPanel").classList.contains("hidden"));
+$("chatX").onclick=()=>chatOpen(false);
+$("chatSend").onclick=()=>{
+  const t=$("chatTx").value.trim();if(!t){$("chatErr").textContent="اكتب استفسارك أولًا";return}
+  $("chatErr").textContent="";const g=DATA[CUR.grade];
+  window.open(waLink(`استفسار من الطالب: ${CUR.name}\nالصف: ${g?g.name:""}\n\n${t}`),"_blank","noopener");
+  $("chatTx").value="";chatOpen(false);
+};
+$("logoutBtn").addEventListener("click",()=>{$("welcome").classList.add("hidden");chatOpen(false)});
+
+/* حسابي */
+function openAcc(){
+  if(!CUR)return;const g=DATA[CUR.grade];
+  $("avBig").textContent=initial(CUR.name);$("accName").textContent=CUR.name;$("accMail").textContent=CUR.mail||"—";
+  $("accGrade").textContent=g?g.name:"—";$("accPhone").textContent=CUR.phone||"—";$("accParent").textContent=CUR.parent||"—";
+  show("accScreen");scrollTo(0,0);
+}
+$("accBtn").onclick=openAcc;$("accBack").onclick=()=>show("classScreen");$("resBack").onclick=()=>show("classScreen");
+
+/* نتائج الامتحانات (ورقة «الدرجات» عبر STUDENTS_API_URL) */
+const gradeLabel=(s,m)=>{const p=m>0?s*100/m:NaN;if(isNaN(p))return"—";return p>=90?"ممتاز":p>=80?"جيد جدًا":p>=65?"جيد":p>=50?"مقبول":"ضعيف"};
+async function openRes(){
+  if(!CUR)return;show("resScreen");scrollTo(0,0);
+  const body=$("resBody"),note=$("resNote");body.innerHTML="";note.textContent="جارٍ تحميل الدرجات...";
+  if(!STUDENTS_API_URL){note.textContent=noApi;return}
+  const r=await api("grades",{code:CUR.code});
+  if(!r.ok){note.textContent=r.error==="network"?"تعذّر الاتصال بالخادم، حاول مرة أخرى":"تعذّر تحميل الدرجات حاليًا.";return}
+  const g=Array.isArray(r.grades)?r.grades:[];
+  note.textContent=g.length?`عدد الامتحانات: ${g.length}`:"لا توجد درجات مسجلة لك حتى الآن.";
+  body.innerHTML=g.map(x=>{const mx=x.max||100,s=parseFloat(toLatin(String(x.score))),m=parseFloat(toLatin(String(mx)));
+    return `<tr><td>${esc(x.exam)}</td><td dir="ltr" style="text-align:right">${esc(x.score)} / ${esc(mx)}</td><td><span class="gr-b">${gradeLabel(s,m)}</span></td><td>${esc(x.date)}</td></tr>`}).join("");
+}
+$("resBtn").onclick=openRes;$("resRef").onclick=openRes;
+
+/* لوحة المعلم: إضافة درجة */
+function fillGrSel(){
+  const q=norm($("grQ").value.trim()),sel=$("grSt"),keep=sel.value;
+  sel.innerHTML=ST.filter(r=>!q||norm([r.name,r.phone,r.code].join(" ")).includes(q)).map(r=>`<option value="${esc(r.code)}">${esc(r.name)} — ${esc(gShort(r.grade))}</option>`).join("");
+  if(keep&&[...sel.options].some(o=>o.value===keep))sel.value=keep;
+}
+$("grQ").addEventListener("input",fillGrSel);$("tbGr").onclick=()=>tab("gr");
+$("grAdd").onclick=async()=>{
+  const code=$("grSt").value,exam=$("grEx").value.trim(),score=toLatin($("grSc").value.trim()),max=toLatin($("grMx").value.trim()||"100"),date=$("grDt").value;
+  const sc=parseFloat(score),mx=parseFloat(max),err=$("grErr"),msg=$("grMsg");msg.textContent="";
+  if(!code)return void(err.textContent="اختر الطالب أولًا");
+  if(!exam)return void(err.textContent="اكتب اسم الامتحان");
+  if(isNaN(sc)||sc<0)return void(err.textContent="اكتب الدرجة بشكل صحيح");
+  if(isNaN(mx)||mx<=0||sc>mx)return void(err.textContent="الدرجة النهائية غير صحيحة (يجب ألا تقل عن الدرجة)");
+  err.textContent="";const st=ST.find(x=>x.code===code);$("grAdd").disabled=true;
+  const r=await api("addGrade",{adminPass:ADMIN_PASS,code,name:st?st.name:"",exam,score:sc,max:mx,date});
+  $("grAdd").disabled=false;
+  if(r.ok){$("grEx").value="";$("grSc").value="";msg.style.color="#22c55e";msg.textContent="تمت إضافة الدرجة ✓"}
+  else{msg.style.color="var(--err)";msg.textContent=r.error==="network"?"تعذّر الاتصال بالخادم":"تعذّر الحفظ — تأكد من إضافة كود الدرجات إلى Code.gs ونشر نسخة جديدة"}
+};
+
+/* الشريط العلوي للزائر */
+function goSec(id){show("landing");setTimeout(()=>{const el=$(id);if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})},40)}
+document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();goSec(a.dataset.go)}));
+$("navLogin").onclick=()=>{if(store.get(K_SESS)){route();return}authTab("login");show("regScreen")};
+$("navSignup").onclick=()=>{if(store.get(K_SESS)){route();return}authTab("signup");show("regScreen")};
+$("navSupport").href=waLink("السلام عليكم، أحتاج دعمًا فنيًا في منصة المعمل");
+$("heroWa").href=waLink("السلام عليكم، أريد الاستفسار عن منصة المعمل");
+$("heroCall").href="tel:"+TEACHER_PHONE;
 
 /* ===================== قراءة الحصص من Google Sheets ===================== */
 function parseCSV(t){const rows=[];let r=[],c="",q=false;t=t.replace(/^\ufeff/,"");
