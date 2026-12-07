@@ -1155,6 +1155,98 @@ loadSheet();
 })();
 </script>
 </body>
+<!-- بداية قائمة اختيار الطلاب في لوحة الشرف -->
+<script>
+(function() {
+  let cachedStudents = [];
+
+  async function fetchStudentsForHonor() {
+    if (typeof STUDENTS_API_URL === 'undefined' || !STUDENTS_API_URL) return;
+    try {
+      const adminPass = (typeof TEACHER_PASS !== 'undefined' && TEACHER_PASS) ? TEACHER_PASS : '01009069893asdfghjkl';
+      const res = await fetch(STUDENTS_API_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'list', adminPass: adminPass })
+      });
+      const data = await res.json();
+      if (data && data.ok && Array.isArray(data.students)) {
+        cachedStudents = data.students;
+      }
+    } catch(e) {}
+  }
+
+  function injectHonorStudentDropdown() {
+    const honorBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('إضافة للوحة الشرف'));
+    if (!honorBtn) return;
+
+    const modalContainer = honorBtn.closest('div');
+    if (!modalContainer || modalContainer.querySelector('#honorStudentSelect')) return;
+
+    const inputs = modalContainer.querySelectorAll('input[type="text"], input:not([type])');
+    if (!inputs.length) return;
+    const nameInput = inputs[0];
+
+    const wrapper = document.createElement('div');
+    wrapper.style.cssText = 'margin-bottom: 10px;';
+
+    const select = document.createElement('select');
+    select.id = 'honorStudentSelect';
+    select.style.cssText = 'width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #4F46E5; background: rgba(79,70,229,0.12); color: inherit; font-family: inherit; font-size: 14px; cursor: pointer; outline: none;';
+
+    function fillOptions() {
+      const currentVal = select.value;
+      select.innerHTML = '<option value="">-- اختر طالبًا من طلاب المنصة (أو اكتب اسمه بالأسفل) --</option>';
+      const seen = new Set();
+
+      cachedStudents.forEach(st => {
+        if (st.name && !seen.has(st.name)) {
+          seen.add(st.name);
+          const opt = document.createElement('option');
+          opt.value = st.name;
+          opt.textContent = `${st.name} ${st.grade ? '(' + st.grade + ')' : ''}`;
+          opt.style.color = '#000';
+          select.appendChild(opt);
+        }
+      });
+
+      document.querySelectorAll('table tr td:first-child').forEach(td => {
+        const txt = td.textContent.trim();
+        if (txt && txt.length > 2 && !seen.has(txt) && !txt.includes('الاسم')) {
+          seen.add(txt);
+          const opt = document.createElement('option');
+          opt.value = txt;
+          opt.textContent = txt;
+          opt.style.color = '#000';
+          select.appendChild(opt);
+        }
+      });
+
+      if (currentVal) select.value = currentVal;
+    }
+
+    fillOptions();
+    if (!cachedStudents.length) {
+      fetchStudentsForHonor().then(fillOptions);
+    }
+
+    select.addEventListener('change', function() {
+      if (this.value) {
+        nameInput.value = this.value;
+        nameInput.dispatchEvent(new Event('input', { bubbles: true }));
+        nameInput.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+
+    wrapper.appendChild(select);
+    nameInput.parentElement.insertBefore(wrapper, nameInput);
+  }
+
+  fetchStudentsForHonor();
+  setInterval(injectHonorStudentDropdown, 600);
+})();
+</script>
+<!-- نهاية قائمة اختيار الطلاب في لوحة الشرف -->
+
 <style>
   html.dark, body.dark, [data-theme="dark"], .dark-mode, .dark {
     --bg: #141236 !important;
