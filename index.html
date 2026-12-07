@@ -250,6 +250,8 @@ body.guarded iframe{visibility:hidden}
 .hc{position:relative;width:84px;height:84px;margin:0 auto;border-radius:50%;background:rgba(var(--gold-rgb),.15);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.9rem;font-weight:800}
 .hs{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);background:#4F46E5;color:#fff;border-radius:6px;padding:1px 8px;font-size:.72rem;white-space:nowrap}
 #mText{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--txt);font:inherit;resize:vertical}
+.quote{font-family:'Amiri','Cairo',serif;font-size:clamp(1.35rem,3.4vw,2.1rem);line-height:2;font-weight:700;color:var(--gold);text-shadow:0 0 22px rgba(var(--gold-rgb),.3);margin-bottom:6px}
+.quote.sm{font-size:1.15rem;line-height:1.9;text-align:center;margin:6px 0 12px;padding:10px 12px;border-radius:12px;background:rgba(var(--gold-rgb),.08);text-shadow:none}
 </style>
 </head>
 <body>
@@ -279,6 +281,7 @@ body.guarded iframe{visibility:hidden}
 <section id="landing" class="hidden">
   <div class="hero2">
     <div class="hero-txt">
+      <p class="quote">«الكيمياء مش حفظ.. الكيمياء فهم وتطبيق، ومع بعض هنوصل للدرجة النهائية بإذن الله 🧪🏆»</p>
       <div class="eq" aria-label="طالب + دكتور بيتر مجدي يساوي Full Mark">
         <span>طالب</span><i>+</i><span>دكتور بيتر مجدي</span>
         <span class="arr"><em style="font-style:normal">(مذاكرة + متابعة)</em><svg viewBox="0 0 120 14" aria-hidden="true"><line x1="118" y1="7" x2="10" y2="7" stroke="currentColor" stroke-width="2.2"/><polygon points="0,7 12,1.5 12,12.5" fill="currentColor"/></svg></span>
@@ -313,6 +316,7 @@ body.guarded iframe{visibility:hidden}
 <!-- ========== 1) التسجيل ========== -->
 <section id="regScreen" class="card hidden">
   <button class="btn ghost back" id="backTopReg" type="button">← العودة للصفحة الرئيسية</button>
+  <p class="quote sm">«الكيمياء مش حفظ.. الكيمياء فهم وتطبيق، ومع بعض هنوصل للدرجة النهائية بإذن الله 🧪🏆»</p>
   <div class="tabs" role="tablist"><button class="btn" id="tbLogin" type="button" role="tab">تسجيل الدخول</button><button class="btn ghost" id="tbSignup" type="button" role="tab">إنشاء حساب جديد</button></div>
   <div id="loginPane" class="hidden">
     <label for="l_id">البريد الإلكتروني أو رقم الهاتف</label>
@@ -388,6 +392,7 @@ body.guarded iframe{visibility:hidden}
   <div class="pgbox"><b id="pgTxt"></b><div class="pg-bar" id="pgBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="pgFill"></div></div></div>
   <p class="note hidden" id="saveWarn" style="color:var(--err)">تنبيه: متصفحك لا يسمح بحفظ الدخول (ربما وضع التصفح الخفي)، وقد تحتاج لإدخال كود التفعيل في كل زيارة.</p>
   <div class="grid" id="units"></div>
+  <div id="honorSec2" class="hidden"><h3 class="sec-t" style="text-align:right;margin-top:24px">🏆 لوحة الشرف</h3><div class="honor" id="honorList2"></div></div>
   <button class="fab" id="chatFab" type="button">اسأل المساعد 💬</button>
   <div class="chatp hidden" id="chatPanel" role="dialog" aria-label="اسأل المساعد">
     <div class="chat-h"><b>اسأل المساعد 💬</b><button id="chatX" type="button" aria-label="إغلاق">✕</button></div>
@@ -651,7 +656,7 @@ function openClass(r){
    <div class="lessons"><div class="lin">${u.lessons.length?u.lessons.map((l,j)=>`<div class="les"><small>${lLabel(j)}</small><div class="lrow"><span class="lt">${sEsc(l.t)}</span><button class="dn${ds.has(dkey(u,l))?" on":""}" type="button" data-d="${i}-${j}" aria-pressed="${ds.has(dkey(u,l))}">تمت المذاكرة ✓</button></div><div class="lacts">
      ${l.video?`<button class="btn blue" type="button" data-v="${i}-${j}">▶ مشاهدة فيديو الحصة</button>`:`<button class="btn blue" type="button" disabled>▶ الفيديو قريبًا</button>`}
      ${lnk(l.pdf,"⬇ تحميل مذكرة الحصة PDF")}${lnk(l.quiz,"✎ حل اختبار الحصة")}</div></div>`).join(""):'<div class="empty">لا توجد حصص في هذا الباب بعد.</div>'}</div></div></article>`).join("")||'<p class="note">لا يوجد محتوى لهذا الصف بعد.</p>';
-  setTop();updProgress();renderCont();fillPhotos();annRender();loadMsgs();show("classScreen");
+  setTop();updProgress();renderCont();fillPhotos();annRender();loadMsgs();loadHonor();show("classScreen");
 }
 $("units").addEventListener("click",e=>{
   const h=e.target.closest("[data-tg]");
@@ -1004,8 +1009,8 @@ function drawChart(g){
 async function loadHonor(){
   if(!STUDENTS_API_URL)return;
   const r=await api("honor",{}),h=r.ok&&Array.isArray(r.honor)?r.honor:[];
-  $("honorSec").classList.toggle("hidden",!h.length);
-  $("honorList").innerHTML=h.map(x=>`<div class="hn"><div class="hc">${esc(initial(x.name))}<span class="hs">${esc(x.score)}</span></div><b>${esc(x.name)}</b><small>${esc(x.center)}</small></div>`).join("");
+  $("honorSec").classList.toggle("hidden",!h.length);$("honorSec2").classList.toggle("hidden",!h.length);
+  $("honorList2").innerHTML=$("honorList").innerHTML=h.map(x=>`<div class="hn"><div class="hc">${esc(initial(x.name))}<span class="hs">${esc(x.score)}</span></div><b>${esc(x.name)}</b><small>${esc(x.center)}</small></div>`).join("");
 }
 
 /* لوحة المعلم: الرسائل ولوحة الشرف */
