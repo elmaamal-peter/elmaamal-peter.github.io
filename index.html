@@ -83,7 +83,9 @@ hr{border:0;border-top:1px solid var(--line);margin:20px 0}
 .mbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--gold);font-weight:800}
 .player{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.shield{position:absolute;top:0;left:0;right:0;height:45px;z-index:3;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:space-between;padding:0 12px;color:var(--gold);font-weight:800;font-size:.9rem;border-bottom:1px solid rgba(244,180,0,.25)}.shield small{color:var(--blue);font-weight:600}
+.shield{position:absolute;top:0;left:0;right:0;height:52px;z-index:3;background:#000000;display:flex;align-items:center;justify-content:center;padding:0 12px;color:var(--gold);font-weight:800;font-size:.95rem;pointer-events:auto}
+/* تغطية الزاوية السفلية اليسرى لإخفاء شعار يوتيوب (غيّر الأبعاد من المتغيرين إن لزم) */
+.cover{position:absolute;left:0;bottom:0;width:var(--cover-w,64px);height:var(--cover-h,32px);z-index:3;background:#000000;pointer-events:auto}
 .wm{position:absolute;z-index:4;pointer-events:none;color:#fff;opacity:.22;font-weight:800;font-size:clamp(.7rem,2.2vw,1.1rem);text-shadow:0 0 3px #000;white-space:nowrap;direction:rtl;transition:top 4s linear,left 4s linear}
 .teacher h4{color:var(--blue);margin-bottom:8px}
 .out{font-family:monospace;font-size:1.6rem;color:var(--gold);direction:ltr;text-align:center;margin-top:12px}
@@ -231,7 +233,8 @@ table.st td[dir=ltr]{text-align:right}
   <div class="mbox">
     <div class="mbar"><span id="vTitle"></span><span><button class="btn ghost" id="vFs" type="button">تكبير الشاشة الكاملة ⛶</button><button class="btn ghost" id="vClose" type="button">إغلاق ✕</button></span></div>
     <div class="player" id="player">
-      <div class="shield"><span id="shName"></span><small>منصة المعمل</small></div>
+      <div class="shield"><span id="shName"></span></div>
+      <div class="cover" aria-hidden="true"></div>
       <button class="btn ghost fsx" id="fsExit" type="button">✕ خروج من الشاشة الكاملة</button>
       <div class="wm" id="wm1"></div><div class="wm" id="wm2"></div>
     </div>
@@ -446,7 +449,7 @@ let wmTimer=null;
 function openVideo(u){
   $("vTitle").textContent=u.t;
   const f=document.createElement("iframe");
-  f.src=`https://www.youtube-nocookie.com/embed/${u.video}?rel=0&modestbranding=1&fs=0&disablekb=1&iv_load_policy=3&playsinline=1`;
+  f.src=`https://www.youtube-nocookie.com/embed/${u.video}?controls=1&modestbranding=1&rel=0&cc_load_policy=0&iv_load_policy=3&fs=0&playsinline=1`;
   f.allow="autoplay; encrypted-media";f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
   $("player").prepend(f);
   const txt=`${CUR.name} • ${CUR.phone}`;["wm1","wm2"].forEach(i=>$(i).textContent=txt);$("shName").textContent=txt;
