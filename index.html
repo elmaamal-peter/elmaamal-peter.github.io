@@ -1155,6 +1155,49 @@ loadSheet();
 })();
 </script>
 </body>
+<style>
+  html.dark, body.dark, [data-theme="dark"], .dark-mode, .dark {
+    --bg: #141236 !important;
+    --surface: #1b1847 !important;
+    --card: #1b1847 !important;
+    --bg-primary: #141236 !important;
+    --bg-secondary: #1b1847 !important;
+  }
+  html.dark body, body.dark, [data-theme="dark"] body,
+  html[data-theme="dark"], body[data-theme="dark"] {
+    background-color: #141236 !important;
+  }
+</style>
+<script>
+(function() {
+  function applyNavyDark() {
+    const bodyBg = window.getComputedStyle(document.body).backgroundColor;
+    const isLight = bodyBg === 'rgb(255, 255, 255)' || bodyBg === 'rgb(248, 250, 252)' ||
+                    document.documentElement.dataset.theme === 'light' ||
+                    document.body.dataset.theme === 'light';
+
+    document.querySelectorAll('body, main, section, header, nav, footer, div').forEach(el => {
+      if (isLight) {
+        if (el.dataset.navyApplied) {
+          el.style.removeProperty('background-color');
+          delete el.dataset.navyApplied;
+        }
+        return;
+      }
+      const bg = window.getComputedStyle(el).backgroundColor;
+      if (bg === 'rgb(0, 0, 0)' || bg === 'rgb(10, 10, 10)' || bg === 'rgb(11, 11, 15)' || bg === 'rgb(9, 9, 11)') {
+        el.style.setProperty('background-color', '#141236', 'important');
+        el.dataset.navyApplied = '1';
+      } else if (bg === 'rgb(17, 17, 17)' || bg === 'rgb(24, 24, 27)' || bg === 'rgb(20, 20, 25)') {
+        el.style.setProperty('background-color', '#1b1847', 'important');
+        el.dataset.navyApplied = '1';
+      }
+    });
+  }
+  setInterval(applyNavyDark, 350);
+})();
+</script>
+
 <!-- بداية ميزة الصورة الشخصية للطالب -->
 <input type="file" id="studentAvatarInput" accept="image/*" style="display:none">
 <script>
