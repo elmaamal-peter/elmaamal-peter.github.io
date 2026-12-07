@@ -1165,24 +1165,24 @@ loadSheet();
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
       const val = localStorage.getItem(k);
-      if (val && val.includes('"phone"') && val.includes('"name"')) {
+      if (val && val.includes('"phone"')) {
         try {
           const obj = JSON.parse(val);
           if (obj && obj.phone) return 'avatar_' + obj.phone;
         } catch(e) {}
       }
     }
-    return 'avatar_default_student';
+    return 'avatar_student_main';
   }
 
   function applyAvatar() {
     const saved = localStorage.getItem(getStudentKey());
-    const circles = document.querySelectorAll('div, span, button');
-    circles.forEach(el => {
+    document.querySelectorAll('div, span, button').forEach(el => {
       const st = window.getComputedStyle(el);
-      const isRound = st.borderRadius === '50%' || st.borderRadius === '9999px';
+      const isRound = st.borderRadius === '50%' || st.borderRadius === '9999px' || parseInt(st.borderRadius) >= 20;
       const w = parseInt(st.width);
-      if (isRound && w >= 28 && w <= 110 && el.children.length === 0 && el.textContent.trim().length === 1) {
+      const h = parseInt(st.height);
+      if (isRound && w >= 26 && w <= 120 && Math.abs(w - h) <= 4 && el.children.length === 0 && el.textContent.trim().length === 1) {
         if (saved) {
           el.style.backgroundImage = `url(${saved})`;
           el.style.backgroundSize = 'cover';
@@ -1195,33 +1195,36 @@ loadSheet();
       }
     });
 
-    const profileCircles = Array.from(document.querySelectorAll('div')).filter(el => {
+    const bigAvatars = Array.from(document.querySelectorAll('div, span')).filter(el => {
       const st = window.getComputedStyle(el);
-      return (st.borderRadius === '50%' || st.borderRadius === '9999px') && parseInt(st.width) >= 60 && parseInt(st.width) <= 110;
+      const w = parseInt(st.width);
+      const h = parseInt(st.height);
+      return w >= 52 && w <= 120 && Math.abs(w - h) <= 4 && el.children.length === 0 && el.textContent.trim().length === 1;
     });
 
-    profileCircles.forEach(circle => {
-      const parent = circle.parentElement;
-      if (!parent || parent.querySelector('.avatar-controls-box')) return;
-      if (!document.body.innerText.includes('بيانات') && !document.body.innerText.includes('كود الطالب')) return;
+    bigAvatars.forEach(circle => {
+      if (circle.dataset.hasAvatarBtn) return;
+      circle.dataset.hasAvatarBtn = '1';
 
       const box = document.createElement('div');
       box.className = 'avatar-controls-box';
-      box.style.cssText = 'display:flex; gap:8px; justify-content:center; margin:10px 0;';
+      box.style.cssText = 'display:flex; gap:6px; justify-content:center; align-items:center; margin:8px auto; z-index:99;';
 
       const btnUpload = document.createElement('button');
       btnUpload.type = 'button';
-      btnUpload.innerHTML = '📷 تغيير الصورة';
-      btnUpload.style.cssText = 'background:#4F46E5; color:#fff; border:none; padding:6px 14px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:13px; font-weight:bold;';
-      btnUpload.onclick = () => input.click();
+      btnUpload.innerHTML = '📷 صورة شخصية';
+      btnUpload.style.cssText = 'background:#4F46E5; color:#fff; border:none; padding:5px 12px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:12px; font-weight:bold;';
+      btnUpload.onclick = (e) => { e.stopPropagation(); input.click(); };
 
       const btnRemove = document.createElement('button');
       btnRemove.type = 'button';
-      btnRemove.innerHTML = '🗑️ حذف';
-      btnRemove.style.cssText = 'background:#ef4444; color:#fff; border:none; padding:6px 10px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:13px; display:' + (saved ? 'inline-block' : 'none') + ';';
-      btnRemove.onclick = () => {
+      btnRemove.innerHTML = '🗑️';
+      btnRemove.title = 'حذف الصورة';
+      btnRemove.style.cssText = 'background:#ef4444; color:#fff; border:none; padding:5px 9px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:12px; display:' + (saved ? 'inline-block' : 'none') + ';';
+      btnRemove.onclick = (e) => {
+        e.stopPropagation();
         localStorage.removeItem(getStudentKey());
-        btnRemove.style.display = 'none';
+        document.querySelectorAll('.avatar-controls-box button:last-child').forEach(b => b.style.display = 'none');
         applyAvatar();
       };
 
@@ -1249,8 +1252,7 @@ loadSheet();
         ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
         const compressed = canvas.toDataURL('image/jpeg', 0.82);
         localStorage.setItem(getStudentKey(), compressed);
-        const remBtn = document.querySelector('.avatar-controls-box button:last-child');
-        if (remBtn) remBtn.style.display = 'inline-block';
+        document.querySelectorAll('.avatar-controls-box button:last-child').forEach(b => b.style.display = 'inline-block');
         applyAvatar();
       };
       img.src = ev.target.result;
@@ -1258,7 +1260,7 @@ loadSheet();
     reader.readAsDataURL(file);
   });
 
-  setInterval(applyAvatar, 700);
+  setInterval(applyAvatar, 600);
 })();
 </script>
 <!-- نهاية ميزة الصورة الشخصية للطالب -->
