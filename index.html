@@ -249,6 +249,13 @@ body.guarded iframe{visibility:hidden}
 .hn{text-align:center}.hn b{display:block;font-size:.88rem;margin-top:12px}.hn small{color:var(--mut)}
 .hc{position:relative;width:84px;height:84px;margin:0 auto;border-radius:50%;background:rgba(var(--gold-rgb),.15);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.9rem;font-weight:800}
 .hs{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);background:#4F46E5;color:#fff;border-radius:6px;padding:1px 8px;font-size:.72rem;white-space:nowrap}
+.av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;display:block}
+.hn{position:relative}.hc img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.rk{display:block;width:max-content;max-width:100%;margin:0 auto 10px;padding:2px 12px;border-radius:99px;font-size:.76rem;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.rk.r1{background:linear-gradient(135deg,#FDE68A,#F4B400);color:#4a3600}
+.rk.r2{background:linear-gradient(135deg,#F1F5F9,#94A3B8);color:#1e293b}
+.rk.r3{background:linear-gradient(135deg,#F5C9A0,#CD7F32);color:#3b1f08}
+.hn.r1 .hc{box-shadow:0 0 0 3px #F4B400}.hn.r2 .hc{box-shadow:0 0 0 3px #94A3B8}.hn.r3 .hc{box-shadow:0 0 0 3px #CD7F32}
 #mText{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--txt);font:inherit;resize:vertical}
 .quote{font-family:'Amiri','Cairo',serif;font-size:clamp(1.35rem,3.4vw,2.1rem);line-height:2;font-weight:700;color:var(--gold);text-shadow:0 0 22px rgba(var(--gold-rgb),.3);margin-bottom:6px}
 .quote.sm{font-size:1.15rem;line-height:1.9;text-align:center;margin:6px 0 12px;padding:10px 12px;border-radius:12px;background:rgba(var(--gold-rgb),.08);text-shadow:none}
@@ -391,8 +398,8 @@ body.guarded iframe{visibility:hidden}
   <div class="cont hidden" id="contBox"><div><small>كمّل من مكان ما وقفت</small><b id="contT"></b><span id="contS"></span></div><button class="btn" id="contBtn" type="button">كمّل ▶</button></div>
   <div class="pgbox"><b id="pgTxt"></b><div class="pg-bar" id="pgBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="pgFill"></div></div></div>
   <p class="note hidden" id="saveWarn" style="color:var(--err)">تنبيه: متصفحك لا يسمح بحفظ الدخول (ربما وضع التصفح الخفي)، وقد تحتاج لإدخال كود التفعيل في كل زيارة.</p>
+  <div id="honorSec2" class="hidden"><h3 class="sec-t" style="text-align:right;margin:6px 0 4px">🏆 لوحة الشرف</h3><div class="honor" id="honorList2"></div></div>
   <div class="grid" id="units"></div>
-  <div id="honorSec2" class="hidden"><h3 class="sec-t" style="text-align:right;margin-top:24px">🏆 لوحة الشرف</h3><div class="honor" id="honorList2"></div></div>
   <button class="fab" id="chatFab" type="button">اسأل المساعد 💬</button>
   <div class="chatp hidden" id="chatPanel" role="dialog" aria-label="اسأل المساعد">
     <div class="chat-h"><b>اسأل المساعد 💬</b><button id="chatX" type="button" aria-label="إغلاق">✕</button></div>
@@ -407,6 +414,8 @@ body.guarded iframe{visibility:hidden}
 <section id="accScreen" class="hidden">
   <div class="card" style="max-width:640px">
     <div class="acc-h"><div class="av big" id="avBig"></div><div><h2 id="accName"></h2><div id="accMail" dir="ltr" style="text-align:right"></div></div></div>
+    <div class="row" style="margin:4px 0 2px"><button class="btn blue sm" id="avUp" type="button">📷 رفع صورة شخصية</button><button class="btn ghost sm" id="avDel" type="button" style="display:none">🗑️ حذف الصورة</button><input type="file" id="avFile" accept="image/*" style="display:none"></div>
+    <p class="note" id="avMsg"></p>
     <div class="acc-l">
       <div><span>الصف الدراسي</span><b id="accGrade"></b></div>
       <div><span>رقم الطالب</span><b id="accPhone" dir="ltr"></b></div>
@@ -421,10 +430,10 @@ body.guarded iframe{visibility:hidden}
 <section id="resScreen" class="hidden">
   <div class="card" style="max-width:900px">
     <h2 style="color:var(--gold);text-align:center">نتائج الامتحانات 📝</h2>
+    <div id="honorSec" class="hidden"><h3 class="sec-t" style="text-align:right">🏆 لوحة الشرف</h3><div class="honor" id="honorList"></div><hr></div>
     <p class="note" id="resNote"></p>
     <div class="rstats" id="resStats"></div><div class="chartw" id="resChart"></div>
     <div class="tbl-w"><table class="rs"><thead><tr><th>اسم الامتحان</th><th>الدرجة</th><th>التقدير</th><th>تاريخ الأداء</th></tr></thead><tbody id="resBody"></tbody></table></div>
-    <div id="honorSec" class="hidden"><hr><h3 class="sec-t" style="text-align:right">🏆 لوحة الشرف</h3><div class="honor" id="honorList"></div></div>
     <div class="row"><button class="btn ghost" id="resBack" type="button">← العودة للأبواب</button><button class="btn" id="resRef" type="button">🔄 تحديث</button></div>
   </div>
 </section>
@@ -481,7 +490,7 @@ body.guarded iframe{visibility:hidden}
         <div id="mList"></div>
       </div>
       <div id="tabHon" class="hidden">
-        <label for="hName">اسم الطالب بالكامل</label><input id="hName">
+        <label for="hQ">بحث عن الطالب</label><input id="hQ" placeholder="اسم، رقم، أو كود..."><label for="hStu">اختر الطالب من طلاب المنصة</label><select id="hStu" size="5"></select><p class="note" id="hAvNote"></p>
         <div class="row"><div style="flex:1;min-width:120px"><label for="hScore">الدرجة</label><input id="hScore" placeholder="15/15"></div><div style="flex:2;min-width:160px"><label for="hCenter">السنتر</label><input id="hCenter"></div></div>
         <div class="err" id="hErr"></div>
         <button class="btn full" id="hAdd" type="button">إضافة للوحة الشرف 🏆</button>
@@ -560,6 +569,11 @@ const K_CONTENT="lab_content",DATA_BASE=JSON.stringify(DATA);
 const $=id=>document.getElementById(id);
 const toLatin=s=>s.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+/* الصورة الشخصية: تحقق صارم قبل العرض (الصور تُعرض للجميع) */
+const IMG_OK=/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
+const safeImg=v=>{v=String(v||"");return v.length<=60000&&IMG_OK.test(v)?v:""};
+const avK=c=>"lab_avatar_"+c;
+function setAv(el,src,txt){el.textContent="";if(src){const i=new Image();i.alt="";i.src=src;el.appendChild(i)}else el.textContent=txt}
 const logoSVG=(txt,size)=>`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" ${size?`style="width:${size}px;height:${size}px"`:""}>
  <polygon points="50,5 89,27.5 89,72.5 50,95 11,72.5 11,27.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
  <polygon points="50,17 78.5,33.5 78.5,66.5 50,83 21.5,66.5 21.5,33.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/>
@@ -615,7 +629,7 @@ function openWait(r){
 }
 $("copyBtn").onclick=async()=>{const ok=await copyTxt($("myCode").textContent);$("copyBtn").textContent=ok?"تم النسخ ✓":"انسخه يدويًا";setTimeout(()=>$("copyBtn").textContent="نسخ الكود",1800)};
 function saveSession(st){
-  const s={name:st.name,phone:st.phone,parent:st.parent,mail:st.mail,grade:String(st.grade),code:st.code};
+  const s={name:st.name,phone:st.phone,parent:st.parent,mail:st.mail,grade:String(st.grade),code:st.code,avatar:safeImg(st.avatar)||safeImg(store.get(avK(st.code)))};
   store.set(K_SESS,s);store.set("lab_has_acct",1);const ok=!!store.get(K_SESS);
   openClass(s);showWelcome();$("saveWarn").classList.toggle("hidden",ok);$("l_pass").value="";
 }
@@ -638,6 +652,7 @@ async function verifySession(s){
   if(!STUDENTS_API_URL)return;
   const r=await api("status",{code:s.code});
   if(r.ok&&(!r.exists||!r.active)){store.del(K_SESS);CUR=null;closeVideo();authTab("login");show("regScreen");$("l_idErr").textContent=r.exists?"تم إيقاف حسابك مؤقتًا، تواصل مع المستر.":"هذا الحساب لم يعد موجودًا."}
+  else if(r.ok&&r.exists&&safeImg(r.avatar)&&r.avatar!==s.avatar)setMyAvatar(r.avatar);
 }
 
 /* ===================== صفحة الصف ===================== */
@@ -736,7 +751,7 @@ let taps=0,tapT=null;
 $("logoBtn").onclick=()=>{taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;$("tModal").classList.remove("hidden");$("tPass").focus()}};
 $("tEnter").onclick=async()=>{const er=await adminAuth($("tPass").value);if(er){$("tErr").textContent=er;return}$("tErr").textContent="";openAdmin()};
 $("tPass").addEventListener("keydown",e=>{if(e.key==="Enter")$("tEnter").click()});
-function tab(n){[["cnt","tabCnt","tbCnt"],["stu","tabStu","tbStu"],["gr","tabGr","tbGr"],["msg","tabMsg","tbMsg"],["hon","tabHon","tbHon"]].forEach(([k,p,b])=>{$(p).classList.toggle("hidden",n!==k);$(b).classList.toggle("ghost",n!==k)});if(n==="stu")loadStudents();if(n==="gr"){if(!$("grDt").value)$("grDt").value=new Date().toISOString().slice(0,10);loadStudents().then(fillGrSel)}if(n==="msg")loadAdminMsgs();if(n==="hon")loadAdminHon()}
+function tab(n){[["cnt","tabCnt","tbCnt"],["stu","tabStu","tbStu"],["gr","tabGr","tbGr"],["msg","tabMsg","tbMsg"],["hon","tabHon","tbHon"]].forEach(([k,p,b])=>{$(p).classList.toggle("hidden",n!==k);$(b).classList.toggle("ghost",n!==k)});if(n==="stu")loadStudents();if(n==="gr"){if(!$("grDt").value)$("grDt").value=new Date().toISOString().slice(0,10);loadStudents().then(fillGrSel)}if(n==="msg")loadAdminMsgs();if(n==="hon"){loadAdminHon();loadStudents().then(fillHonSel)}}
 $("tbCnt").onclick=()=>tab("cnt");$("tbStu").onclick=()=>tab("stu");
 const closeAdmin=()=>{$("tModal").classList.add("hidden");$("tLogin").classList.remove("hidden");$("tTool").classList.add("hidden");$("tPass").value="";$("tErr").textContent="";$("exOut").classList.add("hidden");$("exNote").textContent="";$("saveMsg").textContent="";$("stSearch").value="";$("pwPanel").classList.add("hidden");$("csvOut").classList.add("hidden");$("csvNote").textContent="";ADMIN_PASS="";tab("cnt")};
 $("tClose").onclick=closeAdmin;$("tCloseTop").onclick=closeAdmin;
@@ -856,7 +871,45 @@ function updProgress(){
   $("pgTxt").textContent=`أنجزت ${dn} من ${tot} حصة — ${p}%`;
   $("pgFill").style.width=p+"%";$("pgBar").setAttribute("aria-valuenow",p);updUnits();
 }
-function setTop(){$("avTop").textContent=initial(CUR&&CUR.name)}
+function refreshAv(){if(!CUR)return;const n=initial(CUR.name);setAv($("avTop"),CUR.avatar,n);setAv($("avBig"),CUR.avatar,n);$("avDel").style.display=CUR.avatar?"":"none"}
+function setTop(){refreshAv()}
+function setMyAvatar(src){
+  if(!CUR)return;src=safeImg(src);CUR.avatar=src;
+  const s=store.get(K_SESS);if(s&&s.code===CUR.code){s.avatar=src;store.set(K_SESS,s)}
+  if(src)store.set(avK(CUR.code),src);else store.del(avK(CUR.code));
+  refreshAv();
+}
+/* ضغط الصورة إلى 120x120 JPEG بجودة 0.7 (اقتصاص مركزي) */
+function shrinkImg(file){return new Promise((ok,no)=>{
+  const rd=new FileReader();
+  rd.onerror=()=>no(new Error("read"));
+  rd.onload=()=>{const im=new Image();
+    im.onerror=()=>no(new Error("img"));
+    im.onload=()=>{try{
+      const c=document.createElement("canvas");c.width=c.height=120;const x=c.getContext("2d");
+      x.fillStyle="#fff";x.fillRect(0,0,120,120);
+      const w=im.naturalWidth,h=im.naturalHeight,m=Math.min(w,h);
+      x.drawImage(im,(w-m)/2,(h-m)/2,m,m,0,0,120,120);
+      ok(c.toDataURL("image/jpeg",0.7));
+    }catch(e){no(e)}};
+    im.src=rd.result};
+  rd.readAsDataURL(file)})}
+async function saveAvatarRemote(src){
+  const msg=$("avMsg");
+  const r=await api("saveAvatar",{code:CUR.code,phone:CUR.phone,avatar:src});
+  if(r.ok){msg.style.color="#22c55e";msg.textContent=src?"تم حفظ صورتك ✓ وستظهر لك في لوحة الشرف عند اختيارك":"تم حذف الصورة ✓"}
+  else{msg.style.color="var(--err)";msg.textContent=r.error==="network"?"حُفظت الصورة على جهازك، لكن تعذّر الاتصال بالخادم — حاول مرة أخرى لاحقًا":"حُفظت الصورة على جهازك، لكن الخادم لم يحفظها بعد (يلزم تحديث Code.gs)"}
+}
+$("avUp").onclick=()=>$("avFile").click();
+$("avFile").addEventListener("change",async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f||!CUR)return;
+  const msg=$("avMsg");msg.style.color="";msg.textContent="جارٍ تجهيز الصورة...";
+  let d="";try{d=safeImg(await shrinkImg(f))}catch(_){}
+  if(!d){msg.style.color="var(--err)";msg.textContent="تعذّر قراءة الصورة، اختر صورة أخرى";return}
+  setMyAvatar(d);msg.textContent="جارٍ الحفظ...";$("avUp").disabled=true;
+  await saveAvatarRemote(d);$("avUp").disabled=false;
+});
+$("avDel").onclick=async()=>{if(!CUR)return;setMyAvatar("");$("avMsg").style.color="";$("avMsg").textContent="جارٍ الحذف...";await saveAvatarRemote("")};
 $("units").addEventListener("click",e=>{
   const b=e.target.closest("[data-d]");if(!b||!CUR)return;
   const [i,j]=b.dataset.d.split("-").map(Number);const u=DATA[CUR.grade].units[i],l=u&&u.lessons[j];if(!l)return;
@@ -883,7 +936,7 @@ $("logoutBtn").addEventListener("click",()=>{$("welcome").classList.add("hidden"
 /* حسابي */
 function openAcc(){
   if(!CUR)return;const g=DATA[CUR.grade];
-  $("avBig").textContent=initial(CUR.name);$("accName").textContent=CUR.name;$("accMail").textContent=CUR.mail||"—";
+  refreshAv();$("accName").textContent=CUR.name;$("accMail").textContent=CUR.mail||"—";
   $("accGrade").textContent=g?g.name:"—";$("accPhone").textContent=CUR.phone||"—";$("accParent").textContent=CUR.parent||"—";
   show("accScreen");scrollTo(0,0);
 }
@@ -1010,7 +1063,9 @@ async function loadHonor(){
   if(!STUDENTS_API_URL)return;
   const r=await api("honor",{}),h=r.ok&&Array.isArray(r.honor)?r.honor:[];
   $("honorSec").classList.toggle("hidden",!h.length);$("honorSec2").classList.toggle("hidden",!h.length);
-  $("honorList2").innerHTML=$("honorList").innerHTML=h.map(x=>`<div class="hn"><div class="hc">${esc(initial(x.name))}<span class="hs">${esc(x.score)}</span></div><b>${esc(x.name)}</b><small>${esc(x.center)}</small></div>`).join("");
+  const RK=[["r1","الأول 🥇"],["r2","الثاني 🥈"],["r3","الثالث 🥉"]];
+  $("honorList2").innerHTML=$("honorList").innerHTML=h.map((x,i)=>{const im=safeImg(x.avatar),rk=RK[i];
+    return `<div class="hn${rk?" "+rk[0]:""}">${rk?`<span class="rk ${rk[0]}">${rk[1]}</span>`:""}<div class="hc">${im?`<img src="${im}" alt="">`:esc(initial(x.name))}<span class="hs">${esc(x.score)}</span></div><b>${esc(x.name)}</b><small>${esc(x.center)}</small></div>`}).join("");
 }
 
 /* لوحة المعلم: الرسائل ولوحة الشرف */
@@ -1029,13 +1084,21 @@ $("mSend").onclick=async()=>{
 $("mList").addEventListener("click",e=>{const b=e.target.closest("[data-dm]");if(b)armed(b,async()=>{const r=await api("delMessage",{adminPass:ADMIN_PASS,id:b.dataset.dm});if(r.ok)loadAdminMsgs()})});
 async function loadAdminHon(){
   const r=await api("honor",{}),L=r.ok&&r.honor?r.honor:[];
-  $("hList").innerHTML=L.map(x=>`<div class="ed"><div class="edh"><b>${esc(x.name)} — ${esc(x.score)}</b><button class="btn ghost sm" type="button" data-dh="${esc(x.id)}">حذف</button></div><small>${esc(x.center)}</small></div>`).join("");
+  $("hList").innerHTML=L.map(x=>`<div class="ed"><div class="edh"><b><span class="av" style="margin-inline-end:8px;vertical-align:middle">${safeImg(x.avatar)?`<img src="${safeImg(x.avatar)}" alt="">`:esc(initial(x.name))}</span>${esc(x.name)} — ${esc(x.score)}</b><button class="btn ghost sm" type="button" data-dh="${esc(x.id)}">حذف</button></div><small>${esc(x.center)}</small></div>`).join("");
 }
+function fillHonSel(){
+  const q=norm($("hQ").value.trim()),sel=$("hStu"),keep=sel.value;
+  sel.innerHTML=ST.filter(r=>!q||norm([r.name,r.phone,r.code].join(" ")).includes(q)).map(r=>`<option value="${esc(r.code)}">${esc(r.name)} — ${esc(gShort(r.grade))}</option>`).join("");
+  if(keep&&[...sel.options].some(o=>o.value===keep))sel.value=keep;
+  honAvNote();
+}
+function honAvNote(){const st=ST.find(x=>x.code===$("hStu").value);$("hAvNote").textContent=st?(safeImg(st.avatar)?"✓ للطالب صورة شخصية ستظهر في بطاقته":"ℹ️ لم يرفع الطالب صورة بعد — ستظهر الحروف الأولى من اسمه"):""}
+$("hQ").addEventListener("input",fillHonSel);$("hStu").addEventListener("change",honAvNote);
 $("hAdd").onclick=async()=>{
-  const name=$("hName").value.trim(),score=$("hScore").value.trim(),center=$("hCenter").value.trim(),err=$("hErr"),msg=$("hMsg");msg.textContent="";
-  if(!name||!score||!center){err.textContent="اكتب الاسم والدرجة والسنتر";return}err.textContent="";
-  $("hAdd").disabled=true;const r=await api("addHonor",{adminPass:ADMIN_PASS,name,score,center});$("hAdd").disabled=false;
-  if(r.ok){$("hName").value="";$("hScore").value="";$("hCenter").value="";msg.style.color="#22c55e";msg.textContent="تمت الإضافة ✓";loadAdminHon()}
+  const st=ST.find(x=>x.code===$("hStu").value),score=$("hScore").value.trim(),center=$("hCenter").value.trim(),err=$("hErr"),msg=$("hMsg");msg.textContent="";
+  if(!st||!score||!center){err.textContent="اختر الطالب واكتب الدرجة والسنتر";return}err.textContent="";
+  $("hAdd").disabled=true;const r=await api("addHonor",{adminPass:ADMIN_PASS,code:st.code,name:st.name,score,center,avatar:safeImg(st.avatar)});$("hAdd").disabled=false;
+  if(r.ok){$("hScore").value="";$("hCenter").value="";msg.style.color="#22c55e";msg.textContent="تمت الإضافة ✓";loadAdminHon()}
   else{msg.style.color="var(--err)";msg.textContent=r.error==="network"?"تعذّر الاتصال بالخادم":"تعذّر الحفظ — تأكد من تحديث Code.gs ونشر نسخة جديدة"}
 };
 $("hList").addEventListener("click",e=>{const b=e.target.closest("[data-dh]");if(b)armed(b,async()=>{const r=await api("delHonor",{adminPass:ADMIN_PASS,id:b.dataset.dh});if(r.ok)loadAdminHon()})});
@@ -1155,97 +1218,7 @@ loadSheet();
 })();
 </script>
 </body>
-<!-- بداية قائمة اختيار الطلاب في لوحة الشرف -->
-<script>
-(function() {
-  let cachedStudents = [];
 
-  async function fetchStudentsForHonor() {
-    if (typeof STUDENTS_API_URL === 'undefined' || !STUDENTS_API_URL) return;
-    try {
-      const adminPass = (typeof TEACHER_PASS !== 'undefined' && TEACHER_PASS) ? TEACHER_PASS : '01009069893asdfghjkl';
-      const res = await fetch(STUDENTS_API_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'list', adminPass: adminPass })
-      });
-      const data = await res.json();
-      if (data && data.ok && Array.isArray(data.students)) {
-        cachedStudents = data.students;
-      }
-    } catch(e) {}
-  }
-
-  function injectHonorStudentDropdown() {
-    const honorBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('إضافة للوحة الشرف'));
-    if (!honorBtn) return;
-
-    const modalContainer = honorBtn.closest('div');
-    if (!modalContainer || modalContainer.querySelector('#honorStudentSelect')) return;
-
-    const inputs = modalContainer.querySelectorAll('input[type="text"], input:not([type])');
-    if (!inputs.length) return;
-    const nameInput = inputs[0];
-
-    const wrapper = document.createElement('div');
-    wrapper.style.cssText = 'margin-bottom: 10px;';
-
-    const select = document.createElement('select');
-    select.id = 'honorStudentSelect';
-    select.style.cssText = 'width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #4F46E5; background: rgba(79,70,229,0.12); color: inherit; font-family: inherit; font-size: 14px; cursor: pointer; outline: none;';
-
-    function fillOptions() {
-      const currentVal = select.value;
-      select.innerHTML = '<option value="">-- اختر طالبًا من طلاب المنصة (أو اكتب اسمه بالأسفل) --</option>';
-      const seen = new Set();
-
-      cachedStudents.forEach(st => {
-        if (st.name && !seen.has(st.name)) {
-          seen.add(st.name);
-          const opt = document.createElement('option');
-          opt.value = st.name;
-          opt.textContent = `${st.name} ${st.grade ? '(' + st.grade + ')' : ''}`;
-          opt.style.color = '#000';
-          select.appendChild(opt);
-        }
-      });
-
-      document.querySelectorAll('table tr td:first-child').forEach(td => {
-        const txt = td.textContent.trim();
-        if (txt && txt.length > 2 && !seen.has(txt) && !txt.includes('الاسم')) {
-          seen.add(txt);
-          const opt = document.createElement('option');
-          opt.value = txt;
-          opt.textContent = txt;
-          opt.style.color = '#000';
-          select.appendChild(opt);
-        }
-      });
-
-      if (currentVal) select.value = currentVal;
-    }
-
-    fillOptions();
-    if (!cachedStudents.length) {
-      fetchStudentsForHonor().then(fillOptions);
-    }
-
-    select.addEventListener('change', function() {
-      if (this.value) {
-        nameInput.value = this.value;
-        nameInput.dispatchEvent(new Event('input', { bubbles: true }));
-        nameInput.dispatchEvent(new Event('change', { bubbles: true }));
-      }
-    });
-
-    wrapper.appendChild(select);
-    nameInput.parentElement.insertBefore(wrapper, nameInput);
-  }
-
-  fetchStudentsForHonor();
-  setInterval(injectHonorStudentDropdown, 600);
-})();
-</script>
-<!-- نهاية قائمة اختيار الطلاب في لوحة الشرف -->
 
 <style>
   html.dark, body.dark, [data-theme="dark"], .dark-mode, .dark {
@@ -1290,114 +1263,6 @@ loadSheet();
 })();
 </script>
 
-<!-- بداية ميزة الصورة الشخصية للطالب -->
-<input type="file" id="studentAvatarInput" accept="image/*" style="display:none">
-<script>
-(function() {
-  const input = document.getElementById('studentAvatarInput');
 
-  function getStudentKey() {
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      const val = localStorage.getItem(k);
-      if (val && val.includes('"phone"')) {
-        try {
-          const obj = JSON.parse(val);
-          if (obj && obj.phone) return 'avatar_' + obj.phone;
-        } catch(e) {}
-      }
-    }
-    return 'avatar_student_main';
-  }
-
-  function applyAvatar() {
-    const saved = localStorage.getItem(getStudentKey());
-    document.querySelectorAll('div, span, button').forEach(el => {
-      const st = window.getComputedStyle(el);
-      const isRound = st.borderRadius === '50%' || st.borderRadius === '9999px' || parseInt(st.borderRadius) >= 20;
-      const w = parseInt(st.width);
-      const h = parseInt(st.height);
-      if (isRound && w >= 26 && w <= 120 && Math.abs(w - h) <= 4 && el.children.length === 0 && el.textContent.trim().length === 1) {
-        if (saved) {
-          el.style.backgroundImage = `url(${saved})`;
-          el.style.backgroundSize = 'cover';
-          el.style.backgroundPosition = 'center';
-          el.style.color = 'transparent';
-        } else {
-          el.style.backgroundImage = 'none';
-          el.style.color = '';
-        }
-      }
-    });
-
-    const bigAvatars = Array.from(document.querySelectorAll('div, span')).filter(el => {
-      const st = window.getComputedStyle(el);
-      const w = parseInt(st.width);
-      const h = parseInt(st.height);
-      return w >= 52 && w <= 120 && Math.abs(w - h) <= 4 && el.children.length === 0 && el.textContent.trim().length === 1;
-    });
-
-    bigAvatars.forEach(circle => {
-      if (circle.dataset.hasAvatarBtn) return;
-      circle.dataset.hasAvatarBtn = '1';
-
-      const box = document.createElement('div');
-      box.className = 'avatar-controls-box';
-      box.style.cssText = 'display:flex; gap:6px; justify-content:center; align-items:center; margin:8px auto; z-index:99;';
-
-      const btnUpload = document.createElement('button');
-      btnUpload.type = 'button';
-      btnUpload.innerHTML = '📷 صورة شخصية';
-      btnUpload.style.cssText = 'background:#4F46E5; color:#fff; border:none; padding:5px 12px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:12px; font-weight:bold;';
-      btnUpload.onclick = (e) => { e.stopPropagation(); input.click(); };
-
-      const btnRemove = document.createElement('button');
-      btnRemove.type = 'button';
-      btnRemove.innerHTML = '🗑️';
-      btnRemove.title = 'حذف الصورة';
-      btnRemove.style.cssText = 'background:#ef4444; color:#fff; border:none; padding:5px 9px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:12px; display:' + (saved ? 'inline-block' : 'none') + ';';
-      btnRemove.onclick = (e) => {
-        e.stopPropagation();
-        localStorage.removeItem(getStudentKey());
-        document.querySelectorAll('.avatar-controls-box button:last-child').forEach(b => b.style.display = 'none');
-        applyAvatar();
-      };
-
-      box.appendChild(btnUpload);
-      box.appendChild(btnRemove);
-      circle.insertAdjacentElement('afterend', box);
-    });
-  }
-
-  input.addEventListener('change', function(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(ev) {
-      const img = new Image();
-      img.onload = function() {
-        const canvas = document.createElement('canvas');
-        const size = 160;
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-        const minSide = Math.min(img.width, img.height);
-        const sx = (img.width - minSide) / 2;
-        const sy = (img.height - minSide) / 2;
-        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-        const compressed = canvas.toDataURL('image/jpeg', 0.82);
-        localStorage.setItem(getStudentKey(), compressed);
-        document.querySelectorAll('.avatar-controls-box button:last-child').forEach(b => b.style.display = 'inline-block');
-        applyAvatar();
-      };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
-  });
-
-  setInterval(applyAvatar, 600);
-})();
-</script>
-<!-- نهاية ميزة الصورة الشخصية للطالب -->
 
 </html>
