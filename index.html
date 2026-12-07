@@ -1155,4 +1155,112 @@ loadSheet();
 })();
 </script>
 </body>
+<!-- بداية ميزة الصورة الشخصية للطالب -->
+<input type="file" id="studentAvatarInput" accept="image/*" style="display:none">
+<script>
+(function() {
+  const input = document.getElementById('studentAvatarInput');
+
+  function getStudentKey() {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      const val = localStorage.getItem(k);
+      if (val && val.includes('"phone"') && val.includes('"name"')) {
+        try {
+          const obj = JSON.parse(val);
+          if (obj && obj.phone) return 'avatar_' + obj.phone;
+        } catch(e) {}
+      }
+    }
+    return 'avatar_default_student';
+  }
+
+  function applyAvatar() {
+    const saved = localStorage.getItem(getStudentKey());
+    const circles = document.querySelectorAll('div, span, button');
+    circles.forEach(el => {
+      const st = window.getComputedStyle(el);
+      const isRound = st.borderRadius === '50%' || st.borderRadius === '9999px';
+      const w = parseInt(st.width);
+      if (isRound && w >= 28 && w <= 110 && el.children.length === 0 && el.textContent.trim().length === 1) {
+        if (saved) {
+          el.style.backgroundImage = `url(${saved})`;
+          el.style.backgroundSize = 'cover';
+          el.style.backgroundPosition = 'center';
+          el.style.color = 'transparent';
+        } else {
+          el.style.backgroundImage = 'none';
+          el.style.color = '';
+        }
+      }
+    });
+
+    const profileCircles = Array.from(document.querySelectorAll('div')).filter(el => {
+      const st = window.getComputedStyle(el);
+      return (st.borderRadius === '50%' || st.borderRadius === '9999px') && parseInt(st.width) >= 60 && parseInt(st.width) <= 110;
+    });
+
+    profileCircles.forEach(circle => {
+      const parent = circle.parentElement;
+      if (!parent || parent.querySelector('.avatar-controls-box')) return;
+      if (!document.body.innerText.includes('بيانات') && !document.body.innerText.includes('كود الطالب')) return;
+
+      const box = document.createElement('div');
+      box.className = 'avatar-controls-box';
+      box.style.cssText = 'display:flex; gap:8px; justify-content:center; margin:10px 0;';
+
+      const btnUpload = document.createElement('button');
+      btnUpload.type = 'button';
+      btnUpload.innerHTML = '📷 تغيير الصورة';
+      btnUpload.style.cssText = 'background:#4F46E5; color:#fff; border:none; padding:6px 14px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:13px; font-weight:bold;';
+      btnUpload.onclick = () => input.click();
+
+      const btnRemove = document.createElement('button');
+      btnRemove.type = 'button';
+      btnRemove.innerHTML = '🗑️ حذف';
+      btnRemove.style.cssText = 'background:#ef4444; color:#fff; border:none; padding:6px 10px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:13px; display:' + (saved ? 'inline-block' : 'none') + ';';
+      btnRemove.onclick = () => {
+        localStorage.removeItem(getStudentKey());
+        btnRemove.style.display = 'none';
+        applyAvatar();
+      };
+
+      box.appendChild(btnUpload);
+      box.appendChild(btnRemove);
+      circle.insertAdjacentElement('afterend', box);
+    });
+  }
+
+  input.addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const size = 160;
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        const compressed = canvas.toDataURL('image/jpeg', 0.82);
+        localStorage.setItem(getStudentKey(), compressed);
+        const remBtn = document.querySelector('.avatar-controls-box button:last-child');
+        if (remBtn) remBtn.style.display = 'inline-block';
+        applyAvatar();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  setInterval(applyAvatar, 700);
+})();
+</script>
+<!-- نهاية ميزة الصورة الشخصية للطالب -->
+
 </html>
