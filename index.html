@@ -63,6 +63,13 @@ input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--l
 input:focus,select:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 input.bad,select.bad{border-color:var(--err)}
 .err{color:var(--err);font-size:.82rem;min-height:1em;margin-top:3px}
+.terms{max-height:150px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--inp);font-size:.88rem;line-height:1.9;margin-top:6px}
+.terms ol{margin:6px 0 0;padding-inline-start:20px}.terms li{margin-bottom:8px}
+.agree{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-weight:600;font-size:.92rem;opacity:.55}
+.agree.on{opacity:1}.agree input{width:auto;margin:0;flex:none}
+.payBox{border:1px solid var(--gold);border-radius:12px;padding:14px;margin:14px 0;text-align:center}
+.payBox p{margin:0 0 10px;line-height:1.9}
+button:disabled{opacity:.5;cursor:not-allowed}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 18px;border-radius:10px;border:0;font:inherit;font-weight:800;cursor:pointer;color:#fff;background:var(--btn);text-decoration:none;font-size:.95rem}
 .btn.blue{background:var(--btn2)}
 .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
@@ -382,11 +389,32 @@ body.guarded iframe{visibility:hidden}
       <option value="2">الصف الثاني الثانوي (2ث)</option>
       <option value="3">الصف الثالث الثانوي (3ث)</option><option value="4">2 بكالوريا</option>
     </select><div class="err" data-for="f_grade"></div>
+    <label for="f_area">المنطقة</label>
+    <select id="f_area" required>
+      <option value="">اختر المنطقة</option>
+      <option value="minya">طالب في المنيا</option>
+      <option value="samalut">طالب في سمالوط</option>
+      <option value="online">طالب أونلاين</option>
+    </select><div class="err" data-for="f_area"></div>
+    <div id="listWrap" class="hidden">
+      <label for="f_list">رقمك في الكشف</label>
+      <input id="f_list" inputmode="numeric" maxlength="5" autocomplete="off"><div class="err" data-for="f_list"></div>
+    </div>
     <label for="f_pass">كلمة المرور (6 أحرف على الأقل)</label>
     <input id="f_pass" type="password" required autocomplete="new-password"><div class="err" data-for="f_pass"></div>
     <label for="f_pass2">تأكيد كلمة المرور</label>
     <input id="f_pass2" type="password" required autocomplete="new-password"><div class="err" data-for="f_pass2"></div>
-    <button class="btn full" type="submit">إنشاء الحساب وطلب التفعيل</button>
+    <label>شروط الخدمة (مرّر حتى النهاية لتفعيل الموافقة)</label>
+    <div class="terms" id="termsBox" tabindex="0">
+      <b>شروط استخدام منصة المعمل:</b>
+      <ol>
+        <li>الحساب مدعوم لهاتف واحد فقط، ولا يمكن الدخول به من أي جهاز آخر إلا بعد فك الارتباط من المعلم.</li>
+        <li>يُحظر مشاركة الفيديوهات أو المذكرات على منصات التواصل الاجتماعي بأي شكل، وتُفرض غرامة فورية قدرها 2000 جنيه مصري عند المخالفة.</li>
+      </ol>
+      <p style="margin:8px 0 0;color:var(--mut)">بإنشاء الحساب تقر بأنك قرأت الشروط أعلاه وتلتزم بها كاملةً.</p>
+    </div>
+    <label class="agree" id="agreeLbl"><input type="checkbox" id="f_agree" disabled> أوافق على شروط الخدمة</label><div class="err" data-for="f_agree"></div>
+    <button class="btn full" id="regBtn" type="submit" disabled>إنشاء الحساب وطلب التفعيل</button>
     <button class="btn ghost full" id="backLand" type="button" style="margin-top:10px">رجوع للصفحة الرئيسية</button>
   </form>
   <div id="dupBox" class="code-box hidden"><p style="margin:0 0 10px">لقد تم عمل حسابك مسبقًا بهذا الرقم — هل تريد إعادة تعيين كلمة المرور؟</p><a class="btn green" id="dupWa" target="_blank" rel="noopener">تواصل مع المستر على واتساب 📲</a></div>
@@ -397,6 +425,7 @@ body.guarded iframe{visibility:hidden}
   <button class="btn ghost back" id="backTopWait" type="button">← العودة للصفحة الرئيسية</button>
   <h2 style="text-align:center;color:var(--gold)">تم إنشاء حسابك</h2>
   <p class="note">حسابك بانتظار تفعيل المستر. أرسل بياناتك على واتساب، وبعد التفعيل سجّل الدخول بالبريد أو رقم الهاتف وكلمة المرور.</p>
+  <div class="payBox hidden" id="payBox"><p>🎉 أهلًا بك في منصة المعمل! لتفعيل اشتراكك كطالب أونلاين، تواصل مع المستر على واتساب لمعرفة تفاصيل الدفع عبر فودافون كاش.</p><a class="btn green" id="payWa" target="_blank" rel="noopener">فتح واتساب — تفاصيل الدفع (فودافون كاش) 💳</a></div>
   <div class="code-box"><span style="color:var(--mut)">كود الطالب</span><b id="myCode"></b></div>
   <div class="row"><button class="btn ghost" id="copyBtn" type="button">نسخ الكود</button><a class="btn blue" id="waBtn" target="_blank" rel="noopener">إرسال البيانات والكود للمستر عبر واتساب</a></div>
   <button class="btn full" id="toLogin" type="button">الذهاب لتسجيل الدخول</button>
@@ -567,7 +596,7 @@ body.guarded iframe{visibility:hidden}
           <div class="err" id="pwErr"></div><button class="btn full" id="pwSave" type="button">حفظ كلمة المرور في الجدول</button></div>
         <label for="stSearch">بحث في السجل</label><input id="stSearch" placeholder="اسم، رقم، بريد، أو كود...">
         <p class="note" id="stCount"></p>
-        <div class="tbl-w"><table class="st"><thead><tr><th>الاسم</th><th>الصف</th><th>رقم الطالب</th><th>رقم ولي الأمر</th><th>البريد الإلكتروني</th><th>كود الطالب</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="stBody"></tbody></table></div>
+        <div class="tbl-w"><table class="st"><thead><tr><th>الاسم</th><th>الصف</th><th>رقم الطالب</th><th>رقم ولي الأمر</th><th>البريد الإلكتروني</th><th>كود الطالب</th><th>المنطقة / الكشف</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="stBody"></tbody></table></div>
         <textarea id="csvOut" class="hidden" readonly></textarea>
         <p class="note" id="csvNote"></p>
       </div>
@@ -655,10 +684,27 @@ $("logoBtn").innerHTML=logoSVG("المعمل");
 const K_SESS="lab_session";
 const fields=["f_name","f_phone","f_parent","f_mail","f_grade","f_pass","f_pass2"];
 const noApi="نظام حسابات الطلاب غير مفعّل بعد: اربط STUDENTS_API_URL أولًا.";
+const AREAS={minya:"المنيا",samalut:"سمالوط",online:"أونلاين"};
+function getDeviceId(){
+  try{let d=localStorage.getItem("lab_device_id");if(d&&/^[\w-]{16,64}$/.test(d))return d;
+    let a;if(window.crypto&&crypto.randomUUID)a=crypto.randomUUID();
+    else{const u=new Uint8Array(16);(window.crypto||{getRandomValues:x=>{for(let i=0;i<x.length;i++)x[i]=Math.random()*256}}).getRandomValues(u);a=[...u].map(b=>b.toString(16).padStart(2,"0")).join("")}
+    d="d-"+a;localStorage.setItem("lab_device_id",d);return d}
+  catch(e){return "d-tmp-"+navigator.userAgent.length+"-"+screen.width+"x"+screen.height}
+}
+const DEVICE_MSG="⚠️ هذا الحساب مرتبط بجهاز آخر بالفعل! لا يُسمح بالدخول إلا من جهازك المسجل، تواصل مع الدعم الفني لفك الارتباط.";
 const waLink=t=>`https://wa.me/${TEACHER_WA}?text=${encodeURIComponent(t)}`;
 function setErr(id,msg){const el=$(id);el.classList.toggle("bad",!!msg);const d=document.querySelector(`[data-for="${id}"]`);if(d)d.textContent=msg||""}
 async function copyTxt(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();const ok=document.execCommand("copy");x.remove();return ok}catch(_){return false}}}
-function authTab(n){const L=n==="login";$("loginPane").classList.toggle("hidden",!L);$("regForm").classList.toggle("hidden",L);$("dupBox").classList.add("hidden");$("tbLogin").classList.toggle("ghost",!L);$("tbSignup").classList.toggle("ghost",L)}
+function termsCheck(){
+  const b=$("termsBox"),c=$("f_agree");if(!b||!c||!b.clientHeight)return;
+  if(b.scrollTop+b.clientHeight>=b.scrollHeight-4){c.disabled=false;$("agreeLbl").classList.add("on")}
+}
+function resetTerms(){const b=$("termsBox"),c=$("f_agree");c.checked=false;c.disabled=true;$("agreeLbl").classList.remove("on");$("regBtn").disabled=true;b.scrollTop=0;setErr("f_agree","")}
+$("termsBox").addEventListener("scroll",termsCheck);
+$("f_agree").addEventListener("change",()=>{$("regBtn").disabled=!$("f_agree").checked;if($("f_agree").checked)setErr("f_agree","")});
+$("f_area").addEventListener("change",()=>{const on=$("f_area").value==="online";$("listWrap").classList.toggle("hidden",on||!$("f_area").value);if(on){$("f_list").value="";setErr("f_list","")}});
+function authTab(n){const L=n==="login";$("loginPane").classList.toggle("hidden",!L);$("regForm").classList.toggle("hidden",L);$("dupBox").classList.add("hidden");if(!L)setTimeout(termsCheck,60);$("tbLogin").classList.toggle("ghost",!L);$("tbSignup").classList.toggle("ghost",L)}
 $("tbLogin").onclick=()=>authTab("login");$("tbSignup").onclick=()=>authTab("signup");
 $("enterBtn").onclick=()=>{if(store.get(K_SESS))route();else{authTab(store.get("lab_has_acct")?"login":"signup");show("regScreen")}};
 $("backLand").onclick=()=>show("landing");$("backTopReg").onclick=()=>show("landing");$("backTopWait").onclick=()=>show("landing");
@@ -666,28 +712,42 @@ $("toLogin").onclick=()=>{authTab("login");show("regScreen")};
 $("regForm").addEventListener("submit",async e=>{
   e.preventDefault();$("dupBox").classList.add("hidden");
   const name=$("f_name").value.trim().replace(/\s+/g," "),phone=toLatin($("f_phone").value.trim()),parent=toLatin($("f_parent").value.trim()),
-    mail=$("f_mail").value.trim(),grade=$("f_grade").value,pass=$("f_pass").value,pass2=$("f_pass2").value;
+    mail=$("f_mail").value.trim(),grade=$("f_grade").value,pass=$("f_pass").value,pass2=$("f_pass2").value,
+    area=$("f_area").value,online=area==="online",listNo=online?"":toLatin($("f_list").value.trim());
   let ok=true;const chk=(id,bad,msg)=>{setErr(id,bad?msg:"");if(bad)ok=false};
-  chk("f_name",name.split(" ").length<3||name.length<8,"اكتب الاسم ثلاثيًا على الأقل");
+  chk("f_name",name.split(" ").filter(Boolean).length<4,"يرجى كتابة اسم الطالب رباعيًا بالكامل.");
   chk("f_phone",!/^\d{11}$/.test(phone),"رقم الهاتف يجب أن يكون 11 رقمًا");
   chk("f_parent",!/^\d{11}$/.test(parent)?true:parent===phone,!/^\d{11}$/.test(parent)?"رقم ولي الأمر يجب أن يكون 11 رقمًا":"يجب أن يختلف عن رقم الطالب");
   chk("f_mail",!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail),"اكتب بريدًا إلكترونيًا صحيحًا");
   chk("f_grade",!grade,"اختر الصف الدراسي");
+  chk("f_area",!area,"اختر المنطقة");
+  chk("f_list",!!area&&!online&&!/^\d{1,5}$/.test(listNo),"اكتب رقمك في الكشف (أرقام فقط)");
+  chk("f_agree",!$("f_agree").checked,"يجب الموافقة على شروط الخدمة بعد قراءتها حتى النهاية");
   chk("f_pass",pass.length<6,"كلمة المرور 6 أحرف على الأقل");
   chk("f_pass2",pass2!==pass,"كلمتا المرور غير متطابقتين");
   if(!ok)return;
   if(!STUDENTS_API_URL){setErr("f_mail",noApi);return}
-  const btn=e.submitter;if(btn)btn.disabled=true;
-  const r=await api("register",{name,grade,phone,parent,email:mail,password:pass});
-  if(btn)btn.disabled=false;
-  if(r.ok){store.set("lab_has_acct",1);fields.forEach(f=>$(f).value="");openWait({name,grade,phone,parent,mail,code:r.code});return}
+  const btn=$("regBtn");btn.disabled=true;
+  const r=await api("register",{name,grade,phone,parent,email:mail,password:pass,area,listNo});
+  btn.disabled=!$("f_agree").checked;
+  if(r.ok){store.set("lab_has_acct",1);fields.concat(["f_area","f_list"]).forEach(f=>$(f).value="");$("listWrap").classList.add("hidden");resetTerms();openWait({name,grade,phone,parent,mail,code:r.code,online});return}
   if(r.error==="phone_exists"){setErr("f_phone","هذا الرقم مسجّل بالفعل");$("dupWa").href=waLink(`أريد إعادة تعيين كلمة المرور لحسابي. رقم الطالب: ${phone}`);$("dupBox").classList.remove("hidden")}
+  else if(r.error==="list_exists")setErr("f_list","⚠️ رقم الكشف هذا مسجل لطالب آخر بالفعل، يرجى التأكد من رقمك في الكشف.");
+  else if(r.error==="name_short")setErr("f_name","يرجى كتابة اسم الطالب رباعيًا بالكامل.");
   else if(r.error==="email_exists")setErr("f_mail","هذا البريد مسجّل بالفعل، سجّل الدخول من تبويب تسجيل الدخول");
   else setErr("f_pass2",r.error==="network"?"تعذّر الاتصال بالخادم، حاول مرة أخرى":"تعذّر إنشاء الحساب، راجع البيانات وحاول مجددًا");
 });
 function openWait(r){
   $("myCode").textContent=r.code;
   $("waBtn").href=waLink(`طلب تفعيل حساب - منصة المعمل\nالاسم: ${r.name}\nالصف: ${DATA[r.grade].name} (${DATA[r.grade].short})\nهاتف الطالب: ${r.phone}\nهاتف ولي الأمر: ${r.parent}\nالبريد: ${r.mail}\nكود الطالب: ${r.code}`);
+  const pb=$("payBox");pb.classList.toggle("hidden",!r.online);
+  if(r.online){
+    const url=waLink(`مرحبًا، لقد أنشأت حساب طالب أونلاين على منصة المعمل. الاسم: ${r.name} — الصف: ${DATA[r.grade].name} — رقم الهاتف: ${r.phone} — أرغب في تفاصيل الدفع عبر فودافون كاش لتفعيل الاشتراك.`);
+    $("payWa").href=url;
+    show("waitScreen");
+    try{window.open(url,"_blank","noopener")}catch(e){}   /* إن حجب المتصفح النافذة يبقى الزر ظاهرًا */
+    return;
+  }
   show("waitScreen");
 }
 $("copyBtn").onclick=async()=>{const ok=await copyTxt($("myCode").textContent);$("copyBtn").textContent=ok?"تم النسخ ✓":"انسخه يدويًا";setTimeout(()=>$("copyBtn").textContent="نسخ الكود",1800)};
@@ -704,16 +764,18 @@ async function doLogin(){
   try{
     if(!id.includes("@")&&toLatin(id).replace(/\D/g,"")===TEACHER_PHONE){const er=await adminAuth(pw);if(er)$("l_passErr").textContent=er;else{$("l_pass").value="";openAdmin()}return}
     if(!STUDENTS_API_URL){$("l_idErr").textContent=noApi;return}
-    const r=await api("login",{id,password:pw});
+    const r=await api("login",{id,password:pw,deviceId:getDeviceId()});
     if(r.ok){saveSession(r.student);return}
     if(r.error==="not_active"){$("l_passErr").textContent="حسابك بانتظار تفعيل المستر.";$("actWa").href=waLink(`أريد تفعيل حسابي في منصة المعمل. الاسم: ${r.name} — كود الطالب: ${r.code}`);$("actWa").classList.remove("hidden")}
+    else if(r.error==="device_locked")$("l_passErr").textContent=DEVICE_MSG;
     else $("l_passErr").textContent=r.error==="network"?"تعذّر الاتصال بالخادم، حاول مرة أخرى":"بيانات الدخول غير صحيحة";
   }finally{$("loginBtn").disabled=false}
 }
 $("loginBtn").onclick=doLogin;$("l_pass").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin()});
 async function verifySession(s){
   if(!STUDENTS_API_URL)return;
-  const r=await api("status",{code:s.code});
+  const r=await api("status",{code:s.code,deviceId:getDeviceId()});
+  if(r.ok===false&&r.error==="device_locked"){store.del(K_SESS);CUR=null;closeVideo();authTab("login");show("regScreen");$("l_passErr").textContent=DEVICE_MSG;return}
   if(r.ok&&(!r.exists||!r.active)){store.del(K_SESS);CUR=null;closeVideo();authTab("login");show("regScreen");$("l_idErr").textContent=r.exists?"تم إيقاف حسابك مؤقتًا، تواصل مع المستر.":"هذا الحساب لم يعد موجودًا."}
   else if(r.ok&&r.exists&&safeImg(r.avatar)&&r.avatar!==s.avatar)setMyAvatar(r.avatar);
 }
@@ -890,14 +952,15 @@ function renderReg(){
   const q=norm($("stSearch").value.trim());
   const rows=ST.filter(r=>!q||norm([r.name,gShort(r.grade),r.phone,r.parent,r.mail,r.code,r.active?"مفعل":"غير مفعل"].join(" ")).includes(q));
   $("stCount").textContent=ST.length?`عدد الطلاب: ${ST.length}${q?` · نتائج البحث: ${rows.length}`:""}`:"لا يوجد طلاب في الجدول بعد.";
-  $("stBody").innerHTML=rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(gShort(r.grade))}</td><td dir="ltr">${esc(r.phone)}</td><td dir="ltr">${esc(r.parent)}</td><td dir="ltr">${esc(r.mail)}</td><td dir="ltr">${esc(r.code)}</td>
+  $("stBody").innerHTML=rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(gShort(r.grade))}</td><td dir="ltr">${esc(r.phone)}</td><td dir="ltr">${esc(r.parent)}</td><td dir="ltr">${esc(r.mail)}</td><td dir="ltr">${esc(r.code)}</td><td>${esc(AREAS[r.area]||"")}${r.listNo?" · "+esc(r.listNo):""}</td>
    <td>${r.active?'<b style="color:#22c55e">مفعل</b>':'<b style="color:var(--err)">غير مفعل</b>'}</td>
-   <td style="white-space:nowrap"><button class="btn ghost sm" type="button" title="تغيير كلمة المرور" data-pw="${esc(r.code)}">🔑</button> <button class="btn ${r.active?"ghost":"green"} sm" type="button" title="${r.active?"إيقاف الحساب":"تفعيل الحساب"}" data-act="${esc(r.code)}">${r.active?"⛔ إيقاف":"✅ تفعيل"}</button> <button class="btn ghost sm" type="button" title="حذف" data-rdel="${esc(r.code)}">🗑️</button></td></tr>`).join("");
+   <td style="white-space:nowrap"><button class="btn ghost sm" type="button" title="تغيير كلمة المرور" data-pw="${esc(r.code)}">🔑</button> <button class="btn ${r.active?"ghost":"green"} sm" type="button" title="${r.active?"إيقاف الحساب":"تفعيل الحساب"}" data-act="${esc(r.code)}">${r.active?"⛔ إيقاف":"✅ تفعيل"}</button> <button class="btn ghost sm" type="button" title="فك ارتباط الجهاز" data-dev="${esc(r.code)}">📱 فك ارتباط الجهاز</button> <button class="btn ghost sm" type="button" title="حذف" data-rdel="${esc(r.code)}">🗑️</button></td></tr>`).join("");
 }
 $("stSearch").addEventListener("input",renderReg);$("stRefresh").onclick=loadStudents;
 $("stBody").addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.pw){const s=ST.find(x=>x.code===b.dataset.pw);PW_CODE=b.dataset.pw;$("pwWho").textContent="تغيير كلمة مرور: "+(s?s.name:"");$("pwNew").value="";$("pwErr").textContent="";$("pwPanel").classList.remove("hidden");$("pwNew").focus()}
+  else if(b.dataset.dev)armed(b,async()=>{b.disabled=true;const r=await api("resetDevice",{adminPass:ADMIN_PASS,code:b.dataset.dev});b.disabled=false;$("stStatus").textContent=r.ok?"تم فك ارتباط جهاز الطالب ✓ — يستطيع الآن الدخول من هاتفه الجديد":"تعذّر فك الارتباط، حاول مرة أخرى"});
   else if(b.dataset.act){const s=ST.find(x=>x.code===b.dataset.act);if(!s)return;b.disabled=true;const r=await api("setStatus",{adminPass:ADMIN_PASS,code:s.code,active:!s.active});if(r.ok){s.active=!s.active;renderReg()}else{b.disabled=false;$("stStatus").textContent="تعذّر حفظ التغيير"}}
   else if(b.dataset.rdel)armed(b,async()=>{const r=await api("delete",{adminPass:ADMIN_PASS,code:b.dataset.rdel});if(r.ok){ST=ST.filter(x=>x.code!==b.dataset.rdel);renderReg()}else $("stStatus").textContent="تعذّر الحذف"});
 });
@@ -909,8 +972,8 @@ $("pwSave").onclick=async()=>{
 $("stExport").onclick=()=>{
   if(!ST.length){$("csvNote").textContent="لا توجد بيانات للتصدير.";return}
   const c=(v,t)=>{v=String(v==null?"":v).replace(/"/g,'""');return t&&v?`"=""${v}"""`:`"${v}"`};
-  const csv=["الاسم","الصف","رقم الطالب","رقم ولي الأمر","البريد الإلكتروني","كود الطالب","حالة التفعيل","تاريخ التسجيل"].map(h=>c(h)).join(",")+"\r\n"+
-    ST.map(r=>[c(r.name),c(gShort(r.grade)),c(r.phone,1),c(r.parent,1),c(r.mail),c(r.code),c(r.active?"مفعل":"غير مفعل"),c(r.at)].join(",")).join("\r\n");
+  const csv=["الاسم","الصف","رقم الطالب","رقم ولي الأمر","البريد الإلكتروني","كود الطالب","المنطقة","رقم الكشف","حالة التفعيل","تاريخ التسجيل"].map(h=>c(h)).join(",")+"\r\n"+
+    ST.map(r=>[c(r.name),c(gShort(r.grade)),c(r.phone,1),c(r.parent,1),c(r.mail),c(r.code),c(AREAS[r.area]||""),c(r.listNo),c(r.active?"مفعل":"غير مفعل"),c(r.at)].join(",")).join("\r\n");
   const ta=$("csvOut");ta.value=csv;ta.classList.remove("hidden");
   try{const bl=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),l=document.createElement("a");l.href=URL.createObjectURL(bl);l.download="سجل-الطلاب.csv";document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(l.href);l.remove()},1500)}catch(e){}
   $("csvNote").textContent="بدأ تحميل الملف (يُفتح في Excel). إن لم يبدأ التحميل داخل Google Sites فانسخ النص أعلاه والصقه في ملف بامتداد .csv";
@@ -1293,7 +1356,7 @@ async function loadSheet(){
 /* ===================== إضافات: التقدم عند فتح الفيديو، المذكرة المحمية، مخالفات التصوير ===================== */
 function autoDone(i,j){if(!CUR)return;const u=DATA[CUR.grade].units[i],l=u&&u.lessons[j];if(!l)return;const ds=doneSet(),k=dkey(u,l);if(ds.has(k))return;ds.add(k);store.set(dStore(),[...ds]);
   const b=document.querySelector(`[data-d="${i}-${j}"]`);if(b){b.classList.add("on");b.setAttribute("aria-pressed","true");b.textContent="تمت المشاهدة ✓"}updProgress()}
-function setWm(){const x=`${CUR.name} • ${CUR.phone} • ${CUR.code}`;["wm1","wm2"].forEach(i=>$(i).textContent=x);$("shName").textContent=x}
+function setWm(){const x=`${CUR.name} • ${CUR.phone} • ${CUR.code}`;["wm1","wm2"].forEach(i=>$(i).textContent=CUR.phone);$("shName").textContent=x}
 function pdfUrl(u){u=String(u);const m=/drive\.google\.com\/file\/d\/([\w-]+)/.exec(u)||(/drive\.google\.com/.test(u)&&/[?&]id=([\w-]+)/.exec(u));return m?`https://drive.google.com/file/d/${m[1]}/preview`:u}
 function openDoc(l){$("vTitle").textContent=l.t;const f=document.createElement("iframe");f.src=pdfUrl(l.pdf);f.setAttribute("referrerpolicy","no-referrer");
   $("player").classList.add("pdfm");$("player").prepend(f);setWm();moveWm();wmTimer=setInterval(moveWm,4000);$("vModal").classList.remove("hidden")}
@@ -1443,6 +1506,126 @@ loadSheet();
 })();
 </script>
 <!-- نهاية خيار المنطقة ورقم الكشف أثناء إنشاء الحساب -->
+<!-- بداية كود تقسيم شاشة المعلم (سمالوط / المنيا / أونلاين) وترتيب الكشف تصاعديًا -->
+<script>
+(function() {
+  let activeSection = 'all';
+
+  function parseRowData(tr) {
+    const cells = Array.from(tr.querySelectorAll('td'));
+    const fullText = tr.textContent || '';
+
+    // 1. تحديد القسم (سمالوط / المنيا / أونلاين)
+    let section = 'other';
+    if (fullText.includes('سمالوط') || fullText.includes('samalut')) section = 'samalut';
+    else if (fullText.includes('المنيا') || fullText.includes('minya')) section = 'minya';
+    else if (fullText.includes('أونلاين') || fullText.includes('اونلاين') || fullText.includes('online')) section = 'online';
+
+    // 2. استخراج رقم الكشف الصحيح لترتيبه 1, 2, 3...
+    let listNumber = 999999;
+    for (let i = 0; i < cells.length; i++) {
+      const txt = cells[i].textContent.trim();
+      // تجاهل رقم الهاتف (11 رقم) وكود الطالب (LAB-) والصف الدراسي (1ث/2ث/3ث/بكالوريا)
+      if (/^01\d{9}$/.test(txt) || txt.includes('LAB-') || txt.includes('ثانوي') || txt.includes('بكالوريا')) continue;
+
+      // مطابقة رقم الكشف سواء كان في خلية مستقلة أو بجانب اسم المنطقة (مثل: سمالوط - 5 أو كشف 5)
+      const explicitMatch = /(?:كشف|سمالوط|المنيا|samalut|minya)\s*[:#-]*\s*(\d{1,4})/i.exec(txt);
+      if (explicitMatch) {
+        listNumber = parseInt(explicitMatch[1], 10);
+        break;
+      }
+      if (/^\d{1,4}$/.test(txt) && cells.length >= 5 && i >= 2) {
+        listNumber = parseInt(txt, 10);
+      }
+    }
+
+    return { section, listNumber };
+  }
+
+  function renderTeacherSplitScreen() {
+    const tables = Array.from(document.querySelectorAll('table'));
+    const table = tables.find(t => {
+      const head = t.querySelector('thead')?.textContent || '';
+      return head.includes('الطالب') && (head.includes('الهاتف') || head.includes('الكود'));
+    });
+    if (!table) return;
+
+    const tbody = table.querySelector('tbody');
+    if (!tbody) return;
+
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    if (!rows.length) return;
+
+    const analyzed = rows.map(tr => ({ tr, ...parseRowData(tr) }));
+
+    // حساب عدد الطلاب في كل قسم
+    const counts = {
+      all: analyzed.length,
+      samalut: analyzed.filter(x => x.section === 'samalut').length,
+      minya: analyzed.filter(x => x.section === 'minya').length,
+      online: analyzed.filter(x => x.section === 'online').length
+    };
+
+    // إنشاء شريط تقسيم شاشة المعلم أعلى الجدول
+    const wrapper = table.parentElement;
+    if (wrapper && !document.getElementById('teacherSplitNav')) {
+      const nav = document.createElement('div');
+      nav.id = 'teacherSplitNav';
+      nav.style.cssText = 'display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px; margin-bottom:14px; padding:10px; border-radius:14px; background:rgba(79,70,229,0.08); border:1px solid rgba(79,70,229,0.25);';
+
+      const sections = [
+        { key: 'all',     title: '📋 الكل' },
+        { key: 'samalut', title: '📍 سمالوط' },
+        { key: 'minya',   title: '📍 المنيا' },
+        { key: 'online',  title: '💻 أونلاين' }
+      ];
+
+      sections.forEach(sec => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.secKey = sec.key;
+        btn.dataset.secTitle = sec.title;
+        btn.style.cssText = 'padding:9px 12px; border-radius:10px; border:1px solid rgba(79,70,229,0.35); font-family:inherit; font-size:13px; font-weight:bold; cursor:pointer; transition:all 0.2s; display:flex; align-items:center; justify-content:center; gap:6px;';
+        btn.onclick = () => {
+          activeSection = sec.key;
+          renderTeacherSplitScreen();
+        };
+        nav.appendChild(btn);
+      });
+
+      wrapper.insertBefore(nav, table);
+    }
+
+    // تحديث شكل الأزرار والعدادات
+    document.querySelectorAll('#teacherSplitNav button').forEach(btn => {
+      const k = btn.dataset.secKey;
+      const isSelected = activeSection === k;
+      btn.textContent = `${btn.dataset.secTitle} (${counts[k] || 0})`;
+      btn.style.background = isSelected ? '#4F46E5' : 'transparent';
+      btn.style.color = isSelected ? '#ffffff' : 'inherit';
+      btn.style.boxShadow = isSelected ? '0 4px 12px rgba(79,70,229,0.35)' : 'none';
+    });
+
+    // ترتيب الصفوف: سمالوط (1..ن) ثم المنيا (1..ن) ثم أونلاين
+    const orderRank = { samalut: 1, minya: 2, online: 3, other: 4 };
+    analyzed.sort((a, b) => {
+      if (activeSection === 'all' && orderRank[a.section] !== orderRank[b.section]) {
+        return orderRank[a.section] - orderRank[b.section];
+      }
+      return a.listNumber - b.listNumber;
+    });
+
+    analyzed.forEach(item => {
+      const visible = activeSection === 'all' || item.section === activeSection;
+      item.tr.style.display = visible ? '' : 'none';
+      tbody.appendChild(item.tr);
+    });
+  }
+
+  setInterval(renderTeacherSplitScreen, 600);
+})();
+</script>
+<!-- نهاية كود تقسيم شاشة المعلم (سمالوط / المنيا / أونلاين) وترتيب الكشف تصاعديًا -->
 
 </body>
 
