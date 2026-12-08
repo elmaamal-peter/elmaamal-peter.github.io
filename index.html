@@ -1448,64 +1448,6 @@ loadSheet();
   size();start();
 })();
 </script>
-<!-- بداية خيار المنطقة ورقم الكشف أثناء إنشاء الحساب -->
-<script>
-(function() {
-    function injectRegisterExtraFields() {
-    const regBtn = Array.from(document.querySelectorAll('button')).find(b =>
-      b.textContent.includes('وطلب التفعيل')
-    );
-    if (!regBtn) return;
-    const formBox = regBtn.closest('form') || regBtn.parentElement;
-    if (!formBox || formBox.querySelector('#regAreaSelect')) return;
-
-    const inputs = formBox.querySelectorAll('input, select');
-    if (inputs.length < 3) return;
-
-    const container = document.createElement('div');
-    container.style.cssText = 'display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0;';
-
-    const areaSelect = document.createElement('select');
-    areaSelect.id = 'regAreaSelect';
-    areaSelect.required = true;
-    areaSelect.style.cssText = 'width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(79,70,229,0.4); background:rgba(79,70,229,0.08); color:inherit; font-family:inherit; font-size:13px; outline:none;';
-    areaSelect.innerHTML = `
-      <option value="" style="color:#000;">-- اختر مكانك / نوع الدراسة --</option>
-      <option value="طالب في المنيا" style="color:#000;">📍 طالب في المنيا</option>
-      <option value="طالب في سمالوط" style="color:#000;">📍 طالب في سمالوط</option>
-      <option value="طالب أونلاين" style="color:#000;">💻 طالب أونلاين</option>
-    `;
-
-    const listInput = document.createElement('input');
-    listInput.id = 'regListNumInput';
-    listInput.type = 'text';
-    listInput.placeholder = 'رقمك في الكشف (اختياري للأونلاين)';
-    listInput.style.cssText = 'width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(79,70,229,0.4); background:rgba(79,70,229,0.08); color:inherit; font-family:inherit; font-size:13px; outline:none;';
-
-    container.appendChild(areaSelect);
-    container.appendChild(listInput);
-    regBtn.parentElement.insertBefore(container, regBtn);
-  }
-
-  const origFetch = window.fetch;
-  window.fetch = function(url, opts) {
-    if (opts && typeof opts.body === 'string' && opts.body.includes('"register"')) {
-      try {
-        const payload = JSON.parse(opts.body);
-        const areaEl = document.getElementById('regAreaSelect');
-        const listEl = document.getElementById('regListNumInput');
-        if (areaEl) payload.area = areaEl.value;
-        if (listEl) payload.listNum = listEl.value.trim();
-        opts.body = JSON.stringify(payload);
-      } catch(e) {}
-    }
-    return origFetch.apply(this, arguments);
-  };
-
-  setInterval(injectRegisterExtraFields, 500);
-})();
-</script>
-<!-- نهاية خيار المنطقة ورقم الكشف أثناء إنشاء الحساب -->
 <!-- بداية كود تقسيم شاشة المعلم (الكل / سمالوط / المنيا / أونلاين) وترتيب رقم الكشف تصاعديًا -->
 <script>
 (function() {
