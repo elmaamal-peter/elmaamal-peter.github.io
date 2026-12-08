@@ -18,7 +18,30 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="منصة المعمل - أ/ بيتر مجدي | كيمياء الثانوية العامة (1ث - 2ث - 3ث)">
 <meta name="twitter:description" content="منصة المعمل التعليمية للأستاذ بيتر مجدي لتدريس مادة الكيمياء لطلاب الصف الأول والثاني والثالث الثانوي - شروحات مسجلة، مذكرات، واختبارات إلكترونية.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"منصة المعمل - أ/ بيتر مجدي","description":"منصة المعمل التعليمية للأستاذ بيتر مجدي لتدريس مادة الكيمياء لطلاب الصف الأول والثاني والثالث الثانوي - شروحات مسجلة، مذكرات، واختبارات إلكترونية.","inLanguage":"ar","knowsAbout":["كيمياء الصف الأول الثانوي","كيمياء الصف الثاني الثانوي","كيمياء الصف الثالث الثانوي"]}</script>
+
+<link rel="icon" type="image/png" href="peter.jpg">
+<link rel="apple-touch-icon" href="peter.jpg">
+<link rel="shortcut icon" href="peter.jpg">
+<meta name="theme-color" content="#4F46E5">
+<meta property="og:image" content="https://elmaamal-peter.github.io/peter.jpg">
+<meta name="twitter:image" content="https://elmaamal-peter.github.io/peter.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://elmaamal-peter.github.io/#website","url":"https://elmaamal-peter.github.io/","name":"منصة المعمل - د. بيتر مجدي","alternateName":"المعمل","inLanguage":"ar"},{"@type":"EducationalOrganization","@id":"https://elmaamal-peter.github.io/#org","name":"المعمل - د. بيتر مجدي","url":"https://elmaamal-peter.github.io/","logo":"https://elmaamal-peter.github.io/peter.jpg","image":"https://elmaamal-peter.github.io/peter.jpg","description":"منصة المعمل التعليمية لتدريس الكيمياء للصفوف الأول والثاني والثالث الثانوي و2 بكالوريا.","knowsAbout":["كيمياء 1ث","كيمياء 2ث","كيمياء 3ث","كيمياء 2 بكالوريا"]}]}</script>
+<script>
+/* PWA: Manifest مدمج + Service Worker (الملف sw.js بجوار index.html) */
+(function(){try{var u=function(p){return new URL(p,location.href).href},ic=u("peter.jpg");
+var m={name:"منصة المعمل - د. بيتر مجدي",short_name:"المعمل",lang:"ar",dir:"rtl",start_url:u("./"),scope:u("./"),display:"standalone",background_color:"#000000",theme_color:"#4F46E5",icons:[{src:ic,sizes:"192x192",type:"image/png",purpose:"any"},{src:ic,sizes:"512x512",type:"image/png",purpose:"any"},{src:ic,sizes:"512x512",type:"image/png",purpose:"maskable"}]};
+var l=document.createElement("link");l.rel="manifest";l.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(m));document.head.appendChild(l);
+if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}catch(e){}})();
+</script>
+<style>
+#guard{background:#000!important;-webkit-backdrop-filter:blur(30px)!important;backdrop-filter:blur(30px)!important}
+#guard p{color:#ff3b3b!important}
+.wm{opacity:.42!important;font-size:clamp(.8rem,2.6vw,1.25rem)!important}
+.player.pdfm{aspect-ratio:auto;height:min(82vh,900px);width:min(100%,900px)}
+.player.pdfm iframe{width:100%;height:100%;border:0;background:#fff}
+.player.pdfm .shield{width:72px;left:auto;right:0;height:56px;background:transparent}.player.pdfm .shield span{display:none}
+.vio-t{width:100%;border-collapse:collapse;font-size:.88rem}.vio-t th,.vio-t td{border-bottom:1px solid var(--line);padding:8px;text-align:right}
+</style>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <!-- منصة المعمل: حسابات الطلاب عبر Google Apps Script (انظر Code.gs و STUDENTS_API_URL أسفل الكود) -->
 <style>
@@ -273,7 +296,7 @@ body.guarded iframe{visibility:hidden}
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
-<div id="guard" role="alertdialog"><div class="gbox"><p id="gMsg"></p><button class="btn big" id="guardBtn" type="button">أنا الطالب — متابعة</button></div></div>
+<div id="guard" role="alertdialog"><div class="gbox"><p id="gMsg"></p><button class="btn big" id="guardBtn" type="button">أنا الطالب — استئناف المشاهدة</button></div></div>
 <div class="wrap">
 
 <!-- ========== الشعار ========== -->
@@ -305,7 +328,7 @@ body.guarded iframe{visibility:hidden}
         <b class="fm">Full Mark</b>
       </div>
       <p class="slogan">معادلة موزونة ومجربة — <b>#معاك_لحد_الدرجة_النهائية</b></p>
-      <div class="badges" id="gradeBadges"><span>1 ثانوي عام</span><span>2 ثانوي عام</span><span>3 ثانوي عام</span></div>
+      <div class="badges" id="gradeBadges"><span>1 ثانوي عام</span><span>2 ثانوي عام</span><span>3 ثانوي عام</span><span>2 بكالوريا</span></div>
       <div class="hero-act">
         <a class="btn green" id="heroWa" target="_blank" rel="noopener">واتساب 📲</a>
         <a class="btn ghost" id="heroCall">اتصال 📞</a>
@@ -357,7 +380,7 @@ body.guarded iframe{visibility:hidden}
       <option value="">اختر الصف</option>
       <option value="1">الصف الأول الثانوي (1ث)</option>
       <option value="2">الصف الثاني الثانوي (2ث)</option>
-      <option value="3">الصف الثالث الثانوي (3ث)</option>
+      <option value="3">الصف الثالث الثانوي (3ث)</option><option value="4">2 بكالوريا</option>
     </select><div class="err" data-for="f_grade"></div>
     <label for="f_pass">كلمة المرور (6 أحرف على الأقل)</label>
     <input id="f_pass" type="password" required autocomplete="new-password"><div class="err" data-for="f_pass"></div>
@@ -471,12 +494,12 @@ body.guarded iframe{visibility:hidden}
       <button class="btn full" id="tEnter" type="button">دخول</button>
     </div>
     <div id="tTool" class="hidden">
-      <div class="tabs"><button class="btn" id="tbStu" type="button">سجل الطلاب</button><button class="btn ghost" id="tbCnt" type="button">إدارة الحصص والمحتوى</button><button class="btn ghost" id="tbGr" type="button">الدرجات</button><button class="btn ghost" id="tbMsg" type="button">الرسائل والإشعارات</button><button class="btn ghost" id="tbHon" type="button">لوحة الشرف</button></div>
+      <div class="tabs"><button class="btn" id="tbStu" type="button">سجل الطلاب</button><button class="btn ghost" id="tbCnt" type="button">إدارة الحصص والمحتوى</button><button class="btn ghost" id="tbGr" type="button">الدرجات</button><button class="btn ghost" id="tbMsg" type="button">الرسائل والإشعارات</button><button class="btn ghost" id="tbHon" type="button">لوحة الشرف</button><button class="btn ghost" id="tbVio" type="button">تنبيهات الحماية ومخالفات التصوير 🚨</button></div>
       <div id="tabCnt" class="hidden">
         <div class="ed nl-card" id="nlCard">
           <div class="edh"><b>➕ إضافة حصة جديدة إلى الجدول مباشرة</b></div>
           <div class="row">
-            <div style="flex:1;min-width:130px"><label for="nlGrade">الصف الدراسي</label><select id="nlGrade"><option value="1">1ث</option><option value="2">2ث</option><option value="3">3ث</option></select></div>
+            <div style="flex:1;min-width:130px"><label for="nlGrade">الصف الدراسي</label><select id="nlGrade"><option value="1">1ث</option><option value="2">2ث</option><option value="3">3ث</option><option value="4">2 بكالوريا</option></select></div>
             <div style="flex:2;min-width:190px"><label for="nlUnit">اسم الباب</label><input id="nlUnit" list="nlUnits" autocomplete="off" maxlength="120" placeholder="اختر من الأبواب الموجودة أو اكتب اسم باب جديد"><datalist id="nlUnits"></datalist></div>
           </div>
           <label for="nlTitle">عنوان الحصة / المحاضرة</label><input id="nlTitle" maxlength="150" autocomplete="off">
@@ -498,7 +521,7 @@ body.guarded iframe{visibility:hidden}
           <div id="nlList"></div>
         </div>
         <label for="edGrade">الصف الدراسي (للتعديل اليدوي المتقدم)</label>
-        <select id="edGrade"><option value="1">الصف الأول الثانوي (1ث)</option><option value="2">الصف الثاني الثانوي (2ث)</option><option value="3">الصف الثالث الثانوي (3ث)</option></select>
+        <select id="edGrade"><option value="1">الصف الأول الثانوي (1ث)</option><option value="2">الصف الثاني الثانوي (2ث)</option><option value="3">الصف الثالث الثانوي (3ث)</option><option value="4">2 بكالوريا</option></select>
         <div id="edList"></div>
         <div class="row"><button class="btn blue" id="edAdd" type="button">+ إضافة باب جديد</button><button class="btn" id="edExport" type="button">تصدير / نسخ الكود المحدّث</button></div>
         <button class="btn green full" id="edSave" type="button">حفظ الإعدادات والخروج 💾</button>
@@ -531,6 +554,11 @@ body.guarded iframe{visibility:hidden}
         <p class="note" id="hMsg"></p>
         <div id="hList"></div>
       </div>
+      <div id="tabVio" class="hidden">
+        <div class="row"><button class="btn" id="vioRefresh" type="button">🔄 تحديث</button><button class="btn ghost" id="vioClear" type="button">🗑️ مسح السجل</button></div>
+        <p class="note" id="vioStatus"></p>
+        <div class="tbl-w"><table class="vio-t"><thead><tr><th>الاسم</th><th>الهاتف</th><th>الحصة</th><th>عدد المحاولات</th><th>التاريخ</th><th></th></tr></thead><tbody id="vioBody"></tbody></table></div>
+      </div>
       <div id="tabStu" class="hidden">
         <div class="row"><button class="btn" id="stRefresh" type="button">🔄 تحديث القائمة</button><button class="btn blue" id="stExport" type="button">تصدير السجل (Excel / CSV)</button></div>
         <p class="note" id="stStatus"></p>
@@ -554,7 +582,7 @@ const TEACHER_WA = "201009069893";
 const TEACHER_PASS = "01009069893asdfghjkl"; // كلمة سر المدرس
 /* ---------- ربط الحصص بـ Google Sheets (اختياري) ----------
    1) أنشئ جدولًا بالأعمدة بهذا الترتيب: الصف | الباب | الحصة | فيديو | مذكرة | اختبار
-      (الصف: 1 أو 2 أو 3 — كل سطر = حصة — الحصص ذات الباب المتطابق تُجمع تحت باب واحد بترتيب الأسطر).
+      (الصف: 1 أو 2 أو 3 أو 4 (= 2 بكالوريا) — كل سطر = حصة — الحصص ذات الباب المتطابق تُجمع تحت باب واحد بترتيب الأسطر).
    2) من Google Sheets: ملف ← مشاركة ← نشر على الويب ← اختر الورقة وصيغة CSV ← نشر.
    3) انسخ الرابط الناتج بين علامتي التنصيص بالأسفل. إذا بقي فارغًا أو فشل التحميل تُستخدم البيانات المدمجة DATA. */
 const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTmPE4pl-kW-ghQ7PEmTRZneUq--3_6NQK3cjbjVMyA2fFUuTVsJq1J0tmdYyaFjtZCw4pW5ytyPdbP/pub?output=csv";
@@ -591,13 +619,14 @@ const DATA = {
    {t:"قانون هس",video:"",pdf:"",quiz:""}]},
   {t:"الكيمياء العضوية",lessons:[
    {t:"الهيدروكربونات",video:"",pdf:"",quiz:""},
-   {t:"الكحولات والإيثرات",video:"",pdf:"",quiz:""}]}]}
+   {t:"الكحولات والإيثرات",video:"",pdf:"",quiz:""}]}]},
+ 4:{name:"2 بكالوريا",short:"2 بكالوريا",units:[]}
 };
 /*DATA-END*/
 /* حفظ تعديلات المعلم في هذا المتصفح: يُطبَّق فقط ما دام DATA المدمج لم يتغيّر في الملف */
 const K_CONTENT="lab_content",DATA_BASE=JSON.stringify(DATA);
 (function(){try{const v=JSON.parse(localStorage.getItem(K_CONTENT));
-  if(v&&v.base===DATA_BASE&&v.data)[1,2,3].forEach(g=>{if(v.data[g]&&Array.isArray(v.data[g].units))DATA[g].units=v.data[g].units})}catch(e){}})();
+  if(v&&v.base===DATA_BASE&&v.data)[1,2,3,4].forEach(g=>{if(v.data[g]&&Array.isArray(v.data[g].units))DATA[g].units=v.data[g].units})}catch(e){}})();
 
 /* ===================== أدوات ===================== */
 const $=id=>document.getElementById(id);
@@ -611,7 +640,7 @@ function setAv(el,src,txt){el.textContent="";if(src){const i=new Image();i.alt="
 const logoSVG=(txt,size)=>`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" ${size?`style="width:${size}px;height:${size}px"`:""}>
  <polygon points="50,5 89,27.5 89,72.5 50,95 11,72.5 11,27.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
  <polygon points="50,17 78.5,33.5 78.5,66.5 50,83 21.5,66.5 21.5,33.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/>
- <text x="50" y="${txt.length>2?57:58}" text-anchor="middle" font-family="Cairo,Tahoma,sans-serif" font-weight="800" font-size="${txt.length>2?22:26}" fill="currentColor">${txt}</text></svg>`;
+ <text x="50" y="${txt.length>2?57:58}" text-anchor="middle" font-family="Cairo,Tahoma,sans-serif" font-weight="800" font-size="${txt.length>8?14:txt.length>2?22:26}" fill="currentColor">${txt}</text></svg>`;
 
 
 /* ===================== العرض ===================== */
@@ -702,16 +731,16 @@ function openClass(r){
   $("stName").textContent=r.name;$("stGrade").textContent=g.name;
   const lnk=(h,t)=>okL(h)?`<a class="btn ghost" href="${sEsc(h)}" target="_blank" rel="noopener">${t}</a>`:`<button class="btn ghost" type="button" disabled>${t}</button>`;
   $("units").innerHTML=g.units.map((u,i)=>`<article class="unit"><button class="uhead" type="button" aria-expanded="false" data-tg><span class="uh-main"><small>${bLabel(i)}</small><b>${sEsc(u.t)}</b><span class="umeta">▶ ${u.lessons.length} محاضرة</span><span class="uprog"><span class="uprog-t">تقدمك: <span class="ud" data-ud="${i}">${unitDone(u)}</span> من ${u.lessons.length}</span><span class="ubar"><span class="ufill" data-uf="${i}" style="width:${u.lessons.length?Math.round(unitDone(u)*100/u.lessons.length):0}%"></span></span></span><span class="uopen">افتح الباب <span class="chev" aria-hidden="true">⌄</span></span></span></button>
-   <div class="lessons"><div class="lin">${u.lessons.length?u.lessons.map((l,j)=>`<div class="les"><small>${lLabel(j)}</small><div class="lrow"><span class="lt">${sEsc(l.t)}</span><button class="dn${ds.has(dkey(u,l))?" on":""}" type="button" data-d="${i}-${j}" aria-pressed="${ds.has(dkey(u,l))}">تمت المذاكرة ✓</button></div><div class="lacts">
+   <div class="lessons"><div class="lin">${u.lessons.length?u.lessons.map((l,j)=>`<div class="les"><small>${lLabel(j)}</small><div class="lrow"><span class="lt">${sEsc(l.t)}</span><button class="dn${ds.has(dkey(u,l))?" on":""}" type="button" disabled data-d="${i}-${j}" aria-pressed="${ds.has(dkey(u,l))}">${ds.has(dkey(u,l))?"تمت المشاهدة ✓":"لم تُشاهد بعد"}</button></div><div class="lacts">
      ${l.video?`<button class="btn blue" type="button" data-v="${i}-${j}">▶ مشاهدة فيديو الحصة</button>`:`<button class="btn blue" type="button" disabled>▶ الفيديو قريبًا</button>`}
-     ${lnk(l.pdf,"⬇ تحميل مذكرة الحصة PDF")}${lnk(l.quiz,"✎ حل اختبار الحصة")}</div></div>`).join(""):'<div class="empty">لا توجد حصص في هذا الباب بعد.</div>'}</div></div></article>`).join("")||'<p class="note">لا يوجد محتوى لهذا الصف بعد.</p>';
+     ${okL(l.pdf)?`<button class="btn ghost" type="button" data-p="${i}-${j}">📄 فتح المذكرة PDF</button>`:`<button class="btn ghost" type="button" disabled>📄 فتح المذكرة PDF</button>`}${lnk(l.quiz,"✎ حل اختبار الحصة")}</div></div>`).join(""):'<div class="empty">لا توجد حصص في هذا الباب بعد.</div>'}</div></div></article>`).join("")||'<p class="note">لا يوجد محتوى لهذا الصف بعد.</p>';
   setTop();updProgress();renderCont();fillPhotos();annRender();loadMsgs();loadHonor();show("classScreen");
 }
 $("units").addEventListener("click",e=>{
   const h=e.target.closest("[data-tg]");
   if(h){const a=h.closest(".unit"),o=a.classList.toggle("open");h.setAttribute("aria-expanded",o);return}
   const b=e.target.closest("[data-v]");
-  if(b){const [i,j]=b.dataset.v.split("-").map(Number);const l=DATA[CUR.grade].units[i].lessons[j];if(l&&l.video)openVideo(l)}
+  if(b){const [i,j]=b.dataset.v.split("-").map(Number);const l=DATA[CUR.grade].units[i].lessons[j];if(l&&l.video){openVideo(l);autoDone(i,j)}}
 });
 $("logoutBtn").onclick=()=>{store.del(K_SESS);CUR=null;show("landing")};
 
@@ -723,7 +752,7 @@ function openVideo(u){
   f.src=`https://rumble.com/embed/${u.video}/`;   /* بدون allowfullscreen عمدًا: زر ملء الشاشة داخل Rumble يُعطَّل ويبقى زر المنصة (فتبقى العلامة المائية) */
   f.allow="autoplay; encrypted-media";f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
   $("player").prepend(f);
-  const txt=`${CUR.name} • ${CUR.phone}`;["wm1","wm2"].forEach(i=>$(i).textContent=txt);$("shName").textContent=txt;
+  setWm();
   moveWm();wmTimer=setInterval(moveWm,4000);
   $("vModal").classList.remove("hidden");
 }
@@ -732,7 +761,7 @@ function moveWm(){
     el.style.top=(12+Math.random()*(i?21:35)+(i?45:0))+"%";
     el.style.left=(2+Math.random()*50)+"%"});
 }
-function closeVideo(){clearInterval(wmTimer);exitFs();const f=$("player").querySelector("iframe");if(f)f.remove();$("vModal").classList.add("hidden")}
+function closeVideo(){clearInterval(wmTimer);$("player").classList.remove("pdfm");exitFs();const f=$("player").querySelector("iframe");if(f)f.remove();$("vModal").classList.add("hidden")}
 $("vClose").onclick=closeVideo;
 /* ملء الشاشة: الحاوية الأب (المشغل + العلامة المائية + طبقة الحماية) */
 const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
@@ -774,9 +803,9 @@ document.addEventListener("dragstart",e=>e.preventDefault());
 
 /* ===================== الصفحة الرئيسية ===================== */
 function renderLanding(){
-  $("tPhoto").innerHTML=`<img src="${TEACHER_PHOTO||"peter.png"}" alt="د/ بيتر مجدي" onerror="this.outerHTML='<div class=phfb>'+logoSVG('المعمل')+'<b>د/ بيتر مجدي</b></div>'">`;
+  $("tPhoto").innerHTML=`<img src="${TEACHER_PHOTO||"peter.jpg"}" alt="د/ بيتر مجدي" onerror="this.outerHTML='<div class=phfb>'+logoSVG('المعمل')+'<b>د/ بيتر مجدي</b></div>'">`;
   $("tBio").textContent=TEACHER_BIO;
-  $("gradeCards").innerHTML=[1,2,3].map(g=>`<div class="gc">${logoSVG(DATA[g].short)}<b>${DATA[g].name}</b><span>${DATA[g].units.length} أبواب · ${DATA[g].units.reduce((n,u)=>n+u.lessons.length,0)} حصة</span></div>`).join("");
+  $("gradeCards").innerHTML=[1,2,3,4].map(g=>`<div class="gc">${logoSVG(DATA[g].short)}<b>${DATA[g].name}</b><span>${DATA[g].units.length} أبواب · ${DATA[g].units.reduce((n,u)=>n+u.lessons.length,0)} حصة</span></div>`).join("");
 }
 renderLanding();
 
@@ -785,7 +814,7 @@ let taps=0,tapT=null;
 $("logoBtn").onclick=()=>{taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;$("tModal").classList.remove("hidden");$("tPass").focus()}};
 $("tEnter").onclick=async()=>{const er=await adminAuth($("tPass").value);if(er){$("tErr").textContent=er;return}$("tErr").textContent="";openAdmin()};
 $("tPass").addEventListener("keydown",e=>{if(e.key==="Enter")$("tEnter").click()});
-function tab(n){[["cnt","tabCnt","tbCnt"],["stu","tabStu","tbStu"],["gr","tabGr","tbGr"],["msg","tabMsg","tbMsg"],["hon","tabHon","tbHon"]].forEach(([k,p,b])=>{$(p).classList.toggle("hidden",n!==k);$(b).classList.toggle("ghost",n!==k)});if(n==="cnt")nlRefresh();if(n==="stu")loadStudents();if(n==="gr"){if(!$("grDt").value)$("grDt").value=new Date().toISOString().slice(0,10);loadStudents().then(fillGrSel)}if(n==="msg")loadAdminMsgs();if(n==="hon"){loadAdminHon();loadStudents().then(fillHonSel)}}
+function tab(n){[["cnt","tabCnt","tbCnt"],["stu","tabStu","tbStu"],["gr","tabGr","tbGr"],["msg","tabMsg","tbMsg"],["hon","tabHon","tbHon"],["vio","tabVio","tbVio"]].forEach(([k,p,b])=>{$(p).classList.toggle("hidden",n!==k);$(b).classList.toggle("ghost",n!==k)});if(n==="cnt")nlRefresh();if(n==="stu")loadStudents();if(n==="gr"){if(!$("grDt").value)$("grDt").value=new Date().toISOString().slice(0,10);loadStudents().then(fillGrSel)}if(n==="msg")loadAdminMsgs();if(n==="hon"){loadAdminHon();loadStudents().then(fillHonSel)}if(n==="vio")loadVio()}
 $("tbCnt").onclick=()=>tab("cnt");$("tbStu").onclick=()=>tab("stu");
 const closeAdmin=()=>{$("tModal").classList.add("hidden");$("tLogin").classList.remove("hidden");$("tTool").classList.add("hidden");$("tPass").value="";$("tErr").textContent="";$("exOut").classList.add("hidden");$("exNote").textContent="";$("saveMsg").textContent="";$("stSearch").value="";$("pwPanel").classList.add("hidden");$("csvOut").classList.add("hidden");$("csvNote").textContent="";ADMIN_PASS="";$("nlMsg").textContent="";$("nlErr").textContent="";tab("cnt")};
 $("tClose").onclick=closeAdmin;$("tCloseTop").onclick=closeAdmin;
@@ -1023,7 +1052,7 @@ $("heroWa").href=waLink("السلام عليكم، أريد الاستفسار �
 $("heroCall").href="tel:"+TEACHER_PHONE;
 
 /* ===================== الدفعة الثالثة ===================== */
-const tImg=()=>`<img src="${TEACHER_PHOTO||"peter.png"}" alt="د/ بيتر مجدي" onerror="this.outerHTML='<div class=phfb>'+logoSVG('المعمل')+'<b>د/ بيتر</b></div>'">`;
+const tImg=()=>`<img src="${TEACHER_PHOTO||"peter.jpg"}" alt="د/ بيتر مجدي" onerror="this.outerHTML='<div class=phfb>'+logoSVG('المعمل')+'<b>د/ بيتر</b></div>'">`;
 function fillPhotos(){
   ["annPh","heroPh"].forEach(id=>{const el=$(id);if(el&&!el.firstChild)el.innerHTML=tImg()});
   const n=String(CUR.name||"").trim().split(/\s+/)[0]||"";
@@ -1139,8 +1168,15 @@ $("hList").addEventListener("click",e=>{const b=e.target.closest("[data-dh]");if
 
 /* ===================== أقصى حماية للشاشة ===================== */
 const isTyping=()=>{const a=document.activeElement;return !!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)};
-function guardOn(){if(!CUR)return;$("gMsg").textContent=`⚠️ ممنوع تصوير أو تسجيل الشاشة — حسابك مراقب: ${CUR.name} - ${CUR.phone}`;document.body.classList.add("guarded")}
-$("guardBtn").onclick=()=>document.body.classList.remove("guarded");
+let VIO_T=0;
+function guardOn(){if(!CUR)return;
+  $("gMsg").textContent=`⚠️ ممنوع تصوير أو تسجيل الشاشة — حسابك مراقب: ${CUR.name} - ${CUR.phone}`;
+  if(!document.body.classList.contains("guarded")){
+    document.querySelectorAll("#player iframe").forEach(f=>{if(f.src&&f.src!=="about:blank"){f.dataset.s=f.src;f.src="about:blank"}});
+    clipClear();
+    if(!$("vModal").classList.contains("hidden")&&Date.now()-VIO_T>3000){VIO_T=Date.now();api("logViolation",{code:CUR.code,name:CUR.name,phone:CUR.phone,grade:CUR.grade,lesson:$("vTitle").textContent})}}
+  document.body.classList.add("guarded")}
+$("guardBtn").onclick=()=>{document.body.classList.remove("guarded");document.querySelectorAll("#player iframe").forEach(f=>{if(f.dataset.s){f.src=f.dataset.s;delete f.dataset.s}})};
 const clipClear=()=>{try{navigator.clipboard.writeText(" ").catch(()=>{})}catch(e){}};
 window.addEventListener("blur",()=>setTimeout(()=>{const a=document.activeElement;if(a&&a.tagName==="IFRAME")return;if(!document.hasFocus())guardOn()},80));
 document.addEventListener("visibilitychange",()=>{if(document.hidden)guardOn()});
@@ -1239,10 +1275,11 @@ function parseCSV(t){const rows=[];let r=[],c="",q=false;t=t.replace(/^\ufeff/,"
     else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;r.push(c);c="";rows.push(r);r=[]}else c+=ch}
   if(c!==""||r.length){r.push(c);rows.push(r)}return rows}
 function dataFromRows(rows){
-  const D={1:[],2:[],3:[]};let n=0;
-  for(const r of rows){const m=/[123]/.exec(toLatin((r[0]||"").trim()));if(!m)continue;
+  const D={1:[],2:[],3:[],4:[]};let n=0;
+  const gradeKey=v=>{v=toLatin(String(v||"")).trim();if(/بكالوريا|بكلوريا|bac/i.test(v)||/^4$/.test(v))return"4";const m=/[123]/.exec(v);return m?m[0]:""};
+  for(const r of rows){const gk=gradeKey(r[0]);if(!gk)continue;
     const ut=(r[1]||"").trim(),lt=(r[2]||"").trim();if(!ut||!lt)continue;
-    let u=D[m[0]].find(x=>x.t===ut);if(!u){u={t:ut,lessons:[]};D[m[0]].push(u)}
+    let u=D[gk].find(x=>x.t===ut);if(!u){u={t:ut,lessons:[]};D[gk].push(u)}
     u.lessons.push({t:lt,video:vidId((r[3]||"").trim()),pdf:(r[4]||"").trim(),quiz:(r[5]||"").trim(),id:(r[6]||"").trim()});n++}
   return n?D:null}
 async function loadSheet(){
@@ -1250,9 +1287,27 @@ async function loadSheet(){
   try{const res=await fetch(SHEET_CSV_URL,{cache:"no-store"});if(!res.ok)throw 0;
     const D=dataFromRows(parseCSV(await res.text()));if(!D)return;
     nlApply(D);
-    [1,2,3].forEach(g=>{DATA[g].units=D[g]});renderLanding();
+    [1,2,3,4].forEach(g=>{DATA[g].units=D[g]});renderLanding();
     if(CUR&&!$("classScreen").classList.contains("hidden"))openClass(CUR);
   }catch(e){/* احتياطي: البيانات المدمجة */}}
+/* ===================== إضافات: التقدم عند فتح الفيديو، المذكرة المحمية، مخالفات التصوير ===================== */
+function autoDone(i,j){if(!CUR)return;const u=DATA[CUR.grade].units[i],l=u&&u.lessons[j];if(!l)return;const ds=doneSet(),k=dkey(u,l);if(ds.has(k))return;ds.add(k);store.set(dStore(),[...ds]);
+  const b=document.querySelector(`[data-d="${i}-${j}"]`);if(b){b.classList.add("on");b.setAttribute("aria-pressed","true");b.textContent="تمت المشاهدة ✓"}updProgress()}
+function setWm(){const x=`${CUR.name} • ${CUR.phone} • ${CUR.code}`;["wm1","wm2"].forEach(i=>$(i).textContent=x);$("shName").textContent=x}
+function pdfUrl(u){u=String(u);const m=/drive\.google\.com\/file\/d\/([\w-]+)/.exec(u)||(/drive\.google\.com/.test(u)&&/[?&]id=([\w-]+)/.exec(u));return m?`https://drive.google.com/file/d/${m[1]}/preview`:u}
+function openDoc(l){$("vTitle").textContent=l.t;const f=document.createElement("iframe");f.src=pdfUrl(l.pdf);f.setAttribute("referrerpolicy","no-referrer");
+  $("player").classList.add("pdfm");$("player").prepend(f);setWm();moveWm();wmTimer=setInterval(moveWm,4000);$("vModal").classList.remove("hidden")}
+$("units").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b||!CUR)return;
+  const [i,j]=b.dataset.p.split("-").map(Number),l=DATA[CUR.grade].units[i].lessons[j];if(l&&okL(l.pdf))openDoc(l)});
+let VIO=[];
+async function loadVio(){const s=$("vioStatus");s.textContent="جارٍ التحميل...";
+  const r=await api("violations",{adminPass:ADMIN_PASS});if(!r.ok){s.textContent=r.error==="network"?"تعذّر الاتصال بالخادم":"تعذّر التحميل";return}
+  VIO=Array.isArray(r.violations)?r.violations:[];s.textContent=VIO.length?`عدد الطلاب المخالفين: ${VIO.length}`:"لا توجد مخالفات ✅";
+  $("vioBody").innerHTML=VIO.map(v=>`<tr><td>${esc(v.name)}</td><td dir="ltr">${esc(v.phone)}</td><td>${esc(v.lesson)}</td><td>${esc(v.count)}</td><td>${esc(v.at)}</td><td><button class="btn ghost" type="button" data-vd="${esc(v.code)}">تعطيل الحساب</button></td></tr>`).join("")}
+$("tbVio").onclick=()=>tab("vio");$("vioRefresh").onclick=loadVio;
+$("vioClear").onclick=function(){armed(this,async()=>{const r=await api("clearViolations",{adminPass:ADMIN_PASS});if(r.ok)loadVio();else $("vioStatus").textContent="تعذّر مسح السجل"})};
+$("vioBody").addEventListener("click",async e=>{const b=e.target.closest("[data-vd]");if(!b)return;b.disabled=true;
+  const r=await api("setStatus",{adminPass:ADMIN_PASS,code:b.dataset.vd,active:false});b.textContent=r.ok?"تم التعطيل ✓":"فشل";if(!r.ok)b.disabled=false});
 route();
 loadSheet();
 </script>
@@ -1330,6 +1385,66 @@ loadSheet();
   size();start();
 })();
 </script>
+<!-- بداية خيار المنطقة ورقم الكشف أثناء إنشاء الحساب -->
+<script>
+(function() {
+  function injectRegisterExtraFields() {
+    const regBtn = Array.from(document.querySelectorAll('button')).find(b =>
+      b.textContent.includes('إنشاء الحساب') || b.textContent.includes('تسجيل جديد') || b.textContent.includes('إنشاء حساب')
+    );
+    if (!regBtn) return;
+
+    const formBox = regBtn.closest('form') || regBtn.parentElement;
+    if (!formBox || formBox.querySelector('#regAreaSelect')) return;
+
+    const inputs = formBox.querySelectorAll('input, select');
+    if (inputs.length < 3) return;
+
+    const container = document.createElement('div');
+    container.style.cssText = 'display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0;';
+
+    const areaSelect = document.createElement('select');
+    areaSelect.id = 'regAreaSelect';
+    areaSelect.required = true;
+    areaSelect.style.cssText = 'width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(79,70,229,0.4); background:rgba(79,70,229,0.08); color:inherit; font-family:inherit; font-size:13px; outline:none;';
+    areaSelect.innerHTML = `
+      <option value="" style="color:#000;">-- اختر مكانك / نوع الدراسة --</option>
+      <option value="طالب في المنيا" style="color:#000;">📍 طالب في المنيا</option>
+      <option value="طالب في سمالوط" style="color:#000;">📍 طالب في سمالوط</option>
+      <option value="طالب أونلاين" style="color:#000;">💻 طالب أونلاين</option>
+    `;
+
+    const listInput = document.createElement('input');
+    listInput.id = 'regListNumInput';
+    listInput.type = 'text';
+    listInput.placeholder = 'رقمك في الكشف (اختياري للأونلاين)';
+    listInput.style.cssText = 'width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(79,70,229,0.4); background:rgba(79,70,229,0.08); color:inherit; font-family:inherit; font-size:13px; outline:none;';
+
+    container.appendChild(areaSelect);
+    container.appendChild(listInput);
+    regBtn.parentElement.insertBefore(container, regBtn);
+  }
+
+  const origFetch = window.fetch;
+  window.fetch = function(url, opts) {
+    if (opts && typeof opts.body === 'string' && opts.body.includes('"register"')) {
+      try {
+        const payload = JSON.parse(opts.body);
+        const areaEl = document.getElementById('regAreaSelect');
+        const listEl = document.getElementById('regListNumInput');
+        if (areaEl) payload.area = areaEl.value;
+        if (listEl) payload.listNum = listEl.value.trim();
+        opts.body = JSON.stringify(payload);
+      } catch(e) {}
+    }
+    return origFetch.apply(this, arguments);
+  };
+
+  setInterval(injectRegisterExtraFields, 500);
+})();
+</script>
+<!-- نهاية خيار المنطقة ورقم الكشف أثناء إنشاء الحساب -->
+
 </body>
 
 
