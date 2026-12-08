@@ -259,6 +259,16 @@ body.guarded iframe{visibility:hidden}
 #mText{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--txt);font:inherit;resize:vertical}
 .quote{font-family:'Amiri','Cairo',serif;font-size:clamp(1.35rem,3.4vw,2.1rem);line-height:2;font-weight:700;color:var(--gold);text-shadow:0 0 22px rgba(var(--gold-rgb),.3);margin-bottom:6px}
 .quote.sm{font-size:1.15rem;line-height:1.9;text-align:center;margin:6px 0 12px;padding:10px 12px;border-radius:12px;background:rgba(var(--gold-rgb),.08);text-shadow:none}
+
+/* ===== نموذج إضافة/حذف الحصص (لوحة المعلم) ===== */
+.nl-card{border-right-color:var(--blue)}
+.nl-busy{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;padding:10px;border-radius:10px;background:rgba(var(--blue-rgb),.1);color:var(--txt);font-weight:700}
+.nl-spin{width:20px;height:20px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--gold);animation:nlspin .8s linear infinite;flex:none}
+@keyframes nlspin{to{transform:rotate(360deg)}}
+.nl-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.nl-row:last-child{border-bottom:0}.nl-info{min-width:0;display:flex;flex-direction:column;gap:2px}.nl-info b{overflow-wrap:anywhere}.nl-info small{color:var(--mut)}
+.nl-del{flex:none;padding:8px 12px;margin:0}
+.nl-fname{color:var(--txt);font-weight:700;word-break:break-all}
 </style>
 </head>
 <body>
@@ -463,7 +473,31 @@ body.guarded iframe{visibility:hidden}
     <div id="tTool" class="hidden">
       <div class="tabs"><button class="btn" id="tbStu" type="button">سجل الطلاب</button><button class="btn ghost" id="tbCnt" type="button">إدارة الحصص والمحتوى</button><button class="btn ghost" id="tbGr" type="button">الدرجات</button><button class="btn ghost" id="tbMsg" type="button">الرسائل والإشعارات</button><button class="btn ghost" id="tbHon" type="button">لوحة الشرف</button></div>
       <div id="tabCnt" class="hidden">
-        <label for="edGrade">الصف الدراسي</label>
+        <div class="ed nl-card" id="nlCard">
+          <div class="edh"><b>➕ إضافة حصة جديدة إلى الجدول مباشرة</b></div>
+          <div class="row">
+            <div style="flex:1;min-width:130px"><label for="nlGrade">الصف الدراسي</label><select id="nlGrade"><option value="1">1ث</option><option value="2">2ث</option><option value="3">3ث</option></select></div>
+            <div style="flex:2;min-width:190px"><label for="nlUnit">اسم الباب</label><input id="nlUnit" list="nlUnits" autocomplete="off" maxlength="120" placeholder="اختر من الأبواب الموجودة أو اكتب اسم باب جديد"><datalist id="nlUnits"></datalist></div>
+          </div>
+          <label for="nlTitle">عنوان الحصة / المحاضرة</label><input id="nlTitle" maxlength="150" autocomplete="off">
+          <label for="nlVideo">رابط فيديو Rumble (رابط التضمين Embed أو الرابط العادي)</label><input id="nlVideo" autocomplete="off" placeholder="https://rumble.com/embed/v.../" style="direction:ltr;text-align:left">
+          <p class="note" id="nlVidNote"></p>
+          <label>مذكرة الحصة PDF (اختياري)</label>
+          <input type="file" id="nlFile" accept="application/pdf" class="hidden">
+          <button class="btn blue full" id="nlPick" type="button" style="margin-top:6px">📄 اختر ملف المذكرة (PDF) من الجهاز</button>
+          <p class="note"><span class="nl-fname" id="nlFileName"></span> <button class="btn ghost hidden" id="nlFileClear" type="button" style="padding:4px 10px;margin:0">إلغاء الملف</button></p>
+          <label for="nlPdfUrl">أو رابط المذكرة (احتياطي — يُستخدم إذا لم تختر ملفًا)</label><input id="nlPdfUrl" autocomplete="off" placeholder="https://..." style="direction:ltr;text-align:left">
+          <label for="nlQuiz">رابط الاختبار (اختياري)</label><input id="nlQuiz" autocomplete="off" placeholder="https://..." style="direction:ltr;text-align:left">
+          <div class="err" id="nlErr"></div>
+          <button class="btn green full" id="nlSave" type="button">إضافة الحصة وحفظها</button>
+          <div class="nl-busy hidden" id="nlBusy" role="status" aria-live="polite"><span class="nl-spin"></span><span id="nlBusyTxt"></span></div>
+          <p class="note" id="nlMsg"></p>
+        </div>
+        <div class="ed">
+          <div class="edh"><b>🗂️ الحصص الحالية للصف المختار</b></div>
+          <div id="nlList"></div>
+        </div>
+        <label for="edGrade">الصف الدراسي (للتعديل اليدوي المتقدم)</label>
         <select id="edGrade"><option value="1">الصف الأول الثانوي (1ث)</option><option value="2">الصف الثاني الثانوي (2ث)</option><option value="3">الصف الثالث الثانوي (3ث)</option></select>
         <div id="edList"></div>
         <div class="row"><button class="btn blue" id="edAdd" type="button">+ إضافة باب جديد</button><button class="btn" id="edExport" type="button">تصدير / نسخ الكود المحدّث</button></div>
@@ -751,9 +785,9 @@ let taps=0,tapT=null;
 $("logoBtn").onclick=()=>{taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;$("tModal").classList.remove("hidden");$("tPass").focus()}};
 $("tEnter").onclick=async()=>{const er=await adminAuth($("tPass").value);if(er){$("tErr").textContent=er;return}$("tErr").textContent="";openAdmin()};
 $("tPass").addEventListener("keydown",e=>{if(e.key==="Enter")$("tEnter").click()});
-function tab(n){[["cnt","tabCnt","tbCnt"],["stu","tabStu","tbStu"],["gr","tabGr","tbGr"],["msg","tabMsg","tbMsg"],["hon","tabHon","tbHon"]].forEach(([k,p,b])=>{$(p).classList.toggle("hidden",n!==k);$(b).classList.toggle("ghost",n!==k)});if(n==="stu")loadStudents();if(n==="gr"){if(!$("grDt").value)$("grDt").value=new Date().toISOString().slice(0,10);loadStudents().then(fillGrSel)}if(n==="msg")loadAdminMsgs();if(n==="hon"){loadAdminHon();loadStudents().then(fillHonSel)}}
+function tab(n){[["cnt","tabCnt","tbCnt"],["stu","tabStu","tbStu"],["gr","tabGr","tbGr"],["msg","tabMsg","tbMsg"],["hon","tabHon","tbHon"]].forEach(([k,p,b])=>{$(p).classList.toggle("hidden",n!==k);$(b).classList.toggle("ghost",n!==k)});if(n==="cnt")nlRefresh();if(n==="stu")loadStudents();if(n==="gr"){if(!$("grDt").value)$("grDt").value=new Date().toISOString().slice(0,10);loadStudents().then(fillGrSel)}if(n==="msg")loadAdminMsgs();if(n==="hon"){loadAdminHon();loadStudents().then(fillHonSel)}}
 $("tbCnt").onclick=()=>tab("cnt");$("tbStu").onclick=()=>tab("stu");
-const closeAdmin=()=>{$("tModal").classList.add("hidden");$("tLogin").classList.remove("hidden");$("tTool").classList.add("hidden");$("tPass").value="";$("tErr").textContent="";$("exOut").classList.add("hidden");$("exNote").textContent="";$("saveMsg").textContent="";$("stSearch").value="";$("pwPanel").classList.add("hidden");$("csvOut").classList.add("hidden");$("csvNote").textContent="";ADMIN_PASS="";tab("cnt")};
+const closeAdmin=()=>{$("tModal").classList.add("hidden");$("tLogin").classList.remove("hidden");$("tTool").classList.add("hidden");$("tPass").value="";$("tErr").textContent="";$("exOut").classList.add("hidden");$("exNote").textContent="";$("saveMsg").textContent="";$("stSearch").value="";$("pwPanel").classList.add("hidden");$("csvOut").classList.add("hidden");$("csvNote").textContent="";ADMIN_PASS="";$("nlMsg").textContent="";$("nlErr").textContent="";tab("cnt")};
 $("tClose").onclick=closeAdmin;$("tCloseTop").onclick=closeAdmin;
 
 /* إدارة المحتوى */
@@ -1119,6 +1153,84 @@ document.addEventListener("keydown",e=>{
 document.addEventListener("keyup",e=>{const k=(typeof e.key==="string"?e.key:"").toLowerCase();if(k==="printscreen"||k==="snapshot"){clipClear();guardOn()}},true);
 ["copy","cut"].forEach(t=>document.addEventListener(t,e=>{if(!isTyping())e.preventDefault()}));
 
+/* ===================== إضافة وحذف الحصص من لوحة المعلم (addLesson / delLesson) ===================== */
+/* الجدول المنشور CSV يتأخر في التحديث بضع دقائق، لذلك تُحفظ تعديلات المعلم مؤقتًا (30 دقيقة) وتُطبَّق فوق نسخة الجدول حتى تظهر فيها */
+const NL_KEY="lab_nl_overlay",NL_TTL=30*60*1000,NL_MAX=8*1024*1024;
+let NL_OV=(()=>{try{const v=JSON.parse(localStorage.getItem(NL_KEY)),t=Date.now();
+  if(v&&Array.isArray(v.add)&&Array.isArray(v.del))return{add:v.add.filter(x=>t-x.ts<NL_TTL),del:v.del.filter(x=>t-x.ts<NL_TTL)}}catch(e){}return{add:[],del:[]}})();
+const nlSaveOv=()=>{try{localStorage.setItem(NL_KEY,JSON.stringify(NL_OV))}catch(e){}};
+function nlApply(D){
+  const t=Date.now();NL_OV.add=NL_OV.add.filter(x=>t-x.ts<NL_TTL);NL_OV.del=NL_OV.del.filter(x=>t-x.ts<NL_TTL);
+  for(const a of NL_OV.add){const U=D[a.g];if(!U)continue;
+    if(a.l.id&&U.some(u=>u.lessons.some(l=>l.id===a.l.id)))continue;
+    let u=U.find(x=>x.t===a.unit);if(!u){u={t:a.unit,lessons:[]};U.push(u)}u.lessons.push(Object.assign({},a.l))}
+  for(const d of NL_OV.del){const U=D[d.g];if(!U)continue;
+    U.forEach(u=>{u.lessons=u.lessons.filter(l=>d.id?l.id!==d.id:!(u.t===d.unit&&l.t===d.t))});D[d.g]=U.filter(u=>u.lessons.length)}
+  nlSaveOv()}
+/* رابط Rumble: يقبل Embed أو iframe أو معرّف v... أو رابط صفحة الفيديو العادي (يُحوَّل لمعرّف التضمين) */
+function nlVid(v){v=String(v||"").trim();if(!v)return{id:""};
+  const id=vidId(v);if(id)return{id};
+  const m=/rumble\.com\/(v(?=[a-z0-9]*\d)[a-z0-9]{3,14})(?:[-.\/?#]|$)/i.exec(v);
+  return m?{id:m[1],conv:true}:{id:null}}
+const nlEmbed=id=>id?"https://rumble.com/embed/"+id+"/":"";
+const nlUrlOk=v=>!v||/^https?:\/\/\S+$/i.test(v);
+const nlB64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const x=String(r.result);ok(x.slice(x.indexOf(",")+1))};r.onerror=()=>no(new Error("read"));r.readAsDataURL(f)});
+const nlErrTxt=c=>({unauthorized:"رُفض الطلب، أعد تسجيل دخول المعلم",network:"تعذّر الاتصال بالخادم (إن كان الملف كبيرًا جرّب ملفًا أصغر أو الصق الرابط)",bad_pdf:"الملف المرفوع ليس PDF صالحًا",too_big:"حجم الملف أكبر من المسموح",missing:"بيانات ناقصة: الصف والباب والعنوان مطلوبة",no_sheet:"لم يُعثر على ورقة الحصص في الجدول، راجع LESSONS_SHEET في Code.gs",busy:"الخادم مشغول، حاول بعد لحظات"}[c]||("تعذّر التنفيذ"+(c?" ("+c+")":"")+". تأكد من إضافة كود Code.gs الجديد ونشره كإصدار جديد."));
+let nlBusy=false;
+function nlBusySet(on,txt){nlBusy=on;$("nlBusy").classList.toggle("hidden",!on);$("nlBusyTxt").textContent=txt||"";["nlSave","nlPick"].forEach(i=>$(i).disabled=on)}
+function nlRerender(){renderLanding();if(CUR&&!$("classScreen").classList.contains("hidden"))openClass(CUR);renderEd();nlRefresh()}
+function nlRefresh(){
+  const g=$("nlGrade").value,U=(DATA[g]||{units:[]}).units;
+  $("nlUnits").innerHTML=U.map(u=>`<option value="${esc(u.t)}"></option>`).join("");
+  const rows=[];U.forEach((u,i)=>u.lessons.forEach((l,j)=>rows.push(`<div class="nl-row"><div class="nl-info"><b>${esc(l.t)}</b><small>${esc(u.t)}${l.video?" · ▶ فيديو":""}${okL(l.pdf)?" · 📄 مذكرة":""}${okL(l.quiz)?" · ✎ اختبار":""}</small></div><button class="btn ghost nl-del" type="button" data-nd="${i}-${j}" aria-label="حذف الحصة">🗑️</button></div>`)));
+  $("nlList").innerHTML=rows.join("")||'<p class="note">لا توجد حصص لهذا الصف بعد.</p>'}
+function nlPickedFile(f){$("nlFileName").textContent=f?"📎 "+f.name+" ("+(f.size/1048576).toFixed(2)+" MB)":"";$("nlFileClear").classList.toggle("hidden",!f)}
+$("nlGrade").onchange=nlRefresh;
+$("nlPick").onclick=()=>$("nlFile").click();
+$("nlFile").onchange=()=>{const f=$("nlFile").files[0],e=$("nlErr");e.textContent="";
+  if(f&&!(f.type==="application/pdf"||/\.pdf$/i.test(f.name))){e.textContent="اختر ملف PDF فقط";$("nlFile").value="";nlPickedFile(null);return}
+  if(f&&f.size>NL_MAX){e.textContent="حجم الملف أكبر من 8 ميجابايت، اضغطه أو استخدم رابطًا احتياطيًا";$("nlFile").value="";nlPickedFile(null);return}
+  nlPickedFile(f||null)};
+$("nlFileClear").onclick=()=>{$("nlFile").value="";nlPickedFile(null)};
+$("nlVideo").addEventListener("input",()=>{const v=$("nlVideo").value.trim(),r=nlVid(v),n=$("nlVidNote");$("nlVideo").classList.toggle("bad",r.id===null);
+  n.textContent=!v?"":r.id===null?"رابط غير مفهوم: استخدم رابط Embed من Rumble (Share ← Embed) أو رابط الفيديو العادي.":r.conv?"تم التحويل تلقائيًا إلى: "+nlEmbed(r.id)+" — إن لم يعمل الفيديو استخدم رابط Embed من Rumble.":"✓ رابط تضمين صالح."});
+$("nlSave").onclick=async()=>{
+  if(nlBusy)return;
+  const g=$("nlGrade").value,unit=$("nlUnit").value.trim(),title=$("nlTitle").value.trim(),quiz=$("nlQuiz").value.trim(),purl=$("nlPdfUrl").value.trim(),f=$("nlFile").files[0],vr=nlVid($("nlVideo").value),er=$("nlErr"),ms=$("nlMsg");
+  er.textContent="";ms.textContent="";
+  if(!unit||!title){er.textContent="اكتب اسم الباب وعنوان الحصة";return}
+  if(vr.id===null){er.textContent="رابط فيديو Rumble غير صالح";return}
+  if(!nlUrlOk(purl)||!nlUrlOk(quiz)){er.textContent="الروابط يجب أن تبدأ بـ https://";return}
+  if(!STUDENTS_API_URL){er.textContent="اربط STUDENTS_API_URL أولًا";return}
+  if(!ADMIN_PASS){er.textContent="أعد تسجيل دخول المعلم";return}
+  nlBusySet(true,f?"جارٍ رفع المذكرة وحفظ الحصة في الجدول...":"جارٍ حفظ الحصة في الجدول...");
+  try{
+    const body={adminPass:ADMIN_PASS,grade:g,unit,title,video:nlEmbed(vr.id),pdf:purl,quiz};
+    if(f){body.fileName=f.name;body.mime="application/pdf";body.fileBase64=await nlB64(f)}
+    const r=await api("addLesson",body);
+    if(!r||!r.ok){er.textContent=nlErrTxt(r&&r.error);return}
+    const l={t:title,video:vr.id,pdf:r.pdf||purl,quiz,id:r.id||""};
+    let u=DATA[g].units.find(x=>x.t===unit);if(!u){u={t:unit,lessons:[]};DATA[g].units.push(u)}u.lessons.push(l);
+    NL_OV.add.push({ts:Date.now(),g:+g,unit,l:Object.assign({},l)});nlSaveOv();
+    ["nlTitle","nlVideo","nlPdfUrl","nlQuiz"].forEach(i=>$(i).value="");$("nlFile").value="";nlPickedFile(null);$("nlVidNote").textContent="";$("nlVideo").classList.remove("bad");
+    nlRerender();
+    ms.style.color="#22c55e";ms.textContent="✓ تمت إضافة الحصة"+(f?" ورفع المذكرة":"")+" وحفظها في الجدول وظهرت في المنصة. تظهر للطلاب الآخرين خلال دقائق بعد تحديث نشر الجدول.";
+  }catch(e){er.textContent="تعذّر قراءة الملف أو إرساله، حاول مرة أخرى"}
+  finally{nlBusySet(false)}};
+$("nlList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-nd]");if(!b||nlBusy)return;
+  armed(b,async()=>{
+    const [i,j]=b.dataset.nd.split("-").map(Number),g=$("nlGrade").value,u=DATA[g].units[i],l=u&&u.lessons[j],ms=$("nlMsg");if(!l)return;
+    nlBusySet(true,"جارٍ حذف الحصة من الجدول...");ms.textContent="";$("nlErr").textContent="";
+    try{
+      const r=await api("delLesson",{adminPass:ADMIN_PASS,grade:g,id:l.id||"",unit:u.t,title:l.t,video:l.video||""});
+      if(!r||(!r.ok&&r.error!=="not_found")){$("nlErr").textContent=nlErrTxt(r&&r.error);return}
+      NL_OV.del.push({ts:Date.now(),g:+g,id:l.id||"",unit:u.t,t:l.t});nlSaveOv();
+      u.lessons.splice(j,1);if(!u.lessons.length)DATA[g].units.splice(i,1);
+      nlRerender();
+      ms.style.color=r.ok?"#22c55e":"var(--mut)";ms.textContent=r.ok?"✓ تم حذف الحصة من الجدول والمنصة.":"الحصة غير موجودة في الجدول (حصة مدمجة في الملف)، حُذفت من العرض فقط.";
+    }finally{nlBusySet(false)}})});
+
 /* ===================== قراءة الحصص من Google Sheets ===================== */
 function parseCSV(t){const rows=[];let r=[],c="",q=false;t=t.replace(/^\ufeff/,"");
   for(let i=0;i<t.length;i++){const ch=t[i];
@@ -1131,12 +1243,13 @@ function dataFromRows(rows){
   for(const r of rows){const m=/[123]/.exec(toLatin((r[0]||"").trim()));if(!m)continue;
     const ut=(r[1]||"").trim(),lt=(r[2]||"").trim();if(!ut||!lt)continue;
     let u=D[m[0]].find(x=>x.t===ut);if(!u){u={t:ut,lessons:[]};D[m[0]].push(u)}
-    u.lessons.push({t:lt,video:vidId((r[3]||"").trim()),pdf:(r[4]||"").trim(),quiz:(r[5]||"").trim()});n++}
+    u.lessons.push({t:lt,video:vidId((r[3]||"").trim()),pdf:(r[4]||"").trim(),quiz:(r[5]||"").trim(),id:(r[6]||"").trim()});n++}
   return n?D:null}
 async function loadSheet(){
   if(!SHEET_CSV_URL)return;
   try{const res=await fetch(SHEET_CSV_URL,{cache:"no-store"});if(!res.ok)throw 0;
     const D=dataFromRows(parseCSV(await res.text()));if(!D)return;
+    nlApply(D);
     [1,2,3].forEach(g=>{DATA[g].units=D[g]});renderLanding();
     if(CUR&&!$("classScreen").classList.contains("hidden"))openClass(CUR);
   }catch(e){/* احتياطي: البيانات المدمجة */}}
