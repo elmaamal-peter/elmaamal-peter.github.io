@@ -1506,130 +1506,79 @@ loadSheet();
 })();
 </script>
 <!-- نهاية خيار المنطقة ورقم الكشف أثناء إنشاء الحساب -->
-<!-- بداية كود تقسيم شاشة المعلم (سمالوط / المنيا / أونلاين) وترتيب الكشف تصاعديًا -->
+<!-- بداية كود تقسيم شاشة المعلم (الكل / سمالوط / المنيا / أونلاين) وترتيب رقم الكشف تصاعديًا -->
 <script>
 (function() {
-  let activeSection = 'all';
-
-  function parseRowData(tr) {
-    const cells = Array.from(tr.querySelectorAll('td'));
-    const fullText = tr.textContent || '';
-
-    // 1. تحديد القسم (سمالوط / المنيا / أونلاين)
-    let section = 'other';
-    if (fullText.includes('سمالوط') || fullText.includes('samalut')) section = 'samalut';
-    else if (fullText.includes('المنيا') || fullText.includes('minya')) section = 'minya';
-    else if (fullText.includes('أونلاين') || fullText.includes('اونلاين') || fullText.includes('online')) section = 'online';
-
-    // 2. استخراج رقم الكشف الصحيح لترتيبه 1, 2, 3...
-    let listNumber = 999999;
-    for (let i = 0; i < cells.length; i++) {
-      const txt = cells[i].textContent.trim();
-      // تجاهل رقم الهاتف (11 رقم) وكود الطالب (LAB-) والصف الدراسي (1ث/2ث/3ث/بكالوريا)
-      if (/^01\d{9}$/.test(txt) || txt.includes('LAB-') || txt.includes('ثانوي') || txt.includes('بكالوريا')) continue;
-
-      // مطابقة رقم الكشف سواء كان في خلية مستقلة أو بجانب اسم المنطقة (مثل: سمالوط - 5 أو كشف 5)
-      const explicitMatch = /(?:كشف|سمالوط|المنيا|samalut|minya)\s*[:#-]*\s*(\d{1,4})/i.exec(txt);
-      if (explicitMatch) {
-        listNumber = parseInt(explicitMatch[1], 10);
-        break;
-      }
-      if (/^\d{1,4}$/.test(txt) && cells.length >= 5 && i >= 2) {
-        listNumber = parseInt(txt, 10);
-      }
-    }
-
-    return { section, listNumber };
-  }
-
-  function renderTeacherSplitScreen() {
-    const tables = Array.from(document.querySelectorAll('table'));
-    const table = tables.find(t => {
-      const head = t.querySelector('thead')?.textContent || '';
-      return head.includes('الطالب') && (head.includes('الهاتف') || head.includes('الكود'));
-    });
+  let activeArea = 'all';
+  function updateTeacherTable() {
+    const table = Array.from(document.querySelectorAll('table')).find(t =>
+      (t.querySelector('thead')?.textContent || '').includes('كود الطالب')
+    );
     if (!table) return;
-
     const tbody = table.querySelector('tbody');
     if (!tbody) return;
-
     const rows = Array.from(tbody.querySelectorAll('tr'));
     if (!rows.length) return;
 
-    const analyzed = rows.map(tr => ({ tr, ...parseRowData(tr) }));
+    const parsed = rows.map(tr => {
+      const txt = tr.textContent || '';
+      let area = 'other';
+      if (txt.includes('سمالوط') || txt.includes('samalut')) area = 'samalut';
+      else if (txt.includes('المنيا') || txt.includes('minya')) area = 'minya';
+      else if (txt.includes('أونلاين') || txt.includes('اونلاين') || txt.includes('online')) area = 'online';
 
-    // حساب عدد الطلاب في كل قسم
-    const counts = {
-      all: analyzed.length,
-      samalut: analyzed.filter(x => x.section === 'samalut').length,
-      minya: analyzed.filter(x => x.section === 'minya').length,
-      online: analyzed.filter(x => x.section === 'online').length
-    };
+      let num = 999999;
+      tr.querySelectorAll('td').forEach(td => {
+        const c = td.textContent.trim();
+        const m = /(?:سمالوط|المنيا|samalut|minya)\s*[-–/]\s*(\d+)/i.exec(c);
+        if (m) num = parseInt(m[1], 10);
+        else if (/^\d{1,4}$/.test(c) && !['1','2','3','4'].includes(c)) num = parseInt(c, 10);
+      });
+      return { tr, area, num };
+    });
 
-    // إنشاء شريط تقسيم شاشة المعلم أعلى الجدول
-    const wrapper = table.parentElement;
-    if (wrapper && !document.getElementById('teacherSplitNav')) {
-      const nav = document.createElement('div');
-      nav.id = 'teacherSplitNav';
-      nav.style.cssText = 'display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px; margin-bottom:14px; padding:10px; border-radius:14px; background:rgba(79,70,229,0.08); border:1px solid rgba(79,70,229,0.25);';
-
-      const sections = [
-        { key: 'all',     title: '📋 الكل' },
-        { key: 'samalut', title: '📍 سمالوط' },
-        { key: 'minya',   title: '📍 المنيا' },
-        { key: 'online',  title: '💻 أونلاين' }
-      ];
-
-      sections.forEach(sec => {
+    const parent = table.parentElement;
+    if (parent && !document.getElementById('areaSplitBar')) {
+      const bar = document.createElement('div');
+      bar.id = 'areaSplitBar';
+      bar.style.cssText = 'display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px;';
+      [
+        { k: 'all', t: 'الكل' },
+        { k: 'samalut', t: 'سمالوط' },
+        { k: 'minya', t: 'المنيا' },
+        { k: 'online', t: 'أونلاين' }
+      ].forEach(item => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.dataset.secKey = sec.key;
-        btn.dataset.secTitle = sec.title;
-        btn.style.cssText = 'padding:9px 12px; border-radius:10px; border:1px solid rgba(79,70,229,0.35); font-family:inherit; font-size:13px; font-weight:bold; cursor:pointer; transition:all 0.2s; display:flex; align-items:center; justify-content:center; gap:6px;';
-        btn.onclick = () => {
-          activeSection = sec.key;
-          renderTeacherSplitScreen();
-        };
-        nav.appendChild(btn);
+        btn.dataset.k = item.k;
+        btn.dataset.t = item.t;
+        btn.style.cssText = 'padding:9px; border-radius:10px; border:1px solid #4F46E5; font-weight:bold; cursor:pointer; font-family:inherit;';
+        btn.onclick = () => { activeArea = item.k; updateTeacherTable(); };
+        bar.appendChild(btn);
       });
-
-      wrapper.insertBefore(nav, table);
+      parent.insertBefore(bar, table);
     }
 
-    // تحديث شكل الأزرار والعدادات
-    document.querySelectorAll('#teacherSplitNav button').forEach(btn => {
-      const k = btn.dataset.secKey;
-      const isSelected = activeSection === k;
-      btn.textContent = `${btn.dataset.secTitle} (${counts[k] || 0})`;
-      btn.style.background = isSelected ? '#4F46E5' : 'transparent';
-      btn.style.color = isSelected ? '#ffffff' : 'inherit';
-      btn.style.boxShadow = isSelected ? '0 4px 12px rgba(79,70,229,0.35)' : 'none';
+    document.querySelectorAll('#areaSplitBar button').forEach(b => {
+      const k = b.dataset.k;
+      const cnt = k === 'all' ? parsed.length : parsed.filter(x => x.area === k).length;
+      b.textContent = `${b.dataset.t} (${cnt})`;
+      b.style.background = activeArea === k ? '#4F46E5' : 'transparent';
+      b.style.color = activeArea === k ? '#fff' : 'inherit';
     });
 
-    // ترتيب الصفوف: سمالوط (1..ن) ثم المنيا (1..ن) ثم أونلاين
-    const orderRank = { samalut: 1, minya: 2, online: 3, other: 4 };
-    analyzed.sort((a, b) => {
-      if (activeSection === 'all' && orderRank[a.section] !== orderRank[b.section]) {
-        return orderRank[a.section] - orderRank[b.section];
-      }
-      return a.listNumber - b.listNumber;
-    });
-
-    analyzed.forEach(item => {
-      const visible = activeSection === 'all' || item.section === activeSection;
-      item.tr.style.display = visible ? '' : 'none';
-      tbody.appendChild(item.tr);
+    const rank = { samalut: 1, minya: 2, online: 3, other: 4 };
+    parsed.sort((a, b) => (activeArea === 'all' && rank[a.area] !== rank[b.area]) ? rank[a.area] - rank[b.area] : a.num - b.num);
+    parsed.forEach(x => {
+      x.tr.style.display = (activeArea === 'all' || x.area === activeArea) ? '' : 'none';
+      tbody.appendChild(x.tr);
     });
   }
-
-  setInterval(renderTeacherSplitScreen, 600);
+  setInterval(updateTeacherTable, 600);
 })();
 </script>
-<!-- نهاية كود تقسيم شاشة المعلم (سمالوط / المنيا / أونلاين) وترتيب الكشف تصاعديًا -->
-
+<!-- نهاية كود تقسيم شاشة المعلم -->
 </body>
-
-
 <style>
   html.dark, body.dark, [data-theme="dark"], .dark-mode, .dark {
     --bg: #141236 !important;
