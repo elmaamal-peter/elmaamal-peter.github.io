@@ -1514,6 +1514,9 @@ async function fmApi(action,data){
 }
 function fmMsg(r,fallback){
   const e=(r&&r.error)||"unknown";
+  if(e==="device_locked")return DEVICE_MSG;
+  if(e==="not_active")return "حسابك غير مفعّل بعد، تواصل مع المستر لتفعيله.";
+  if(e==="auth")return "تعذّر التحقق من حسابك، سجّل الخروج ثم ادخل من جديد.";
   let m=fallback+" — السبب: "+e+(r&&r.detail?" ("+r.detail+")":"");
   if(e==="bad_response"||e==="network")m+=" · تأكد أن Code.gs يحتوي إجراءات المنتدى وأنك نشرت نسخة جديدة (Deploy ← New version) وأن الوصول «Anyone».";
   return m;
