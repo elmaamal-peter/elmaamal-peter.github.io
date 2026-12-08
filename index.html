@@ -239,12 +239,19 @@ table.st td[dir=ltr]{text-align:right}
 .lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.lrow .lt{margin:0}
 .dn{flex:none;padding:5px 10px;border-radius:99px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
 .dn.on{background:#22c55e;border-color:#22c55e;color:#000}
+/* المنتدى التعليمي */
+.fbox{width:100%;max-width:720px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.flist{flex:1;min-height:120px;overflow-y:auto;margin:8px 0;padding:2px}
+.fp{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:rgba(var(--card-rgb),.6)}
+.fp.adm{border-color:var(--gold)}
+.fph{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}.fph b{color:var(--gold)}.fph small{color:var(--mut);margin-inline-start:auto}
+.fpr{padding:2px 10px;border-radius:99px;background:#4F46E5;color:#fff;font-weight:800;font-size:.78rem}
+.fp p{margin:0;white-space:pre-wrap;word-break:break-word;line-height:1.8}
+.fform{border-top:1px solid var(--line);padding-top:10px}
+#fText{width:100%;margin:6px 0;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--txt);font:inherit;resize:vertical}
+.nb-links a[role=button]{cursor:pointer}
 .fab{position:fixed;bottom:20px;right:20px;z-index:60;background:#4F46E5;color:#fff;border:0;border-radius:99px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(79,70,229,.5)}
-.chatp{position:fixed;bottom:80px;right:20px;z-index:60;width:min(340px,calc(100vw - 40px));background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 12px 36px rgba(0,0,0,.45)}
-.chat-h{display:flex;justify-content:space-between;align-items:center;color:var(--gold)}
-.chat-h button{background:none;border:0;color:var(--txt);font-size:1.1rem;cursor:pointer}
-#chatTx,#grEx{width:100%}
-#chatTx{margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--txt);font:inherit;resize:vertical}
+#grEx{width:100%}
 .acc-h{display:flex;align-items:center;gap:16px;margin-bottom:6px}.acc-h h2{color:var(--gold);font-size:1.25rem}.acc-h div div{color:var(--mut);font-size:.9rem}
 .acc-l{margin:14px 0}.acc-l div{display:flex;justify-content:space-between;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line)}.acc-l span{color:var(--mut)}.acc-l b{font-weight:800}.acc-l b.ok{color:#22c55e}
 table.rs{width:100%;border-collapse:collapse;font-size:.92rem}
@@ -327,6 +334,7 @@ body.guarded iframe{visibility:hidden}
     <a href="#coursesSec" data-go="coursesSec">الكورسات</a>
     <a href="#gradeBadges" data-go="gradeBadges">الصفوف الدراسية</a>
     <a id="navSupport" target="_blank" rel="noopener">الدعم الفني</a>
+    <a id="navForum" href="#" role="button">💬 المنتدى</a>
   </nav>
   <div class="nb-left">
     <button class="theme-toggle" type="button"></button>
@@ -452,6 +460,7 @@ body.guarded iframe{visibility:hidden}
   <div class="sb-l">
     <button class="ibtn" id="bellBtn" type="button" aria-label="الإشعارات">🔔<span class="bdg hidden" id="bellN">0</span></button>
     <a class="btn ghost sm2" id="stSupport" target="_blank" rel="noopener">🛟 الدعم الفني</a>
+    <button class="btn ghost sm2" id="stForum" type="button">💬 المنتدى</button>
     <button class="btn ghost sm2" id="accBtn" type="button"><span class="av" id="avTop"></span> حسابي 👤</button>
     <button class="btn ghost sm2" id="resBtn" type="button">نتائج الامتحانات 📝</button>
     <button class="theme-toggle" type="button"></button>
@@ -474,14 +483,7 @@ body.guarded iframe{visibility:hidden}
   <p class="note hidden" id="saveWarn" style="color:var(--err)">تنبيه: متصفحك لا يسمح بحفظ الدخول (ربما وضع التصفح الخفي)، وقد تحتاج لإدخال كود التفعيل في كل زيارة.</p>
   <div id="honorSec2" class="hidden"><h3 class="sec-t" style="text-align:right;margin:6px 0 4px">🏆 لوحة الشرف</h3><div class="honor" id="honorList2"></div></div>
   <div class="grid" id="units"></div>
-  <button class="fab" id="chatFab" type="button">اسأل المساعد 💬</button>
-  <div class="chatp hidden" id="chatPanel" role="dialog" aria-label="اسأل المساعد">
-    <div class="chat-h"><b>اسأل المساعد 💬</b><button id="chatX" type="button" aria-label="إغلاق">✕</button></div>
-    <p class="note" style="text-align:right">اكتب استفسارك وسيصل للمستر على واتساب مع اسمك وصفك تلقائيًا.</p>
-    <textarea id="chatTx" rows="4" maxlength="600" placeholder="اكتب سؤالك هنا..."></textarea>
-    <div class="err" id="chatErr"></div>
-    <button class="btn full" id="chatSend" type="button">إرسال عبر واتساب 📲</button>
-  </div>
+  <button class="fab" id="chatFab" type="button">اسأل المستر 💬</button>
 </section>
 
 <!-- ========== صفحة حسابي ========== -->
@@ -530,7 +532,7 @@ body.guarded iframe{visibility:hidden}
 <!-- لوحة المدرس المخفية -->
 <div class="modal hidden" id="tModal">
   <div class="card teacher adm" style="width:100%">
-    <div class="admbar"><h4>لوحة تحكم المدرس</h4><button class="btn ghost back" id="tCloseTop" type="button" style="margin:0">إغلاق / العودة للمنصة</button></div>
+    <div class="admbar"><h4>لوحة تحكم المدرس</h4><span><button class="btn ghost back" id="tForum" type="button" style="margin:0 0 0 6px">💬 المنتدى</button><button class="btn ghost back" id="tCloseTop" type="button" style="margin:0">إغلاق / العودة للمنصة</button></span></div>
     <div id="tLogin">
       <label for="tPass">كلمة سر المدرس</label><input id="tPass" type="password">
       <div class="err" id="tErr"></div>
@@ -620,9 +622,26 @@ body.guarded iframe{visibility:hidden}
   </div>
 </div>
 
+<!-- ========== المنتدى التعليمي ========== -->
+<div class="modal hidden" id="fModal" role="dialog" aria-modal="true" aria-label="المنتدى التعليمي">
+  <div class="card fbox">
+    <div class="admbar"><h4>💬 المنتدى التعليمي</h4><button class="btn ghost back" id="fClose" type="button" style="margin:0">إغلاق ✕</button></div>
+    <div class="tabs" id="fTabs"></div>
+    <div class="note" id="fStatus" role="status"></div>
+    <div class="flist" id="fList"></div>
+    <div class="fform">
+      <div id="fGradeWrap" class="hidden"><label for="fGrade">الصف المستهدف</label><select id="fGrade"><option value="all">الكل</option><option value="1">1 ثانوي</option><option value="2">2 ثانوي</option><option value="3">3 ثانوي</option><option value="4">2 بكالوريا</option></select></div>
+      <textarea id="fText" rows="3" maxlength="600" placeholder="اكتب سؤالك أو مشاركتك هنا..."></textarea>
+      <div class="err" id="fErr"></div>
+      <button class="btn full" id="fSend" type="button">نشر 📨</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ===================== الإعدادات (عدّلها) ===================== */
-const TEACHER_WA = "201009069893";
+const TEACHER_WA = "201009069893"; /* رقم المطور (الدعم الفني) */
+const MASTER_WA = "201270825177";  /* رقم الأستاذ: سؤال علمي + دفع فودافون كاش للأونلاين */
 const TEACHER_PASS = ""; // كلمتا السر (المطور / المساعد) محفوظتان في Code.gs فقط
 /* ---------- ربط الحصص بـ Google Sheets (اختياري) ----------
    1) أنشئ جدولًا بالأعمدة بهذا الترتيب: الصف | الباب | الحصة | فيديو | مذكرة | اختبار
@@ -708,7 +727,7 @@ function getDeviceId(){
   catch(e){return "d-tmp-"+navigator.userAgent.length+"-"+screen.width+"x"+screen.height}
 }
 const DEVICE_MSG="⚠️ هذا الحساب مرتبط بجهاز آخر بالفعل! لا يُسمح بالدخول إلا من جهازك المسجل، تواصل مع الدعم الفني لفك الارتباط.";
-const waLink=t=>`https://wa.me/${TEACHER_WA}?text=${encodeURIComponent(t)}`;
+const waLink=(t,num)=>`https://wa.me/${num||TEACHER_WA}?text=${encodeURIComponent(t)}`;
 function setErr(id,msg){const el=$(id);el.classList.toggle("bad",!!msg);const d=document.querySelector(`[data-for="${id}"]`);if(d)d.textContent=msg||""}
 async function copyTxt(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();const ok=document.execCommand("copy");x.remove();return ok}catch(_){return false}}}
 function termsCheck(){
@@ -757,7 +776,7 @@ function openWait(r){
   $("waBtn").href=waLink(`طلب تفعيل حساب - منصة المعمل\nالاسم: ${r.name}\nالصف: ${DATA[r.grade].name} (${DATA[r.grade].short})\nهاتف الطالب: ${r.phone}\nهاتف ولي الأمر: ${r.parent}\nالبريد: ${r.mail}\nكود الطالب: ${r.code}`);
   const pb=$("payBox");pb.classList.toggle("hidden",!r.online);
   if(r.online){
-    const url=waLink(`مرحبًا، لقد أنشأت حساب طالب أونلاين على منصة المعمل. الاسم: ${r.name} — الصف: ${DATA[r.grade].name} — رقم الهاتف: ${r.phone} — أرغب في تفاصيل الدفع عبر فودافون كاش لتفعيل الاشتراك.`);
+    const url=waLink(`مرحبًا، لقد أنشأت حساب طالب أونلاين على منصة المعمل. الاسم: ${r.name} — الصف: ${DATA[r.grade].name} — رقم الهاتف: ${r.phone} — أرغب في تفاصيل الدفع عبر فودافون كاش لتفعيل الاشتراك.`,MASTER_WA);
     $("payWa").href=url;
     show("waitScreen");
     try{window.open(url,"_blank","noopener")}catch(e){}   /* إن حجب المتصفح النافذة يبقى الزر ظاهرًا */
@@ -1087,17 +1106,13 @@ $("units").addEventListener("click",e=>{
 function showWelcome(){if(!CUR)return;$("wlcTxt").textContent=`أهلاً بك يا ${CUR.name} في منصة دكتور بيتر 👋`;$("welcome").classList.remove("hidden")}
 $("wlcX").onclick=()=>$("welcome").classList.add("hidden");
 
-/* المساعد (واتساب) */
-const chatOpen=o=>{$("chatPanel").classList.toggle("hidden",!o);if(o)$("chatTx").focus()};
-$("chatFab").onclick=()=>chatOpen($("chatPanel").classList.contains("hidden"));
-$("chatX").onclick=()=>chatOpen(false);
-$("chatSend").onclick=()=>{
-  const t=$("chatTx").value.trim();if(!t){$("chatErr").textContent="اكتب استفسارك أولًا";return}
-  $("chatErr").textContent="";const g=DATA[CUR.grade];
-  window.open(waLink(`استفسار من الطالب: ${CUR.name}\nالصف: ${g?g.name:""}\n\n${t}`),"_blank","noopener");
-  $("chatTx").value="";chatOpen(false);
+/* اسأل المستر (واتساب) — رقم الأستاذ */
+$("chatFab").onclick=()=>{
+  const g=CUR&&DATA[CUR.grade];
+  const msg=["مرحبًا د. بيتر مجدي 👨‍🏫","لدي سؤال علمي في الكيمياء:",...(CUR?[`- الاسم: ${CUR.name}`,`- الصف: ${g?g.name:""}`,`- الهاتف: ${CUR.phone}`,`- الكود: ${CUR.code}`]:[]),"- سؤالي: "].join("\n");
+  window.open(waLink(msg,MASTER_WA),"_blank","noopener");
 };
-$("logoutBtn").addEventListener("click",()=>{$("welcome").classList.add("hidden");chatOpen(false)});
+$("logoutBtn").addEventListener("click",()=>{$("welcome").classList.add("hidden")});
 
 /* حسابي */
 function openAcc(){
@@ -1151,7 +1166,7 @@ document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>
 $("navLogin").onclick=()=>{if(store.get(K_SESS)){route();return}authTab("login");show("regScreen")};
 $("navSignup").onclick=()=>{if(store.get(K_SESS)){route();return}authTab("signup");show("regScreen")};
 function supportMsg(){const g=CUR&&DATA[CUR.grade];
-  return["السلام عليكم، أحتاج دعمًا فنيًا في منصة المعمل 🛟",...(CUR?[`الاسم: ${CUR.name}`,`الصف: ${g?g.name:""}`,`هاتف الطالب: ${CUR.phone}`,`كود الطالب: ${CUR.code}`]:[]),"","⏰ مواعيد الرد: من 2 ظهرًا إلى 10 مساءً.","📱 فك ارتباط الجهاز متاح مرة واحدة فقط شهريًا."].join("\n")}
+  return["مرحبًا فريق الدعم الفني لمنصة المعمل ⚗️","أحتاج مساعدة تقنية بخصوص حسابي:",...(CUR?[`- الاسم: ${CUR.name}`,`- الهاتف: ${CUR.phone}`,`- الكود: ${CUR.code}`,`- الصف: ${g?g.name:""}`]:["- الاسم: ","- الهاتف: ","- الكود: "]),"- المشكلة: ","","⏰ مواعيد الرد: من 2 ظهرًا إلى 10 مساءً.","📱 فك ارتباط الجهاز متاح مرة واحدة فقط شهريًا."].join("\n")}
 ["navSupport","stSupport"].forEach(id=>{const a=$(id);if(!a)return;const set=()=>{a.href=waLink(supportMsg())};set();["click","pointerdown","touchstart"].forEach(ev=>a.addEventListener(ev,set,{passive:true}))});
 $("heroWa").href=waLink("السلام عليكم، أريد الاستفسار عن منصة المعمل");
 $("heroCall").href="tel:"+TEACHER_PHONE;
@@ -1413,6 +1428,51 @@ $("tbVio").onclick=()=>tab("vio");$("vioRefresh").onclick=loadVio;
 $("vioClear").onclick=function(){armed(this,async()=>{const r=await api("clearViolations",{adminPass:ADMIN_PASS});if(r.ok)loadVio();else $("vioStatus").textContent="تعذّر مسح السجل"})};
 $("vioBody").addEventListener("click",async e=>{const b=e.target.closest("[data-vd]");if(!b)return;b.disabled=true;
   const r=await api("setStatus",{adminPass:ADMIN_PASS,code:b.dataset.vd,active:false});b.textContent=r.ok?"تم التعطيل ✓":"فشل";if(!r.ok)b.disabled=false});
+/* ===================== المنتدى التعليمي ===================== */
+const FORUM_GRADES=[["all","الكل"],["1","1 ثانوي"],["2","2 ثانوي"],["3","3 ثانوي"],["4","2 بكالوريا"]];
+const fgLabel=g=>{const f=FORUM_GRADES.find(x=>x[0]===String(g));return f?f[1]:""};
+let FM_FILTER="all",FM_ADMIN=false,FM_BUSY=false;
+function forumAuth(){return FM_ADMIN?{adminPass:ADMIN_PASS}:{code:CUR.code,deviceId:getDeviceId()}}
+function forumTabs(){$("fTabs").innerHTML=FORUM_GRADES.map(([k,l])=>`<button class="btn${k===FM_FILTER?"":" ghost"}" data-fg="${k}" type="button">${l}</button>`).join("")}
+function openForum(asAdmin){
+  const admin=!!asAdmin&&!!ADMIN_PASS;
+  if(!admin&&!CUR){authTab("login");show("regScreen");$("l_idErr").textContent="المنتدى متاح للطلاب المسجلين والمعلم فقط، سجّل دخولك أولًا.";return}
+  FM_ADMIN=admin;FM_FILTER=(!admin&&CUR&&FORUM_GRADES.some(x=>x[0]===String(CUR.grade)))?String(CUR.grade):"all";
+  $("fGradeWrap").classList.toggle("hidden",!admin);$("fGrade").value=FM_FILTER;
+  $("fErr").textContent="";$("fText").value="";$("fModal").classList.remove("hidden");forumTabs();loadForum();
+}
+function closeForum(){$("fModal").classList.add("hidden");$("fList").textContent="";$("fText").value=""}
+async function loadForum(){
+  const st=$("fStatus"),ls=$("fList");
+  if(!STUDENTS_API_URL){st.textContent=noApi;ls.textContent="";return}
+  st.textContent="جارٍ التحميل...";
+  const r=await api("forumList",Object.assign({grade:FM_FILTER},forumAuth()));
+  if(!r.ok||!Array.isArray(r.posts)){st.textContent=r.error==="network"?"تعذّر الاتصال بالخادم، حاول مرة أخرى.":"تعذّر تحميل المنتدى.";ls.textContent="";return}
+  const P=r.posts.filter(p=>FM_FILTER==="all"||String(p.grade)===FM_FILTER||String(p.grade)==="all").sort((a,b)=>Number(b.id)-Number(a.id));
+  st.textContent=P.length?"":"لا توجد رسائل في هذا القسم بعد — كن أول من يشارك!";
+  ls.innerHTML=P.map(p=>{const adm=p.role==="admin"||p.role==="assistant"||p.role==="dev";
+    return`<div class="fp${adm?" adm":""}"><div class="fph"><b>${esc(p.name||"طالب")}</b>${adm?`<span class="fpr">${p.role==="dev"?"المطور":"المعلم"}</span>`:""}${fgLabel(p.grade)?`<span class="gr-b">${esc(fgLabel(p.grade))}</span>`:""}<small>${esc(p.date||"")}</small>${ADMIN_PASS?`<button class="dn" data-fd="${esc(p.id)}" type="button">حذف</button>`:""}</div><p>${esc(p.text)}</p></div>`}).join("");
+}
+$("fTabs").addEventListener("click",e=>{const b=e.target.closest("[data-fg]");if(!b)return;FM_FILTER=b.dataset.fg;if(FM_ADMIN)$("fGrade").value=FM_FILTER;forumTabs();loadForum()});
+$("fList").addEventListener("click",e=>{const b=e.target.closest("[data-fd]");if(!b||!ADMIN_PASS)return;
+  armed(b,async()=>{const r=await api("forumDelete",{adminPass:ADMIN_PASS,id:b.dataset.fd});if(r.ok)loadForum();else $("fStatus").textContent="تعذّر حذف الرسالة."})});
+$("fSend").onclick=async()=>{
+  if(FM_BUSY)return;const t=$("fText").value.trim();
+  if(!t){$("fErr").textContent="اكتب رسالتك أولًا";return}
+  if(!FM_ADMIN&&!CUR)return;
+  $("fErr").textContent="";FM_BUSY=true;$("fSend").disabled=true;
+  const body=FM_ADMIN?{adminPass:ADMIN_PASS,name:ROLE==="assistant"?"المعلم":"المطور",role:ROLE==="assistant"?"assistant":"dev",grade:$("fGrade").value,text:t}
+                     :{code:CUR.code,deviceId:getDeviceId(),name:CUR.name,grade:String(CUR.grade),text:t};
+  const r=await api("forumPost",body);
+  FM_BUSY=false;$("fSend").disabled=false;
+  if(r.ok){$("fText").value="";loadForum()}else $("fErr").textContent=r.error==="network"?"تعذّر الاتصال بالخادم، حاول مرة أخرى.":"تعذّر نشر الرسالة.";
+};
+$("navForum").addEventListener("click",e=>{e.preventDefault();openForum(false)});
+$("stForum").onclick=()=>openForum(false);
+$("tForum").onclick=()=>openForum(true);
+$("fClose").onclick=closeForum;
+$("logoutBtn").addEventListener("click",closeForum);
+
 route();
 loadSheet();
 </script>
@@ -1490,74 +1550,5 @@ loadSheet();
   size();start();
 })();
 </script>
-<!-- بداية ضبط أرقام الواتساب: الدعم الفني (01009069893) + المستر والأونلاين (01270825177) -->
-<script>
-(function() {
-  const DEV_WA    = '201009069893'; // رقم الدعم الفني (المطور)
-  const MASTER_WA = '201270825177'; // رقم المستر + دفع طلاب الأونلاين فودافون كاش
-
-  function getStudentInfoText() {
-    for (let i = 0; i < localStorage.length; i++) {
-      const val = localStorage.getItem(localStorage.key(i));
-      if (val && val.includes('"phone"') && val.includes('"name"')) {
-        try {
-          const s = JSON.parse(val);
-          if (s && s.name) {
-            return `\n- الاسم: ${s.name}\n- الهاتف: ${s.phone || ''}\n- الكود: ${s.code || ''}`;
-          }
-        } catch(e) {}
-      }
-    }
-    return '';
-  }
-
-  // اعتراض فتح رابط واتساب تحويل طلاب الأونلاين وتوجيهه إلى رقم المستر 01270825177
-  const origOpen = window.open;
-  window.open = function(url, target, features) {
-    if (typeof url === 'string' && url.includes('wa.me/') && (url.includes(DEV_WA) || url.includes('01009069893')) && (decodeURIComponent(url).includes('أونلاين') || decodeURIComponent(url).includes('فودافون'))) {
-      url = url.replace(/wa\.me\/\d+/, 'wa.me/' + MASTER_WA);
-    }
-    return origOpen.call(window, url, target, features);
-  };
-
-  function setupWhatsAppButtons() {
-    document.querySelectorAll('a, button').forEach(btn => {
-      const txt = btn.textContent.trim();
-
-      // 1. زر "الدعم الفني" -> رقم المطور 01009069893
-      if (txt === 'الدعم الفني' && !btn.dataset.devWaBound) {
-        btn.dataset.devWaBound = '1';
-        btn.addEventListener('click', function(e) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          const msg = `مرحبًا فريق الدعم الفني لمنصة المعمل ⚗️\nأحتاج مساعدة تقنية بخصوص حسابي:${getStudentInfoText()}\n- المشكلة: \n\n(مواعيد الرد: 2 ظهرًا إلى 10 مساءً)`;
-          origOpen.call(window, `https://wa.me{DEV_WA}?text=${encodeURIComponent(msg)}`, '_blank');
-        }, true);
-      }
-
-      // 2. زر "اسأل المساعد" -> "اسأل المستر" -> رقم المستر 01270825177
-      if ((txt.includes('اسأل المساعد') || txt.includes('اسأل المستر')) && !btn.dataset.masterWaBound) {
-        btn.dataset.masterWaBound = '1';
-        btn.innerHTML = btn.innerHTML.replace('اسأل المساعد', 'اسأل المستر');
-        if (btn.tagName === 'A') btn.href = `https://wa.me{MASTER_WA}`;
-        btn.addEventListener('click', function(e) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          const msg = `مرحبًا د. بيتر مجدي 👨‍🏫\nلدي سؤال علمي في الكيمياء:${getStudentInfoText()}\n- سؤالي: `;
-          origOpen.call(window, `https://wa.me{MASTER_WA}?text=${encodeURIComponent(msg)}`, '_blank');
-        }, true);
-      }
-
-      // 3. أي رابط دفع واتساب لطالب الأونلاين -> رقم المستر 01270825177
-      if (btn.tagName === 'A' && btn.href && btn.href.includes('wa.me/') && (txt.includes('فودافون') || txt.includes('اشتراك') || txt.includes('واتساب'))) {
-        btn.href = btn.href.replace(/wa\.me\/\d+/, 'wa.me/' + MASTER_WA);
-      }
-    });
-  }
-
-  setInterval(setupWhatsAppButtons, 400);
-})();
-</script>
-<!-- نهاية ضبط أرقام الواتساب -->
 </body>
 </html>
