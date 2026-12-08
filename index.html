@@ -1388,12 +1388,11 @@ loadSheet();
 <!-- بداية خيار المنطقة ورقم الكشف أثناء إنشاء الحساب -->
 <script>
 (function() {
-  function injectRegisterExtraFields() {
+    function injectRegisterExtraFields() {
     const regBtn = Array.from(document.querySelectorAll('button')).find(b =>
-      b.textContent.includes('إنشاء الحساب') || b.textContent.includes('تسجيل جديد') || b.textContent.includes('إنشاء حساب')
+      b.textContent.includes('وطلب التفعيل')
     );
     if (!regBtn) return;
-
     const formBox = regBtn.closest('form') || regBtn.parentElement;
     if (!formBox || formBox.querySelector('#regAreaSelect')) return;
 
