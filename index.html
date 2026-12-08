@@ -1707,5 +1707,24 @@ loadSheet();
   size();start();
 })();
 </script>
+<!-- بداية إخفاء زر إرفاق صورة في المنتدى -->
+<style>
+  button:has(input[type="file"]),
+  label:has(input[type="file"]) {
+    display: none !important;
+  }
+</style>
+<script>
+(function() {
+  setInterval(function() {
+    document.querySelectorAll('button, label').forEach(function(el) {
+      if (el.textContent.indexOf('إرفاق صورة') > -1 || el.textContent.indexOf('ارفع ملف') > -1) {
+        el.style.display = 'none';
+      }
+    });
+  }, 300);
+})();
+</script>
+<!-- نهاية إخفاء زر إرفاق صورة في المنتدى -->
 </body>
 </html>
