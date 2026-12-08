@@ -240,15 +240,69 @@ table.st td[dir=ltr]{text-align:right}
 .dn{flex:none;padding:5px 10px;border-radius:99px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
 .dn.on{background:#22c55e;border-color:#22c55e;color:#000}
 /* المنتدى التعليمي */
-.fbox{width:100%;max-width:720px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
-.flist{flex:1;min-height:120px;overflow-y:auto;margin:8px 0;padding:2px}
-.fp{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:rgba(var(--card-rgb),.6)}
-.fp.adm{border-color:var(--gold)}
-.fph{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}.fph b{color:var(--gold)}.fph small{color:var(--mut);margin-inline-start:auto}
-.fpr{padding:2px 10px;border-radius:99px;background:#4F46E5;color:#fff;font-weight:800;font-size:.78rem}
-.fp p{margin:0;white-space:pre-wrap;word-break:break-word;line-height:1.8}
-.fform{border-top:1px solid var(--line);padding-top:10px}
-#fText{width:100%;margin:6px 0;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--txt);font:inherit;resize:vertical}
+/* ===== المنتدى التعليمي (تصميم منصات التعلّم الكبرى) ===== */
+.card.fbox{width:100%;max-width:760px;max-height:94vh;padding:0;display:flex;flex-direction:column;overflow:hidden;background:#eef2f6!important;color:#0f172a;border:0;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 20px 60px rgba(0,0,0,.45)!important}
+.fm-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:#fff;border-bottom:1px solid #e2e8f0}
+.fm-top h4{font-size:1.05rem;color:#0f172a}
+.fm-x{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:8px;padding:7px 12px;font:inherit;font-weight:800;font-size:.85rem;cursor:pointer}
+.fm-scroll{flex:1;overflow-y:auto;padding:14px 14px 22px}
+#fStatus{color:#64748b;margin:12px 0 0}
+.fm-comp{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px}
+.fm-cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.fm-cat{display:flex;align-items:center;gap:10px;text-align:right;padding:12px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;color:#475569;font:inherit;font-weight:800;font-size:.86rem;line-height:1.6;cursor:pointer}
+.fm-cat i{font-style:normal;font-size:1.5rem;flex:none}
+.fm-cat.on{border-color:#06b6d4;background:#ecfeff;color:#0e7490}
+.fm-comp label{color:#475569;font-size:.85rem;font-weight:700}
+.fm-comp select{background:#fff;color:#0f172a;border:1px solid #cbd5e1;margin:4px 0 8px}
+#fText{width:100%;margin:2px 0;padding:12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font:inherit;resize:vertical;min-height:84px}
+#fText::placeholder{color:#94a3b8}
+.fm-prev{position:relative;display:inline-block;margin-top:10px}
+.fm-prev img{display:block;max-height:120px;max-width:100%;border-radius:10px;border:1px solid #cbd5e1}
+.fm-prev button{position:absolute;top:-9px;left:-9px;width:26px;height:26px;border-radius:50%;border:0;background:#ef4444;color:#fff;font-weight:800;cursor:pointer;line-height:1}
+.fm-acts{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.fm-send{background:#06b6d4;color:#fff;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:800;cursor:pointer}
+.fm-send[disabled]{opacity:.5;cursor:not-allowed}
+.fm-att{background:#fff;color:#0e7490;border:1px solid #06b6d4;border-radius:8px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer}
+.fm-tabs{display:flex;gap:24px;border-bottom:1px solid #cbd5e1;margin:18px 4px 0}
+.fm-tab{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:8px 2px;font:inherit;font-weight:800;color:#64748b;cursor:pointer}
+.fm-tab.on{color:#0891b2;border-color:#06b6d4}
+.fm-chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 2px}
+.fm-chip{border:1px solid #cbd5e1;background:#fff;color:#475569;border-radius:99px;padding:5px 13px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.fm-chip.on{background:#0891b2;border-color:#0891b2;color:#fff}
+.fm-post{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-top:12px}
+.fm-post.staff{border-color:#f59e0b}
+.fm-ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fm-av{width:40px;height:40px;border-radius:50%;background:#e0f2fe;color:#0369a1;display:grid;place-items:center;font-weight:800;flex:none}
+.fm-who{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fm-who b{color:#0f172a;font-size:.98rem}
+.fm-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.76rem;color:#64748b}
+.fm-badge{padding:1px 9px;border-radius:99px;font-weight:800;font-size:.72rem}
+.fm-badge.gr{background:#e0e7ff;color:#3730a3}
+.fm-badge.tc{background:#fef3c7;color:#92400e}
+.fm-tag{margin-inline-start:auto;padding:4px 11px;border-radius:8px;background:#fef9c3;color:#a16207;font-weight:700;font-size:.78rem}
+.fm-text{margin:10px 0;white-space:pre-wrap;word-break:break-word;line-height:1.9;color:#0f172a}
+.fm-img{display:block;max-width:100%;max-height:440px;margin:8px auto;border-radius:12px;border:1px solid #e2e8f0;cursor:zoom-in;background:#f8fafc}
+.fm-foot{display:flex;align-items:center;gap:8px;border-top:1px solid #e2e8f0;padding-top:10px;margin-top:8px}
+.fm-cbtn{border:1px solid #67e8f9;background:#ecfeff;color:#0e7490;border-radius:8px;padding:6px 12px;font:inherit;font-weight:800;font-size:.82rem;cursor:pointer}
+.fm-del{margin-inline-start:auto;border:1px solid #fecaca;background:#fff;color:#dc2626;border-radius:8px;padding:6px 12px;font:inherit;font-weight:800;font-size:.8rem;cursor:pointer}
+.fm-cs{margin-top:10px}
+.fm-c{background:#f8fafc;border-radius:10px;padding:8px 11px;margin-top:8px}
+.fm-c.rep{margin-inline-start:24px;border-inline-start:3px solid #a5f3fc;background:#f1f5f9}
+.fm-ch{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.82rem}
+.fm-ch b{color:#0f172a}
+.fm-ch span.m{color:#94a3b8;font-size:.74rem}
+.fm-ct{margin:4px 0 2px;white-space:pre-wrap;word-break:break-word;line-height:1.8;color:#1e293b;font-size:.93rem}
+.fm-ca{display:flex;gap:12px;margin-top:2px}
+.fm-ca button{background:none;border:0;color:#0891b2;font:inherit;font-weight:700;font-size:.78rem;cursor:pointer;padding:3px 0}
+.fm-ca button.d{color:#dc2626}
+.fm-cin{display:flex;gap:6px;margin-top:8px}
+.fm-cin input{flex:1;min-width:0;padding:9px 11px;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;font-size:.9rem}
+.fm-cin button{border:0;background:#06b6d4;color:#fff;border-radius:8px;padding:0 16px;font:inherit;font-weight:800;cursor:pointer}
+.fm-cin button[disabled]{opacity:.5}
+.fm-none{color:#94a3b8;font-size:.85rem;text-align:center;padding:6px}
+.modal.fm-lb{z-index:90;cursor:zoom-out}
+.modal.fm-lb img{max-width:100%;max-height:100%;border-radius:8px}
+@media(max-width:520px){.fm-cats{grid-template-columns:1fr}.fm-c.rep{margin-inline-start:14px}}
 .nb-links a[role=button]{cursor:pointer}
 .fab{position:fixed;bottom:20px;right:20px;z-index:60;background:#4F46E5;color:#fff;border:0;border-radius:99px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(79,70,229,.5)}
 #grEx{width:100%}
@@ -625,15 +679,27 @@ body.guarded iframe{visibility:hidden}
 <!-- ========== المنتدى التعليمي ========== -->
 <div class="modal hidden" id="fModal" role="dialog" aria-modal="true" aria-label="المنتدى التعليمي">
   <div class="card fbox">
-    <div class="admbar"><h4>💬 المنتدى التعليمي</h4><button class="btn ghost back" id="fClose" type="button" style="margin:0">إغلاق ✕</button></div>
-    <div class="tabs" id="fTabs"></div>
-    <div class="note" id="fStatus" role="status"></div>
-    <div class="flist" id="fList"></div>
-    <div class="fform">
-      <div id="fGradeWrap" class="hidden"><label for="fGrade">الصف المستهدف</label><select id="fGrade"><option value="all">الكل</option><option value="1">1 ثانوي</option><option value="2">2 ثانوي</option><option value="3">3 ثانوي</option><option value="4">2 بكالوريا</option></select></div>
-      <textarea id="fText" rows="3" maxlength="600" placeholder="اكتب سؤالك أو مشاركتك هنا..."></textarea>
-      <div class="err" id="fErr"></div>
-      <button class="btn full" id="fSend" type="button">نشر 📨</button>
+    <div class="fm-top"><h4>💬 المنتدى التعليمي</h4><button class="fm-x" id="fClose" type="button">إغلاق ✕</button></div>
+    <div class="fm-scroll" id="fScroll">
+      <div class="fm-comp">
+        <div class="fm-cats" id="fCats">
+          <button type="button" class="fm-cat on" data-cat="curr"><i>🧪</i><span>سؤال في المنهج أو في الكتاب</span></button>
+          <button type="button" class="fm-cat" data-cat="tech"><i>🛠️</i><span>مشكلة في الحساب أو الفيديوهات أو الدفع</span></button>
+        </div>
+        <div id="fGradeWrap" class="hidden"><label for="fGrade">الصف المستهدف</label><select id="fGrade"><option value="all">الكل</option><option value="1">1 ثانوي</option><option value="2">2 ثانوي</option><option value="3">3 ثانوي</option><option value="4">2 بكالوريا</option></select></div>
+        <textarea id="fText" rows="3" maxlength="600" placeholder="اكتب سؤالك هنا وشارك بـ إستفسارك"></textarea>
+        <div class="fm-prev hidden" id="fPrev"><img id="fPrevImg" alt="معاينة الصورة المرفقة"><button type="button" id="fPrevX" aria-label="إزالة الصورة">✕</button></div>
+        <div class="err" id="fErr"></div>
+        <div class="fm-acts">
+          <button class="fm-send" id="fSend" type="button">إرسال النشر ➤</button>
+          <button class="fm-att" id="fAtt" type="button">📎 إرفاق صورة</button>
+          <input type="file" id="fFile" accept="image/*" class="hidden">
+        </div>
+      </div>
+      <div class="fm-tabs" id="fTabs"></div>
+      <div class="fm-chips" id="fChips"></div>
+      <div class="note" id="fStatus" role="status"></div>
+      <div id="fList"></div>
     </div>
   </div>
 </div>
@@ -1010,7 +1076,7 @@ function renderReg(){
   $("stCount").textContent=ST.length?`عدد الطلاب: ${ST.length} · المعروض: ${rows.length}`:"لا يوجد طلاب في الجدول بعد.";
   $("stBody").innerHTML=rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(gShort(r.grade))}</td><td dir="ltr">${esc(r.phone)}</td><td dir="ltr">${esc(r.parent)}</td><td dir="ltr">${esc(r.mail)}</td><td dir="ltr">${esc(r.code)}</td><td>${esc(AREAS[r.area]||"")}${r.listNo?" · "+esc(r.listNo):""}</td>
    <td>${r.active?'<b style="color:#22c55e">مفعل</b>':'<b style="color:var(--err)">غير مفعل</b>'}</td>
-   <td style="white-space:nowrap">${asst?"":`<button class="btn ghost sm" type="button" title="تغيير كلمة المرور" data-pw="${esc(r.code)}">🔑</button> `}<button class="btn ${r.active?"ghost":"green"} sm" type="button" title="${r.active?"إيقاف الحساب":"تفعيل الحساب"}" data-act="${esc(r.code)}">${r.active?"⛔ إيقاف":"✅ تفعيل"}</button>${asst?"":` <button class="btn ghost sm" type="button" title="فك ارتباط الجهاز" data-dev="${esc(r.code)}">📱 فك ارتباط الجهاز</button> <button class="btn ghost sm" type="button" title="تصفير مشاهدات الطالب" data-rv="${esc(r.code)}">🔄 تصفير المشاهدات</button> <button class="btn ghost sm" type="button" title="حذف" data-rdel="${esc(r.code)}">🗑️</button>`}</td></tr>`).join("");
+   <td style="white-space:nowrap">${asst?"":`<button class="btn ghost sm" type="button" title="تغيير كلمة المرور" data-pw="${esc(r.code)}">🔑</button> `}<button class="btn ${r.active?"ghost":"green"} sm" type="button" title="${r.active?"إيقاف الحساب":"تفعيل الحساب"}" data-act="${esc(r.code)}">${r.active?"⛔ إيقاف":"✅ تفعيل"}</button>${asst?"":` <button class="btn ghost sm" type="button" title="فك ارتباط الجهاز" data-dev="${esc(r.code)}">📱 فك ارتباط الجهاز</button> ${Number(r.rv)>=1?'<button class="btn green sm" type="button" disabled title="تم التصفير — لا يُسمح بتصفير ثانٍ">✅ تم التصفير (1/1)</button>':`<button class="btn ghost sm" type="button" title="تصفير مشاهدات الطالب (مرة واحدة فقط)" data-rv="${esc(r.code)}">🔄 تصفير المشاهدات</button>`} <button class="btn ghost sm" type="button" title="حذف" data-rdel="${esc(r.code)}">🗑️</button>`}</td></tr>`).join("");
 }
 $("areaBar").addEventListener("click",e=>{const b=e.target.closest("[data-area]");if(b){STAREA=b.dataset.area;renderReg()}});
 $("stSearch").addEventListener("input",renderReg);$("stRefresh").onclick=loadStudents;
@@ -1019,7 +1085,12 @@ $("stBody").addEventListener("click",async e=>{
   if(ROLE==="assistant"&&!b.dataset.act)return;
   if(b.dataset.pw){const s=ST.find(x=>x.code===b.dataset.pw);PW_CODE=b.dataset.pw;$("pwWho").textContent="تغيير كلمة مرور: "+(s?s.name:"");$("pwNew").value="";$("pwErr").textContent="";$("pwPanel").classList.remove("hidden");$("pwNew").focus()}
   else if(b.dataset.dev)armed(b,async()=>{b.disabled=true;const r=await api("resetDevice",{adminPass:ADMIN_PASS,code:b.dataset.dev});b.disabled=false;$("stStatus").textContent=r.ok?"تم فك ارتباط جهاز الطالب ✓ — يستطيع الآن الدخول من هاتفه الجديد":"تعذّر فك الارتباط، حاول مرة أخرى"});
-  else if(b.dataset.rv)armed(b,async()=>{b.disabled=true;const r=await api("resetViews",{adminPass:ADMIN_PASS,code:b.dataset.rv});b.disabled=false;$("stStatus").textContent=r.ok?"تم تصفير مشاهدات الطالب ✓ — له 3 مشاهدات جديدة لكل حصة":"تعذّر تصفير المشاهدات، حاول مرة أخرى"});
+  else if(b.dataset.rv){const s=ST.find(x=>x.code===b.dataset.rv);
+    if(s&&Number(s.rv)>=1){$("stStatus").textContent="سبق تصفير مشاهدات هذا الطالب (1/1) — لا يمكن تصفيرها مرة ثانية";return}
+    armed(b,async()=>{b.disabled=true;const r=await api("resetViews",{adminPass:ADMIN_PASS,code:b.dataset.rv});b.disabled=false;
+      if(r.ok){if(s)s.rv=1;renderReg();$("stStatus").textContent="تم تصفير مشاهدات الطالب ✓ (1/1) — له 3 مشاهدات جديدة لكل حصة"}
+      else if(r.error==="already_reset"){if(s)s.rv=1;renderReg();$("stStatus").textContent="سبق تصفير مشاهدات هذا الطالب (1/1) — لا يمكن تصفيرها مرة ثانية"}
+      else $("stStatus").textContent="تعذّر تصفير المشاهدات، حاول مرة أخرى"})}
   else if(b.dataset.act){const s=ST.find(x=>x.code===b.dataset.act);if(!s)return;b.disabled=true;const r=await api("setStatus",{adminPass:ADMIN_PASS,code:s.code,active:!s.active});if(r.ok){s.active=!s.active;renderReg()}else{b.disabled=false;$("stStatus").textContent="تعذّر حفظ التغيير"}}
   else if(b.dataset.rdel)armed(b,async()=>{const r=await api("delete",{adminPass:ADMIN_PASS,code:b.dataset.rdel});if(r.ok){ST=ST.filter(x=>x.code!==b.dataset.rdel);renderReg()}else $("stStatus").textContent="تعذّر الحذف"});
 });
@@ -1431,41 +1502,108 @@ $("vioBody").addEventListener("click",async e=>{const b=e.target.closest("[data-
 /* ===================== المنتدى التعليمي ===================== */
 const FORUM_GRADES=[["all","الكل"],["1","1 ثانوي"],["2","2 ثانوي"],["3","3 ثانوي"],["4","2 بكالوريا"]];
 const fgLabel=g=>{const f=FORUM_GRADES.find(x=>x[0]===String(g));return f?f[1]:""};
-let FM_FILTER="all",FM_ADMIN=false,FM_BUSY=false;
+const FM_TAGS={curr:"🧪 سؤال في المنهج",tech:"🛠️ مشكلة في الحساب أو الدفع"};
+let FM_FILTER="all",FM_ADMIN=false,FM_BUSY=false,FM_TAB="all",FM_CAT="curr",FM_IMG="",FM_POSTS=[],FM_OPEN={},FM_REPLY="";
 function forumAuth(){return FM_ADMIN?{adminPass:ADMIN_PASS}:{code:CUR.code,deviceId:getDeviceId()}}
-function forumTabs(){$("fTabs").innerHTML=FORUM_GRADES.map(([k,l])=>`<button class="btn${k===FM_FILTER?"":" ghost"}" data-fg="${k}" type="button">${l}</button>`).join("")}
+function fmWho(){return FM_ADMIN?{name:ROLE==="assistant"?"المعلم":"المطور",role:ROLE==="assistant"?"assistant":"dev"}:{name:CUR.name,role:"student"}}
+const fmStaff=r=>r==="admin"||r==="assistant"||r==="dev";
+const fmUrl=u=>/^(https:\/\/|data:image\/)/.test(String(u||""))?String(u):"";
+function fmAgo(d){const t=new Date(d).getTime();if(isNaN(t))return String(d||"");const s=(Date.now()-t)/1000;if(s<60)return"الآن";const m=s/60;if(m<60)return"منذ "+Math.floor(m)+" دقيقة";const h=m/60;if(h<24)return"منذ "+Math.floor(h)+" ساعة";const dd=Math.floor(h/24);if(dd<30)return"منذ "+dd+" يوم";const mo=Math.floor(dd/30);if(mo<12)return"منذ "+mo+" شهر";return"منذ "+Math.floor(mo/12)+" سنة"}
+/* ضغط الصورة داخل المتصفح: عرض أقصى 750px وجودة 0.7 */
+function fmCompress(file){return new Promise((res,rej)=>{
+  if(!file||!/^image\//.test(file.type))return rej(new Error("type"));
+  const fr=new FileReader();fr.onerror=()=>rej(new Error("read"));
+  fr.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error("img"));
+    im.onload=()=>{const k=Math.min(1,750/im.width),w=Math.max(1,Math.round(im.width*k)),h=Math.max(1,Math.round(im.height*k));
+      const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+      res(c.toDataURL("image/jpeg",0.7))};
+    im.src=fr.result};
+  fr.readAsDataURL(file)})}
+function fmClearImg(){FM_IMG="";$("fPrevImg").removeAttribute("src");$("fPrev").classList.add("hidden")}
+function fmCats(){document.querySelectorAll("#fCats [data-cat]").forEach(b=>b.classList.toggle("on",b.dataset.cat===FM_CAT))}
+function fmZoom(src){const d=document.createElement("div");d.className="modal fm-lb";d.innerHTML='<img alt="">';d.firstChild.src=src;d.onclick=()=>d.remove();document.body.appendChild(d)}
+function forumTabs(){
+  $("fTabs").innerHTML=[["all","الكل"],["mine","موضوعاتي"]].map(([k,l])=>`<button type="button" class="fm-tab${FM_TAB===k?" on":""}" data-ft="${k}">${l}</button>`).join("");
+  $("fChips").innerHTML=FORUM_GRADES.map(([k,l])=>`<button type="button" class="fm-chip${k===FM_FILTER?" on":""}" data-fg="${k}">${l}</button>`).join("");
+}
 function openForum(asAdmin){
   const admin=!!asAdmin&&!!ADMIN_PASS;
   if(!admin&&!CUR){authTab("login");show("regScreen");$("l_idErr").textContent="المنتدى متاح للطلاب المسجلين والمعلم فقط، سجّل دخولك أولًا.";return}
   FM_ADMIN=admin;FM_FILTER=(!admin&&CUR&&FORUM_GRADES.some(x=>x[0]===String(CUR.grade)))?String(CUR.grade):"all";
+  FM_TAB="all";FM_CAT="curr";FM_OPEN={};FM_REPLY="";FM_POSTS=[];fmClearImg();fmCats();
   $("fGradeWrap").classList.toggle("hidden",!admin);$("fGrade").value=FM_FILTER;
   $("fErr").textContent="";$("fText").value="";$("fModal").classList.remove("hidden");forumTabs();loadForum();
 }
-function closeForum(){$("fModal").classList.add("hidden");$("fList").textContent="";$("fText").value=""}
-async function loadForum(){
-  const st=$("fStatus"),ls=$("fList");
-  if(!STUDENTS_API_URL){st.textContent=noApi;ls.textContent="";return}
-  st.textContent="جارٍ التحميل...";
+function closeForum(){$("fModal").classList.add("hidden");$("fList").textContent="";$("fText").value="";fmClearImg();FM_POSTS=[];document.querySelectorAll(".fm-lb").forEach(n=>n.remove())}
+async function loadForum(silent){
+  const st=$("fStatus");
+  if(!STUDENTS_API_URL){st.textContent=noApi;$("fList").textContent="";return}
+  if(!silent)st.textContent="جارٍ التحميل...";
   const r=await api("forumList",Object.assign({grade:FM_FILTER},forumAuth()));
-  if(!r.ok||!Array.isArray(r.posts)){st.textContent=r.error==="network"?"تعذّر الاتصال بالخادم، حاول مرة أخرى.":"تعذّر تحميل المنتدى.";ls.textContent="";return}
-  const P=r.posts.filter(p=>FM_FILTER==="all"||String(p.grade)===FM_FILTER||String(p.grade)==="all").sort((a,b)=>Number(b.id)-Number(a.id));
-  st.textContent=P.length?"":"لا توجد رسائل في هذا القسم بعد — كن أول من يشارك!";
-  ls.innerHTML=P.map(p=>{const adm=p.role==="admin"||p.role==="assistant"||p.role==="dev";
-    return`<div class="fp${adm?" adm":""}"><div class="fph"><b>${esc(p.name||"طالب")}</b>${adm?`<span class="fpr">${p.role==="dev"?"المطور":"المعلم"}</span>`:""}${fgLabel(p.grade)?`<span class="gr-b">${esc(fgLabel(p.grade))}</span>`:""}<small>${esc(p.date||"")}</small>${ADMIN_PASS?`<button class="dn" data-fd="${esc(p.id)}" type="button">حذف</button>`:""}</div><p>${esc(p.text)}</p></div>`}).join("");
+  if(!r.ok||!Array.isArray(r.posts)){st.textContent=r.error==="network"?"تعذّر الاتصال بالخادم، حاول مرة أخرى.":"تعذّر تحميل المنتدى.";$("fList").textContent="";return}
+  FM_POSTS=r.posts;renderForum();
 }
-$("fTabs").addEventListener("click",e=>{const b=e.target.closest("[data-fg]");if(!b)return;FM_FILTER=b.dataset.fg;if(FM_ADMIN)$("fGrade").value=FM_FILTER;forumTabs();loadForum()});
-$("fList").addEventListener("click",e=>{const b=e.target.closest("[data-fd]");if(!b||!ADMIN_PASS)return;
-  armed(b,async()=>{const r=await api("forumDelete",{adminPass:ADMIN_PASS,id:b.dataset.fd});if(r.ok)loadForum();else $("fStatus").textContent="تعذّر حذف الرسالة."})});
+function renderForum(){
+  const sc=$("fScroll"),y=sc.scrollTop;
+  const P=FM_POSTS.filter(p=>(FM_FILTER==="all"||String(p.grade)===FM_FILTER||String(p.grade)==="all")&&(FM_TAB!=="mine"||(FM_ADMIN?fmStaff(p.role):!!p.mine))).sort((a,b)=>Number(b.id)-Number(a.id));
+  $("fStatus").textContent=P.length?"":(FM_TAB==="mine"?"لم تنشر أي موضوع بعد.":"لا توجد منشورات في هذا القسم بعد — كن أول من يسأل!");
+  $("fList").innerHTML=P.map(fmPostHtml).join("");sc.scrollTop=y;
+}
+function fmRole(r){return r==="dev"?"🛠️ المطور":"👨‍🏫 المعلم"}
+function fmPostHtml(p){
+  const staff=fmStaff(p.role),nm=String(p.name||"طالب"),cs=Array.isArray(p.comments)?p.comments:[],img=fmUrl(p.img);
+  return`<article class="fm-post${staff?" staff":""}"><div class="fm-ph"><div class="fm-av">${esc(nm.trim().charAt(0)||"؟")}</div>
+    <div class="fm-who"><b>${esc(nm)}</b><div class="fm-meta">${staff?`<span class="fm-badge tc">${fmRole(p.role)}</span>`:(fgLabel(p.grade)?`<span class="fm-badge gr">${esc(fgLabel(p.grade))}</span>`:"")}<span>${esc(fmAgo(p.date))}</span></div></div>
+    ${FM_TAGS[p.cat]?`<span class="fm-tag">${esc(FM_TAGS[p.cat])}</span>`:""}</div>
+    <p class="fm-text">${esc(p.text)}</p>${img?`<img class="fm-img" src="${esc(img)}" alt="صورة مرفقة" loading="lazy" data-zoom="1">`:""}
+    <div class="fm-foot"><button type="button" class="fm-cbtn" data-tc="${esc(p.id)}">💬 التعليقات (${cs.length})</button>${ADMIN_PASS?`<button type="button" class="fm-del" data-fd="${esc(p.id)}">🗑️ حذف</button>`:""}</div>
+    ${FM_OPEN[p.id]?fmCommentsHtml(p,cs):""}</article>`;
+}
+function fmCommentsHtml(p,cs){
+  const one=(c,rep)=>{const st=fmStaff(c.role),tid=c.pid||c.id;
+    return`<div class="fm-c${rep?" rep":""}"><div class="fm-ch"><b>${esc(c.name||"طالب")}</b>${st?`<span class="fm-badge tc">${fmRole(c.role)}</span>`:""}<span class="m">${esc(fmAgo(c.date))}</span></div>
+      <p class="fm-ct">${esc(c.text)}</p><div class="fm-ca"><button type="button" data-rc="${esc(c.id)}">↩️ رد</button>${ADMIN_PASS?`<button type="button" class="d" data-cd="${esc(c.id)}" data-cp="${esc(p.id)}">🗑️ حذف</button>`:""}</div>
+      ${String(FM_REPLY)===String(c.id)?`<div class="fm-cin"><input maxlength="300" placeholder="رد على ${esc(c.name||"الطالب")}..."><button type="button" data-rs="${esc(p.id)}" data-par="${esc(tid)}">إرسال</button></div>`:""}</div>`};
+  const tops=cs.filter(c=>!c.pid).sort((a,b)=>Number(a.id)-Number(b.id));
+  const body=tops.length?tops.map(c=>one(c,false)+cs.filter(r=>String(r.pid)===String(c.id)).sort((a,b)=>Number(a.id)-Number(b.id)).map(r=>one(r,true)).join("")).join(""):`<div class="fm-none">لا توجد تعليقات بعد — ابدأ النقاش.</div>`;
+  return`<div class="fm-cs">${body}<div class="fm-cin"><input maxlength="300" placeholder="اكتب تعليقك..."><button type="button" data-cs="${esc(p.id)}">إرسال</button></div></div>`;
+}
+$("fTabs").addEventListener("click",e=>{const b=e.target.closest("[data-ft]");if(!b)return;FM_TAB=b.dataset.ft;forumTabs();renderForum()});
+$("fChips").addEventListener("click",e=>{const b=e.target.closest("[data-fg]");if(!b)return;FM_FILTER=b.dataset.fg;if(FM_ADMIN)$("fGrade").value=FM_FILTER;forumTabs();loadForum()});
+$("fCats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;FM_CAT=b.dataset.cat;fmCats()});
+$("fList").addEventListener("click",async e=>{
+  const z=e.target.closest("[data-zoom]");if(z){fmZoom(z.getAttribute("src"));return}
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.tc!==undefined){FM_OPEN[b.dataset.tc]=!FM_OPEN[b.dataset.tc];FM_REPLY="";renderForum();return}
+  if(b.dataset.rc!==undefined){FM_REPLY=String(FM_REPLY)===b.dataset.rc?"":b.dataset.rc;renderForum();const i=$("fList").querySelector(".fm-c .fm-cin input");if(i)i.focus();return}
+  if(b.dataset.fd!==undefined){if(!ADMIN_PASS)return;
+    armed(b,async()=>{const r=await api("forumDelete",{adminPass:ADMIN_PASS,id:b.dataset.fd});if(r.ok)loadForum(true);else $("fStatus").textContent="تعذّر حذف المنشور."});return}
+  if(b.dataset.cd!==undefined){if(!ADMIN_PASS)return;
+    armed(b,async()=>{const r=await api("forumCommentDelete",{adminPass:ADMIN_PASS,postId:b.dataset.cp,id:b.dataset.cd});if(r.ok)loadForum(true);else $("fStatus").textContent="تعذّر حذف التعليق."});return}
+  if(b.dataset.cs!==undefined||b.dataset.rs!==undefined){
+    const isRep=b.dataset.rs!==undefined,inp=b.closest(".fm-cin").querySelector("input"),txt=inp.value.trim();
+    if(!txt||FM_BUSY||(!FM_ADMIN&&!CUR))return;
+    const pid=isRep?b.dataset.rs:b.dataset.cs;FM_BUSY=true;b.disabled=true;
+    const r=await api("forumComment",Object.assign({postId:pid,parentId:isRep?b.dataset.par:"",text:txt},fmWho(),forumAuth()));
+    FM_BUSY=false;b.disabled=false;
+    if(r.ok){FM_REPLY="";FM_OPEN[pid]=true;await loadForum(true)}else $("fStatus").textContent=r.error==="network"?"تعذّر الاتصال بالخادم، حاول مرة أخرى.":(r.error==="wait"?"انتظر لحظات قبل إرسال تعليق جديد.":"تعذّر إرسال التعليق.");
+  }
+});
+$("fList").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".fm-cin input")){e.preventDefault();const b=e.target.closest(".fm-cin").querySelector("button");if(b)b.click()}});
+$("fAtt").onclick=()=>$("fFile").click();
+$("fFile").onchange=async()=>{const f=$("fFile").files[0];$("fFile").value="";if(!f)return;$("fErr").textContent="";
+  try{FM_IMG=await fmCompress(f);$("fPrevImg").src=FM_IMG;$("fPrev").classList.remove("hidden")}catch(er){fmClearImg();$("fErr").textContent="اختر ملف صورة صالحًا (JPG أو PNG)."}};
+$("fPrevX").onclick=fmClearImg;
 $("fSend").onclick=async()=>{
   if(FM_BUSY)return;const t=$("fText").value.trim();
-  if(!t){$("fErr").textContent="اكتب رسالتك أولًا";return}
+  if(!t){$("fErr").textContent="اكتب سؤالك أولًا";return}
   if(!FM_ADMIN&&!CUR)return;
   $("fErr").textContent="";FM_BUSY=true;$("fSend").disabled=true;
-  const body=FM_ADMIN?{adminPass:ADMIN_PASS,name:ROLE==="assistant"?"المعلم":"المطور",role:ROLE==="assistant"?"assistant":"dev",grade:$("fGrade").value,text:t}
-                     :{code:CUR.code,deviceId:getDeviceId(),name:CUR.name,grade:String(CUR.grade),text:t};
+  const body=Object.assign({text:t,cat:FM_CAT,img:FM_IMG,grade:FM_ADMIN?$("fGrade").value:String(CUR.grade)},fmWho(),forumAuth());
   const r=await api("forumPost",body);
   FM_BUSY=false;$("fSend").disabled=false;
-  if(r.ok){$("fText").value="";loadForum()}else $("fErr").textContent=r.error==="network"?"تعذّر الاتصال بالخادم، حاول مرة أخرى.":"تعذّر نشر الرسالة.";
+  if(r.ok){$("fText").value="";fmClearImg();FM_TAB="all";forumTabs();loadForum(true)}
+  else $("fErr").textContent=r.error==="network"?"تعذّر الاتصال بالخادم، حاول مرة أخرى.":(r.error==="wait"?"انتظر لحظات قبل نشر منشور جديد.":(r.error==="img"?"تعذّر رفع الصورة، جرّب صورة أخرى.":"تعذّر نشر السؤال."));
 };
 $("navForum").addEventListener("click",e=>{e.preventDefault();openForum(false)});
 $("stForum").onclick=()=>openForum(false);
