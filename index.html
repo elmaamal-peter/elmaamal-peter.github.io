@@ -1502,6 +1502,22 @@ $("vioBody").addEventListener("click",async e=>{const b=e.target.closest("[data-
 /* ===================== المنتدى التعليمي ===================== */
 const FORUM_GRADES=[["all","الكل"],["1","1 ثانوي"],["2","2 ثانوي"],["3","3 ثانوي"],["4","2 بكالوريا"]];
 const fgLabel=g=>{const f=FORUM_GRADES.find(x=>x[0]===String(g));return f?f[1]:""};
+/* طلب خاص بالمنتدى: نفس طريقة fetch في api() لكنه يُبقي سبب الفشل الحقيقي ليظهر للمستخدم */
+async function fmApi(action,data){
+  if(!STUDENTS_API_URL)return{ok:false,error:"no_api"};
+  try{
+    const resp=await fetch(STUDENTS_API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action},data||{}))});
+    const txt=await resp.text();let j;
+    try{j=JSON.parse(txt)}catch(e){return{ok:false,error:"bad_response",detail:"HTTP "+resp.status+" — "+txt.replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim().slice(0,140)}}
+    return(j&&typeof j==="object")?j:{ok:false,error:"bad_response",detail:"رد غير متوقع من الخادم"};
+  }catch(e){return{ok:false,error:"network",detail:String((e&&e.message)||e)}}
+}
+function fmMsg(r,fallback){
+  const e=(r&&r.error)||"unknown";
+  let m=fallback+" — السبب: "+e+(r&&r.detail?" ("+r.detail+")":"");
+  if(e==="bad_response"||e==="network")m+=" · تأكد أن Code.gs يحتوي إجراءات المنتدى وأنك نشرت نسخة جديدة (Deploy ← New version) وأن الوصول «Anyone».";
+  return m;
+}
 const FM_TAGS={curr:"🧪 سؤال في المنهج",tech:"🛠️ مشكلة في الحساب أو الدفع"};
 let FM_FILTER="all",FM_ADMIN=false,FM_BUSY=false,FM_TAB="all",FM_CAT="curr",FM_IMG="",FM_POSTS=[],FM_OPEN={},FM_REPLY="";
 function forumAuth(){return FM_ADMIN?{adminPass:ADMIN_PASS}:{code:CUR.code,deviceId:getDeviceId()}}
@@ -1539,8 +1555,8 @@ async function loadForum(silent){
   const st=$("fStatus");
   if(!STUDENTS_API_URL){st.textContent=noApi;$("fList").textContent="";return}
   if(!silent)st.textContent="جارٍ التحميل...";
-  const r=await api("forumList",Object.assign({grade:FM_FILTER},forumAuth()));
-  if(!r.ok||!Array.isArray(r.posts)){st.textContent=r.error==="network"?"تعذّر الاتصال بالخادم، حاول مرة أخرى.":"تعذّر تحميل المنتدى.";$("fList").textContent="";return}
+  const r=await fmApi("forumList",Object.assign({grade:FM_FILTER},forumAuth()));
+  if(!r.ok||!Array.isArray(r.posts)){st.textContent=fmMsg(r,"تعذّر تحميل المنتدى");$("fList").textContent="";return}
   FM_POSTS=r.posts;renderForum();
 }
 function renderForum(){
@@ -1577,16 +1593,16 @@ $("fList").addEventListener("click",async e=>{
   if(b.dataset.tc!==undefined){FM_OPEN[b.dataset.tc]=!FM_OPEN[b.dataset.tc];FM_REPLY="";renderForum();return}
   if(b.dataset.rc!==undefined){FM_REPLY=String(FM_REPLY)===b.dataset.rc?"":b.dataset.rc;renderForum();const i=$("fList").querySelector(".fm-c .fm-cin input");if(i)i.focus();return}
   if(b.dataset.fd!==undefined){if(!ADMIN_PASS)return;
-    armed(b,async()=>{const r=await api("forumDelete",{adminPass:ADMIN_PASS,id:b.dataset.fd});if(r.ok)loadForum(true);else $("fStatus").textContent="تعذّر حذف المنشور."});return}
+    armed(b,async()=>{const r=await fmApi("forumDelete",{adminPass:ADMIN_PASS,id:b.dataset.fd});if(r.ok)loadForum(true);else $("fStatus").textContent=fmMsg(r,"تعذّر حذف المنشور")});return}
   if(b.dataset.cd!==undefined){if(!ADMIN_PASS)return;
-    armed(b,async()=>{const r=await api("forumCommentDelete",{adminPass:ADMIN_PASS,postId:b.dataset.cp,id:b.dataset.cd});if(r.ok)loadForum(true);else $("fStatus").textContent="تعذّر حذف التعليق."});return}
+    armed(b,async()=>{const r=await fmApi("forumCommentDelete",{adminPass:ADMIN_PASS,postId:b.dataset.cp,id:b.dataset.cd});if(r.ok)loadForum(true);else $("fStatus").textContent=fmMsg(r,"تعذّر حذف التعليق")});return}
   if(b.dataset.cs!==undefined||b.dataset.rs!==undefined){
     const isRep=b.dataset.rs!==undefined,inp=b.closest(".fm-cin").querySelector("input"),txt=inp.value.trim();
     if(!txt||FM_BUSY||(!FM_ADMIN&&!CUR))return;
     const pid=isRep?b.dataset.rs:b.dataset.cs;FM_BUSY=true;b.disabled=true;
-    const r=await api("forumComment",Object.assign({postId:pid,parentId:isRep?b.dataset.par:"",text:txt},fmWho(),forumAuth()));
+    const r=await fmApi("forumComment",Object.assign({postId:pid,parentId:isRep?b.dataset.par:"",text:txt},fmWho(),forumAuth()));
     FM_BUSY=false;b.disabled=false;
-    if(r.ok){FM_REPLY="";FM_OPEN[pid]=true;await loadForum(true)}else $("fStatus").textContent=r.error==="network"?"تعذّر الاتصال بالخادم، حاول مرة أخرى.":(r.error==="wait"?"انتظر لحظات قبل إرسال تعليق جديد.":"تعذّر إرسال التعليق.");
+    if(r.ok){FM_REPLY="";FM_OPEN[pid]=true;await loadForum(true)}else $("fStatus").textContent=r.error==="wait"?"انتظر لحظات قبل إرسال تعليق جديد.":fmMsg(r,"تعذّر إرسال التعليق");
   }
 });
 $("fList").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".fm-cin input")){e.preventDefault();const b=e.target.closest(".fm-cin").querySelector("button");if(b)b.click()}});
@@ -1600,10 +1616,10 @@ $("fSend").onclick=async()=>{
   if(!FM_ADMIN&&!CUR)return;
   $("fErr").textContent="";FM_BUSY=true;$("fSend").disabled=true;
   const body=Object.assign({text:t,cat:FM_CAT,img:FM_IMG,grade:FM_ADMIN?$("fGrade").value:String(CUR.grade)},fmWho(),forumAuth());
-  const r=await api("forumPost",body);
+  const r=await fmApi("forumPost",body);
   FM_BUSY=false;$("fSend").disabled=false;
   if(r.ok){$("fText").value="";fmClearImg();FM_TAB="all";forumTabs();loadForum(true)}
-  else $("fErr").textContent=r.error==="network"?"تعذّر الاتصال بالخادم، حاول مرة أخرى.":(r.error==="wait"?"انتظر لحظات قبل نشر منشور جديد.":(r.error==="img"?"تعذّر رفع الصورة، جرّب صورة أخرى.":"تعذّر نشر السؤال."));
+  else $("fErr").textContent=r.error==="wait"?"انتظر لحظات قبل نشر منشور جديد.":(r.error==="img"?"تعذّر رفع الصورة (img) — جرّب صورة أخرى.":fmMsg(r,"تعذّر نشر السؤال"));
 };
 $("navForum").addEventListener("click",e=>{e.preventDefault();openForum(false)});
 $("stForum").onclick=()=>openForum(false);
