@@ -415,6 +415,31 @@ body.guarded iframe{visibility:hidden}
 .chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:700}.chk input{width:20px;height:20px}
 .exact{display:flex;gap:6px;flex-wrap:wrap}.exact .btn{padding:8px 10px;margin:0}
 
+/* ===== واجهة الامتحان بعمودين + المقالي ===== */
+.exbox.wide{max-width:1120px}
+.exl{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}@media(max-width:820px){.exl{grid-template-columns:1fr}}
+.exside,.exmain{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}.exside{position:sticky;top:0}
+.exside h4{margin:0 0 8px;font-size:.95rem}.exring{position:relative;width:120px;height:120px;margin:6px auto 10px}.exring svg{transform:rotate(-90deg)}
+.exring circle{fill:none;stroke-width:8}.exring .bg{stroke:var(--line)}.exring .fg{stroke:#10b981;stroke-linecap:round;transition:stroke-dashoffset .5s linear}.exring.low .fg{stroke:var(--err)}
+.exring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 1.3rem monospace;direction:ltr}
+.exleg{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:.72rem;color:var(--mut);margin:6px 0}.exleg i{display:inline-block;width:18px;height:6px;border-radius:9px;margin-left:4px;vertical-align:middle}
+.expal{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.expal button{width:38px;height:38px;border-radius:10px;border:2px solid var(--line);background:var(--inp);color:var(--txt);font:800 .9rem inherit;cursor:pointer}
+.expal .dn{background:#10b981;border-color:#10b981;color:#fff}.expal .cu{background:#0ea5e9;border-color:#0ea5e9;color:#fff}
+.exbar2{height:9px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0}.exbar2 i{display:block;height:100%;background:linear-gradient(90deg,#4f46e5,#0ea5e9);width:0;transition:width .3s}
+.exst4{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin:10px 0}.exst4 div{background:var(--inp);border-radius:10px;padding:6px 2px}.exst4 small{display:block;font-size:.68rem;color:var(--mut)}.exst4 b{font-size:1.15rem}
+.exqhd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}.exqhd b{font-size:1.15rem}
+.exbg{padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:800;background:rgba(99,102,241,.16);color:#6366f1}.exbg.pt{background:rgba(250,204,21,.2);color:#b45309}.exbg.es{background:rgba(236,72,153,.16);color:#db2777}
+.exopts.col{grid-template-columns:1fr}.exopts.col .exo{justify-content:flex-start;padding:16px;border-radius:14px}
+.exta{width:100%;min-height:150px;margin-top:10px;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--inp);color:var(--txt);font:inherit;resize:vertical}
+.exnv{display:flex;gap:8px;margin-top:12px}.exnv .btn{flex:1;margin:0}
+.extl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}@media(max-width:560px){.extl{grid-template-columns:repeat(2,1fr)}}
+.extl div{background:var(--inp);border-radius:14px;padding:12px 6px;text-align:center}.extl small{display:block;color:var(--mut);font-size:.78rem;margin-bottom:4px}.extl b{font-size:1.7rem}.extl b.gd{color:#f59e0b;font-size:1.05rem;line-height:1.5}.extl b.gn{color:#22c55e}.extl b.rd{color:var(--err)}
+.exwarn{padding:10px 12px;border-radius:10px;background:rgba(250,204,21,.18);border:1px solid #facc15;color:#b45309;font-weight:800;font-size:.88rem;margin:8px 0}
+.exrv{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0}.exrv .w{color:var(--err);font-weight:800}.exrv .r{color:#22c55e;font-weight:800}.exrv .ex{background:rgba(14,165,233,.1);border-radius:10px;padding:8px;margin-top:6px}
+.esc2{border:1px solid var(--line);border-right:3px solid #f59e0b;border-radius:14px;padding:12px;margin:10px 0}.esc2 img{display:block;max-width:100%;max-height:300px;margin:8px auto;border-radius:8px;background:#fff;cursor:zoom-in}
+.esc2 .md{background:rgba(34,197,94,.12);border-radius:10px;padding:8px;margin:6px 0}.esc2 .sd{background:var(--inp);border-radius:10px;padding:8px;white-space:pre-wrap;margin:6px 0}
+.qtg{display:flex;gap:6px;margin:6px 0}.qtg button{flex:1;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--inp);color:var(--txt);font:inherit;font-weight:800;cursor:pointer}.qtg button.on{border-color:#6366f1;background:rgba(99,102,241,.18)}
+
 .nl-fname{color:var(--txt);font-weight:700;word-break:break-all}
 /* ===== لوحة المطور + الإشراف + التسجيل الصوتي ===== */
 .av.devav{position:relative;overflow:visible}.av.devav img{border-radius:50%}
@@ -693,7 +718,7 @@ body.guarded iframe{visibility:hidden}
       <button class="btn full" id="tEnter" type="button">دخول</button>
     </div>
     <div id="tTool" class="hidden">
-      <div class="tabs"><button class="btn" id="tbStu" type="button">سجل الطلاب</button><button class="btn ghost" id="tbCnt" type="button">إدارة الحصص والمحتوى</button><button class="btn ghost" id="tbGr" type="button">الدرجات</button><button class="btn ghost" id="tbMsg" type="button">الرسائل والإشعارات</button><button class="btn ghost" id="tbHon" type="button">لوحة الشرف</button><button class="btn ghost" id="tbVio" type="button">تنبيهات الحماية ومخالفات التصوير 🚨</button><button class="btn ghost" id="tbEx" type="button">📝 إدارة الامتحانات</button></div>
+      <div class="tabs"><button class="btn" id="tbStu" type="button">سجل الطلاب</button><button class="btn ghost" id="tbCnt" type="button">إدارة الحصص والمحتوى</button><button class="btn ghost" id="tbGr" type="button">الدرجات</button><button class="btn ghost" id="tbMsg" type="button">الرسائل والإشعارات</button><button class="btn ghost" id="tbHon" type="button">لوحة الشرف</button><button class="btn ghost" id="tbVio" type="button">تنبيهات الحماية ومخالفات التصوير 🚨</button><button class="btn ghost" id="tbEx" type="button">📝 إدارة الامتحانات</button><button class="btn ghost" id="tbEs" type="button">✍️ تصحيح المقالي</button></div>
       <div id="tabCnt" class="hidden">
         <div class="ed nl-card" id="nlCard">
           <div class="edh"><b>➕ إضافة حصة جديدة إلى الجدول مباشرة</b></div>
@@ -729,6 +754,7 @@ body.guarded iframe{visibility:hidden}
         <textarea id="exOut" class="hidden" readonly></textarea>
         <p class="note" id="exNote"></p>
       </div>
+      <div id="tabEs" class="hidden"><div class="ed"><div class="edh"><b>✍️ إجابات المقالي في انتظار التصحيح</b><button class="btn ghost" id="esRef" type="button" style="padding:6px 12px;margin:0">تحديث 🔄</button></div><p class="note" id="esMsg"></p><div id="esList"></div></div></div>
       <div id="tabEx" class="hidden">
         <div class="ed nl-card">
           <div class="edh"><b id="exFormT">➕ إنشاء امتحان جديد</b><button class="btn ghost hidden" id="exCancelEdit" type="button" style="padding:6px 12px;margin:0">إلغاء التعديل</button></div>
@@ -1121,7 +1147,7 @@ let taps=0,tapT=null;
 $("logoBtn").onclick=()=>{taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;$("tModal").classList.remove("hidden");$("tPass").focus()}};
 $("tEnter").onclick=async()=>{const er=await adminAuth($("tPass").value);if(er){$("tErr").textContent=er;return}$("tErr").textContent="";openAdmin()};
 $("tPass").addEventListener("keydown",e=>{if(e.key==="Enter")$("tEnter").click()});
-function tab(n){if(ROLE==="assistant")n="stu";[["cnt","tabCnt","tbCnt"],["stu","tabStu","tbStu"],["gr","tabGr","tbGr"],["msg","tabMsg","tbMsg"],["hon","tabHon","tbHon"],["vio","tabVio","tbVio"],["ex","tabEx","tbEx"]].forEach(([k,p,b])=>{$(p).classList.toggle("hidden",n!==k);$(b).classList.toggle("ghost",n!==k)});if(n==="cnt"){nlRefresh();exAdminLoad().then(nlRefresh)}if(n==="ex")exAdminInit();if(n==="stu")loadStudents();if(n==="gr"){if(!$("grDt").value)$("grDt").value=new Date().toISOString().slice(0,10);loadStudents().then(fillGrSel)}if(n==="msg")loadAdminMsgs();if(n==="hon"){loadAdminHon();loadStudents().then(fillHonSel)}if(n==="vio")loadVio()}
+function tab(n){if(ROLE==="assistant")n="stu";[["cnt","tabCnt","tbCnt"],["stu","tabStu","tbStu"],["gr","tabGr","tbGr"],["msg","tabMsg","tbMsg"],["hon","tabHon","tbHon"],["vio","tabVio","tbVio"],["ex","tabEx","tbEx"],["es","tabEs","tbEs"]].forEach(([k,p,b])=>{$(p).classList.toggle("hidden",n!==k);$(b).classList.toggle("ghost",n!==k)});if(n==="cnt"){nlRefresh();exAdminLoad().then(nlRefresh)}if(n==="ex")exAdminInit();if(n==="es")esLoad();if(n==="stu")loadStudents();if(n==="gr"){if(!$("grDt").value)$("grDt").value=new Date().toISOString().slice(0,10);loadStudents().then(fillGrSel)}if(n==="msg")loadAdminMsgs();if(n==="hon"){loadAdminHon();loadStudents().then(fillHonSel)}if(n==="vio")loadVio()}
 $("tbCnt").onclick=()=>tab("cnt");$("tbStu").onclick=()=>tab("stu");
 const closeAdmin=()=>{$("tModal").classList.add("hidden");$("tLogin").classList.remove("hidden");$("tTool").classList.add("hidden");$("tPass").value="";$("tErr").textContent="";$("exOut").classList.add("hidden");$("exNote").textContent="";$("saveMsg").textContent="";$("stSearch").value="";$("pwPanel").classList.add("hidden");$("csvOut").classList.add("hidden");$("csvNote").textContent="";ADMIN_PASS=(CUR&&CUR.dev)?devPw():"";$("nlMsg").textContent="";$("nlErr").textContent="";ROLE="dev";applyRole();tab("cnt")};
 $("tClose").onclick=closeAdmin;$("tCloseTop").onclick=closeAdmin;
@@ -1667,7 +1693,7 @@ function lActs(l,i,j){
   const lk2=(h,t)=>okL(h)?`<a class="btn ghost" href="${sEsc(h)}" target="_blank" rel="noopener">${t}</a>`:`<button class="btn ghost" type="button" disabled>${t}</button>`;
   return tag+(l.video?`<button class="btn blue" type="button" data-v="${i}-${j}">▶ مشاهدة فيديو الحصة</button>`:`<button class="btn blue" type="button" disabled>▶ الفيديو قريبًا</button>`)
     +(okL(l.pdf)?`<button class="btn ghost" type="button" data-p="${i}-${j}">📄 فتح المذكرة PDF</button>`:`<button class="btn ghost" type="button" disabled>📄 فتح المذكرة PDF</button>`)+lk2(l.quiz,"✎ حل اختبار الحصة")+exLessonCard(l,i)}
-function exStatusHtml(x){
+function exStatusHtml(x){if(x.pending)return `<div class="exst">⏳ جاري تصحيح المقالي — برجاء الانتظار</div>`;
   if(x.passed)return `<div class="passb">✅ اجتزت الامتحان — درجتك: ${x.passScore!=null?x.passScore:x.best} / ${x.max}</div>`;
   if(x.tries)return `<div class="exst bad">❌ راسب (درجتك: ${x.lastScore!=null?x.lastScore:x.best} / ${x.max}) — اضغط لإعادة الامتحان واجتياز درجة النجاح</div>`;
   if(x.inProgress)return '<span class="exst">⏳ محاولة جارية</span>';
@@ -1698,7 +1724,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-ex]");if(b
 
 /* ---- شاشة الامتحان ---- */
 const exShow=h=>{$("exModal").classList.remove("hidden");$("exBox").innerHTML=h;$("exBox").scrollTop=0;$("exModal").scrollTop=0};
-function exClose(){if(EXR&&EXR.running&&!EXR.done)return;if(EXR&&EXR.tick)clearInterval(EXR.tick);EXR=null;$("exModal").classList.add("hidden");$("exBox").innerHTML="";const c=$("exConf");c.getContext("2d").clearRect(0,0,c.width,c.height)}
+function exClose(){if(EXR&&EXR.running&&!EXR.done)return;if(EXR&&EXR.tick)clearInterval(EXR.tick);EXR=null;$("exModal").classList.add("hidden");$("exBox").classList.remove("wide");$("exBox").innerHTML="";const c=$("exConf");c.getContext("2d").clearRect(0,0,c.width,c.height)}
 function exOpen(id){
   if(!CUR||(EXR&&EXR.running&&!EXR.done))return;
   const x=exById(id);if(!x)return;EXR=null;
@@ -1712,24 +1738,50 @@ async function exBegin(x){
   if(!r||!r.ok){const e=r&&r.error,m={already_taken:"اجتزت هذا الامتحان بالفعل، وأُقفل نهائيًا ولا يمكن دخوله مرة أخرى.",maintenance:"🛠️ المنصة في وضع الصيانة مؤقتًا، حاول بعد قليل.",network:"تعذّر الاتصال بالخادم، حاول مرة أخرى.",device_locked:"هذا الحساب مقفل على جهاز آخر.",forbidden:"هذا الامتحان غير متاح لصفك.",missing:"الامتحان غير موجود أو تم حذفه."}[e]||"تعذّر بدء الامتحان، حاول مرة أخرى.";
     $("exStErr").textContent=m;b.disabled=false;b.textContent="حاول مرة أخرى";if(e==="already_taken")exLoad();return}
   exRun(r)}
+function exAnsd(n){const q=EXR.Q[n];return q.t==="essay"?!!((EXR.ess[n]&&(EXR.ess[n].t||"").trim())||(EXR.ess[n]&&EXR.ess[n].i)):EXR.ans[n]>=0}
+function exSave(){store.set(EXR.dk,{ans:EXR.ans,ess:EXR.ess})}
 function exRun(r){
-  const E=r.exam,N=E.questions.length,dk="lab_exd_"+CUR.code+"_"+E.id+"_"+r.attempt;
-  let ans=store.get(dk);if(!Array.isArray(ans)||ans.length!==N)ans=new Array(N).fill(-1);
-  EXR={id:E.id,title:E.title,pass:E.pass,max:E.max,ans,dk,end:performance.now()+r.remaining*1000,running:true,sent:false,done:false};
-  exShow(`<div class="exbar"><b class="ext">${esc(E.title)}</b><span class="extm" id="exTm" role="timer">--:--</span><span class="exct" id="exCt"></span></div>`
-    +E.questions.map((q,n)=>`<div class="exq"><div class="exqh">سؤال ${n+1} من ${N}</div><img class="exqi" data-z="1" src="${exImg(q.i)}" alt="صورة السؤال ${n+1}" referrerpolicy="no-referrer" draggable="false"><div class="exopts">${EX_L.map((L,k)=>`<button class="exo${ans[n]===k?" on":""}" type="button" data-q="${n}" data-o="${k}"><b>${L}</b>${q.o[k]&&q.o[k]!==L?`<span>${esc(q.o[k])}</span>`:""}</button>`).join("")}</div></div>`).join("")
-    +'<button class="btn green full" id="exSend" type="button">تسليم الامتحان ✅</button>');
-  $("exSend").onclick=function(){armed(this,()=>exSubmit(false))};
-  EXR.tick=setInterval(exTick,500);exTick();exCount()}
-function exCount(){if(!EXR)return;const a=EXR.ans.filter(v=>v>=0).length,el=$("exCt");if(el)el.textContent=`أجبت ${a} من ${EXR.ans.length}`}
+  const E=r.exam,Q=E.questions,N=Q.length,dk="lab_exd2_"+CUR.code+"_"+E.id+"_"+r.attempt;
+  let sv=store.get(dk);if(!sv||!Array.isArray(sv.ans)||sv.ans.length!==N)sv={ans:new Array(N).fill(-1),ess:{}};
+  EXR={id:E.id,title:E.title,pass:E.pass,max:E.max,Q,ans:sv.ans,ess:sv.ess||{},cur:0,dk,total:r.remaining,end:performance.now()+r.remaining*1000,running:true,sent:false,done:false};
+  $("exBox").classList.add("wide");
+  exShow(`<div class="exl"><aside class="exside"><h4>${esc(E.title)}</h4><div class="exring" id="exRing"><svg width="120" height="120" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" id="exFg" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="0"/></svg><b id="exTm" role="timer">--:--</b></div>
+  <h4>لوحة التنقل بين الأسئلة</h4><div class="exleg"><span><i style="background:#10b981"></i>تمت الإجابة</span><span><i style="background:#0ea5e9"></i>الحالي</span><span><i style="background:#9ca3af"></i>لم يتم</span></div><div class="expal" id="exPal"></div>
+  <div class="exbar2"><i id="exPg"></i></div><div class="note" id="exPc" style="margin:0"></div>
+  <div class="exst4"><div><small>عدد الأسئلة</small><b>${N}</b></div><div><small>المجابة</small><b id="exSa">0</b></div><div><small>غير المجابة</small><b id="exSu">0</b></div></div>
+  <p class="note" style="margin:4px 0">المحاولة الحالية 1 من أصل 1</p><button class="btn full exSendB" type="button">✈️ تسليم الامتحان</button></aside>
+  <section class="exmain" id="exMain"></section></div>`);
+  document.querySelectorAll(".exSendB").forEach(b=>b.onclick=function(){armed(this,()=>exSubmit(false))});
+  EXR.tick=setInterval(exTick,500);exQShow();exTick()}
+function exPal(){if(!EXR)return;const N=EXR.Q.length;let a=0;
+  $("exPal").innerHTML=EXR.Q.map((q,n)=>{const d=exAnsd(n);if(d)a++;return `<button type="button" data-g="${n}" class="${n===EXR.cur?"cu":d?"dn":""}">${n+1}</button>`}).join("");
+  $("exSa").textContent=a;$("exSu").textContent=N-a;const p=Math.round(a/N*100);$("exPg").style.width=p+"%";$("exPc").textContent=`${p}% — ${a} من ${N} سؤال`}
+function exQShow(){
+  const n=EXR.cur,q=EXR.Q[n],N=EXR.Q.length,es=q.t==="essay",e=EXR.ess[n]||{};
+  $("exMain").innerHTML=`<div class="exqhd"><b>السؤال رقم ${n+1}:</b><span><span class="exbg ${es?"es":""}">${es?"سؤال مقالي":"اختيار من متعدد"}</span> <span class="exbg pt">درجة السؤال (${q.pts||1})</span></span></div>
+  <img class="exqi" data-z="1" src="${exImg(q.i)}" alt="صورة السؤال ${n+1}" referrerpolicy="no-referrer" draggable="false">
+  ${es?`<textarea class="exta" id="exTa" placeholder="اكتب إجابتك هنا...">${esc(e.t||"")}</textarea><input type="file" accept="image/*" class="hidden" id="exEf"><button class="btn blue full" type="button" id="exEb">📷 إرفاق صورة الحل</button><div id="exEp">${e.i?`<img class="exqp" src="${exImg(e.i)}" alt="صورة الحل">`:""}</div><p class="err" id="exEe"></p>`
+  :`<div class="exopts col">${EX_L.map((L,k)=>`<button class="exo${EXR.ans[n]===k?" on":""}" type="button" data-q="${n}" data-o="${k}"><b>${L}</b>${q.o[k]&&q.o[k]!==L?`<span>${esc(q.o[k])}</span>`:""}</button>`).join("")}</div>`}
+  <div class="exnv"><button class="btn ghost" type="button" data-nv="-1"${n?"":" disabled"}>« السابق</button><button class="btn" type="button" data-nv="1"${n<N-1?"":" disabled"}>التالي »</button></div>
+  <button class="btn green full exSendB" type="button" style="margin-top:10px">✈️ تسليم الامتحان</button>`;
+  document.querySelectorAll("#exMain .exSendB").forEach(b=>b.onclick=function(){armed(this,()=>exSubmit(false))});
+  if(es){$("exTa").oninput=function(){(EXR.ess[n]=EXR.ess[n]||{}).t=this.value;exSave();exPal()};
+    $("exEb").onclick=()=>$("exEf").click();
+    $("exEf").onchange=async function(){const f=this.files[0];if(!f)return;const b=$("exEb"),er=$("exEe");er.textContent="";b.disabled=true;b.textContent="جارٍ رفع الصورة...";
+      try{const d=await exCompress(f),u=await api("essayUpload",{examId:EXR.id,code:CUR.code,deviceId:getDeviceId(),adminPass:devAP(),data:d});
+        if(!u||!u.ok)throw 0;(EXR.ess[n]=EXR.ess[n]||{}).i=u.img;exSave();$("exEp").innerHTML=`<img class="exqp" src="${exImg(u.img)}" alt="صورة الحل">`;exPal()}
+      catch(_){er.textContent="تعذّر رفع الصورة، جرّب مرة أخرى."}b.disabled=false;b.textContent="📷 إرفاق صورة الحل"}}
+  exPal()}
 function exTick(){
   if(!EXR||!EXR.running)return;
   const left=Math.max(0,Math.ceil((EXR.end-performance.now())/1000)),el=$("exTm");
-  if(el){el.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");el.classList.toggle("low",left<=60)}
+  if(el){el.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");$("exRing").classList.toggle("low",left<=60);$("exFg").style.strokeDashoffset=283*(1-left/Math.max(1,EXR.total))}
   if(left<=0&&!EXR.sent)exSubmit(true)}
 $("exBox").addEventListener("click",e=>{
   const o=e.target.closest("[data-o]");
-  if(o&&EXR&&EXR.running&&!EXR.sent){const n=+o.dataset.q,k=+o.dataset.o;EXR.ans[n]=k;o.parentNode.querySelectorAll(".exo").forEach(b=>b.classList.toggle("on",b===o));store.set(EXR.dk,EXR.ans);exCount();return}
+  if(o&&EXR&&EXR.running&&!EXR.sent){const n=+o.dataset.q,k=+o.dataset.o;EXR.ans[n]=k;o.parentNode.querySelectorAll(".exo").forEach(b=>b.classList.toggle("on",b===o));exSave();exPal();return}
+  const g=e.target.closest("[data-g]");if(g&&EXR&&EXR.running){EXR.cur=+g.dataset.g;exQShow();return}
+  const nv=e.target.closest("[data-nv]");if(nv&&EXR&&EXR.running){EXR.cur=Math.min(EXR.Q.length-1,Math.max(0,EXR.cur+ +nv.dataset.nv));exQShow();return}
   const im=e.target.closest("[data-z]");
   if(im){if(im.classList.contains("bad")){im.classList.remove("bad");im.src=im.src.split("&r=")[0]+"&r="+Date.now();return}
     $("exZoomImg").src=im.src;$("exZoom").classList.remove("hidden","big");$("exZoom").scrollTop=0}});
@@ -1739,38 +1791,62 @@ window.addEventListener("beforeunload",e=>{if(EXR&&EXR.running&&!EXR.done){e.pre
 async function exSubmit(auto){
   if(!EXR||EXR.sent)return;EXR.sent=true;clearInterval(EXR.tick);
   exShow('<div class="nl-busy" style="margin:40px 0"><span class="nl-spin"></span><span>'+(auto?"انتهى الوقت — ":"")+'جارٍ تسليم إجاباتك وتصحيح الامتحان...</span></div>');
-  const body={examId:EXR.id,code:CUR.code,deviceId:getDeviceId(),adminPass:devAP(),answers:EXR.ans};
+  const body={examId:EXR.id,code:CUR.code,deviceId:getDeviceId(),adminPass:devAP(),answers:EXR.ans,essay:EXR.ess};
   let r=null;
   for(let t=0;t<4;t++){r=await api("examSubmit",body);if(!(r&&r.error==="network"))break;await new Promise(z=>setTimeout(z,1500*(t+1)))}
   if(!r||!r.ok){
     exShow(`<h3>تعذّر تسليم الامتحان</h3><p class="note">${r&&r.error==="network"?"تحقق من اتصالك بالإنترنت":"حدث خطأ غير متوقع"} — إجاباتك محفوظة على جهازك، اضغط لإعادة الإرسال.</p><button class="btn full" id="exRetry" type="button">🔁 إعادة إرسال الإجابات</button>`);
     $("exRetry").onclick=()=>{EXR.sent=false;exSubmit(false)};return}
-  EXR.running=false;EXR.done=true;store.del(EXR.dk);exResult(r);
+  EXR.running=false;EXR.done=true;store.del(EXR.dk);EXR.last=r;exResult(r);
   exLoad();if(r.medal&&!r.preview)loadHonor()}
 function exParentWa(title,sc,mx,pass){
   const p=String(CUR.parent||"").replace(/\D/g,""),num=p.startsWith("20")?p:"20"+p.replace(/^0/,"");
   return waLink(`السلام عليكم ورحمة الله وبركاته،\nولي أمر الطالب/ـة: ${CUR.name}\n\nنُحيطكم علمًا بأن الطالب/ـة لم يجتز امتحان «${title}» على منصة المعمل - د. بيتر مجدي.\n📊 الدرجة: ${sc} من ${mx} (درجة النجاح: ${pass})\n\nنرجو متابعة الطالب/ـة وتشجيعه على المذاكرة والمحاولة من جديد. شكرًا لحضرتكم.`,num)}
+function exReview(r){
+  const E=EXR,rv=Array.isArray(r.review)?r.review:[];
+  exShow('<h3 style="text-align:center">تفاصيل الإجابات</h3>'+E.Q.map((q,n)=>{const v=rv[n]||{},es=q.t==="essay",mine=es?((E.ess[n]&&E.ess[n].t)||"—"):(EX_L[E.ans[n]]||"لم تجب"),ok=v.correct!=null&&!es?(EX_L[v.correct]===mine):null;
+    return `<div class="exrv"><b>سؤال ${n+1}</b> <span class="exbg ${es?"es":""}">${es?"مقالي":"اختيار من متعدد"}</span><img class="exqp" data-z="1" src="${exImg(q.i)}" alt=""><div class="${ok===false||mine==="لم تجب"?"w":ok?"r":""}">إجابتك: ${esc(mine)}</div>${es&&E.ess[n]&&E.ess[n].i?`<img class="exqp" src="${exImg(E.ess[n].i)}" alt="">`:""}${v.correct!=null&&!es?`<div class="r">الإجابة الصحيحة: ${EX_L[v.correct]}</div>`:""}${v.score!=null&&es?`<div class="r">درجتك: ${esc(v.score)} / ${q.pts||1}</div>`:""}${v.model?`<div class="ex"><b>الإجابة والتفسير:</b><br>${esc(v.model)}</div>`:""}</div>`}).join("")+'<button class="btn ghost full" id="exBk" type="button">رجوع للنتيجة</button>');
+  $("exBk").onclick=()=>exResult(r)}
 function exResult(r){
-  const E=EXR,sc=r.score,mx=r.max,pass=r.pass,lessons=[];
+  const E=EXR,sc=r.score,mx=r.max,pass=r.pass,lessons=[],N=E.Q.length;let ans=0;E.Q.forEach((q,n)=>{if(exAnsd(n))ans++});
   if(r.passed&&CUR&&DATA[CUR.grade])DATA[CUR.grade].units.forEach(u=>u.lessons.forEach(l=>{if(l.req===E.id)lessons.push(l.t)}));
   const unl=lessons.length?`<div class="exunl">🔓 تم فتح المحاضرة التالية: ${lessons.map(esc).join(" • ")}</div>`:"";
   const late=r.late?'<p class="note" style="color:var(--err)">⚠️ تجاوزت الوقت المسموح فلم تُحتسب إجاباتك.</p>':"";
   const pv=r.preview?'<p class="note">👁️ معاينة المطور — لم تُسجَّل هذه الدرجة.</p>':"";
-  const score=`<div class="exscore" dir="ltr">${sc} / ${mx}</div>`;
-  const md=EX_MEDALS[r.medal],mb=(md?`<div class="medalb md-${r.medal}">${md[0]} الوسام ${md[1]} — ${r.preview?"(معاينة) ":""}دخلت لوحة الشرف!</div>`:"")+(r.passed&&!r.preview?'<p class="note">🔒 أُقفل هذا الامتحان نهائيًا بعد نجاحك — درجتك: '+sc+' / '+mx+'</p>':"");
-  let h;
-  if(r.perfect)h=`<div class="exres gold"><div class="exemo">🏆👑🦁</div><h2>إيه يا ابن اللعيبة! 🔥👏 قفّلت الامتحان بالدرجة النهائية!</h2>${score}<p>أداء أسطوري… كمّل يا بطل! 🏆</p>${mb}${unl}</div>`;
-  else if(r.passed)h=`<div class="exres ok"><div class="exemo">🎉</div><h2>🎉 مبروك النجاح!</h2>${score}<p>درجة النجاح المطلوبة: ${pass} من ${mx}</p>${mb}${unl}</div>`;
-  else{const again=true;
-    h=`<div class="exres bad"><div class="exemo">⚠️</div><h2>للأسف لم تجتز الامتحان</h2>${score}<p>درجة النجاح المطلوبة: ${pass} من ${mx}</p>${r.preview?"":`<a class="btn exwa" target="_blank" rel="noopener" href="${esc(exParentWa(E.title,sc,mx,pass))}">📲 أرسل تقرير النتيجة لولي الأمر الآن (واتساب)</a>`}<p class="note">${again?"❌ راسب — اضغط «إعادة الامتحان» من بطاقة المحاضرة بعد المذاكرة حتى تجتاز درجة النجاح.":"لا يمكنك إعادة الامتحان إلا بإذن المعلم، تواصل معه."}</p></div>`}
-  exShow(h+pv+late+'<button class="btn ghost full" id="exOk" type="button">العودة للمحاضرات</button>');
-  $("exOk").onclick=exClose;if(r.perfect)exConfetti()}
+  const md=EX_MEDALS[r.medal],mb=md?`<div class="medalb md-${r.medal}">${md[0]} الوسام ${md[1]} — ${r.preview?"(معاينة) ":""}دخلت لوحة الشرف!</div>`:"";
+  const pend=!!r.pending,left=r.left!=null?r.left:(!pend&&!r.passed&&!r.perfect?1:0);
+  const st=pend?'<b class="gd">جاري تصحيح المقالي<br>برجاء الانتظار</b>':r.perfect?'<b class="gd">🏆 تقفيل</b>':r.passed?'<b class="gn">ناجح<br><small>بالتوفيق</small></b>':'<b class="rd">راسب</b>';
+  const tiles=`<div class="extl"><div><small>عدد الأسئلة</small><b>${N}</b></div><div><small>المجاب عنها</small><b>${ans}</b></div><div><small>نسبة المجاب عنه</small><b>${(ans/N*100).toFixed(2)}%</b></div><div><small>درجة الامتحان</small><b dir="ltr">${sc}/${mx}</b></div><div><small>النتيجة</small>${st}</div><div><small>عدد المحاولات المتاحة</small><b>${left}</b><small>محاولة</small></div></div>`;
+  let h=(pend?'<div class="exwarn">⚠️ هذه الدرجة بدون تصحيح المقالي، سيتم تصحيح الدرجة بعد إضافة درجة المقالي في أسرع وقت</div>':"")+'<h2 style="text-align:center">نتيجة الامتحان</h2>';
+  if(r.perfect&&!pend)h+=`<div class="exres gold"><div class="exemo">🏆👑🦁</div><h2>إيه يا ابن اللعيبة! 🔥👏 قفّلت الامتحان!</h2>${mb}${unl}</div>`;
+  h+=tiles;
+  if(!pend&&!r.passed&&!r.perfect&&!r.preview)h+=`<a class="btn exwa" target="_blank" rel="noopener" href="${esc(exParentWa(E.title,sc,mx,pass))}">📲 أرسل تقرير النتيجة لولي الأمر (واتساب)</a>`;
+  if(!r.perfect)h+=mb+unl;
+  h+=pv+late+'<button class="btn blue full" id="exRv" type="button">👁️ تفاصيل الإجابات</button><button class="btn ghost full" id="exOk" type="button">العودة للمحاضرات</button>';
+  exShow(h);$("exOk").onclick=exClose;$("exRv").onclick=()=>exReview(r);if(r.perfect&&!pend)exConfetti()}
 function exConfetti(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const c=$("exConf"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
   const cols=["#facc15","#f59e0b","#22c55e","#818cf8","#ef4444","#ffffff"],P=Array.from({length:170},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.7,w:6+Math.random()*7,h:8+Math.random()*10,vx:-1.5+Math.random()*3,vy:2+Math.random()*4,r:Math.random()*6,vr:-.2+Math.random()*.4,c:cols[(Math.random()*cols.length)|0]})),t0=performance.now();
   (function f(t){x.clearRect(0,0,c.width,c.height);if(t-t0>5500||$("exModal").classList.contains("hidden"))return;
     P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});requestAnimationFrame(f)})(t0)}
+
+/* ---- تصحيح المقالي ---- */
+let ESL=[];
+async function esLoad(){const m=$("esMsg");m.textContent="جارٍ التحميل...";const r=await api("essayList",{adminPass:ADMIN_PASS});
+  if(!r||!r.ok){m.textContent=exErrTxt(r&&r.error);return}ESL=r.items||[];m.textContent=ESL.length?`بانتظار التصحيح: ${ESL.length}`:"لا توجد إجابات مقالية تنتظر التصحيح ✅";esDraw()}
+function esDraw(){$("esList").innerHTML=ESL.map(x=>`<div class="esc2" data-id="${esc(x.id)}"><b>👤 ${esc(x.student)}</b> · <small>${esc(x.exam)} · سؤال ${esc(x.qn)}</small>
+  <img data-z="1" src="${exImg(x.qimg)}" alt="صورة السؤال"><b>إجابة الطالب:</b><div class="sd">${esc(x.text||"— لا توجد إجابة نصية —")}</div>${x.img?`<img data-z="1" src="${exImg(x.img)}" alt="ورقة الحل">`:""}
+  <div class="md"><b>الإجابة النموذجية:</b><br>${esc(x.model||"—")}</div><small>درجة الاختيار الحالية: ${esc(x.mcq)} / ${esc(x.max)}</small>
+  <div class="row" style="align-items:flex-end"><div style="flex:1"><label>درجة المقالي (0 - ${esc(x.pts)})</label><input inputmode="numeric" data-es="${esc(x.id)}" data-mx="${esc(x.pts)}"></div><button class="btn green" type="button" data-esv="${esc(x.id)}">حفظ الدرجة واعتماد النتيجة</button></div><p class="err" data-ee="${esc(x.id)}"></p></div>`).join("")}
+$("esRef").onclick=esLoad;
+$("tabEs").addEventListener("click",async e=>{
+  const im=e.target.closest("[data-z]");if(im){$("exZoomImg").src=im.src;$("exZoom").classList.remove("hidden","big");return}
+  const b=e.target.closest("[data-esv]");if(!b)return;const id=b.dataset.esv,inp=$("tabEs").querySelector(`[data-es="${id}"]`),er=$("tabEs").querySelector(`[data-ee="${id}"]`),v=parseFloat(toLatin(inp.value)),mx=+inp.dataset.mx;
+  if(!(v>=0&&v<=mx)){er.textContent=`اكتب درجة من 0 إلى ${mx}`;return}
+  b.disabled=true;const r=await api("essayGrade",{adminPass:ADMIN_PASS,id,score:v});b.disabled=false;
+  if(!r||!r.ok){er.textContent=exErrTxt(r&&r.error);return}
+  ESL=ESL.filter(x=>x.id!==id);$("esMsg").style.color="#22c55e";$("esMsg").textContent=`✓ تم الحفظ — الحالة: ${r.status||""}`;esDraw()});
 
 /* ---- لوحة التحكم: «📝 إدارة الامتحانات» + قائمة الامتحان المطلوب في الحصص ---- */
 function nlReqOpts(g,sel,keep){
@@ -1780,19 +1856,22 @@ function nlReqOpts(g,sel,keep){
 function nlReqFill(){const s=$("nlReq");if(!s)return;const v=s.value;s.innerHTML=nlReqOpts($("nlGrade").value,v,false)}
 async function exAdminLoad(){const r=await api("examAdminList",{adminPass:ADMIN_PASS});if(r&&r.ok)EXADM=Array.isArray(r.exams)?r.exams:[];return r}
 function exAdminInit(){if(!EXED)exFormReset();exAdminLoad().then(()=>{exAdminList();nlReqFill();exLessonFill()})}
-const exQBlank=()=>({img:"",data:"",o:EX_L.slice(),a:-1});
+const exQBlank=()=>({img:"",data:"",o:EX_L.slice(),a:-1,t:"mcq",pts:1,model:""});
 function exFormReset(){
   EXED={id:"",qs:Array.from({length:15},exQBlank)};
   ["exTitle","exMin","exPass"].forEach(i=>$(i).value="");$("exRetake").checked=false;$("exGrade").value="1";exLessonFill("");
   $("exFormT").textContent="➕ إنشاء امتحان جديد";$("exCancelEdit").classList.add("hidden");$("exErr").textContent="";exQsRender()}
 function exQsRender(){
-  $("exQs").innerHTML=EXED.qs.map((q,n)=>{const src=q.data||(q.img?exImg(q.img):"");
+  $("exQs").innerHTML=EXED.qs.map((q,n)=>{const src=q.data||(q.img?exImg(q.img):""),es=q.t==="essay";
     return `<div class="exqa"><div class="edh"><b>سؤال ${n+1}${src?" ✓":""}</b><button class="btn ghost nl-del" type="button" data-qdel="${n}" aria-label="حذف السؤال">🗑️</button></div>
+    <div class="qtg"><button type="button" data-qt="${n}-mcq" class="${es?"":"on"}">اختيار من متعدد</button><button type="button" data-qt="${n}-essay" class="${es?"on":""}">سؤال مقالي</button></div>
     <input type="file" accept="image/*" class="hidden" data-qf="${n}">
     <button class="btn blue full" type="button" data-qpick="${n}" style="margin-top:6px">🖼️ ${src?"تغيير صورة السؤال":"اختر صورة السؤال من الجهاز"}</button>
     ${src?`<img class="exqp" src="${esc(src)}" alt="">`:""}
-    <div class="exo4">${EX_L.map((L,k)=>`<label class="exoa${q.a===k?" sel":""}"><input type="radio" name="exa${n}" value="${k}" data-qa="${n}"${q.a===k?" checked":""} aria-label="الإجابة الصحيحة ${L}"><input data-qo="${n}-${k}" value="${esc(q.o[k])}" maxlength="60" aria-label="الاختيار ${L}"></label>`).join("")}</div>
-    <small class="note" style="display:block;text-align:right">حدّد الدائرة بجانب الإجابة الصحيحة.</small></div>`}).join("");
+    <label>درجة السؤال</label><input data-qpts="${n}" inputmode="numeric" value="${q.pts||1}" style="max-width:110px">
+    ${es?`<label>الإجابة النموذجية / التفسير (تظهر للطالب بعد التصحيح)</label><textarea class="exta" data-qm="${n}" style="min-height:90px">${esc(q.model||"")}</textarea>`
+    :`<div class="exo4">${EX_L.map((L,k)=>`<label class="exoa${q.a===k?" sel":""}"><input type="radio" name="exa${n}" value="${k}" data-qa="${n}"${q.a===k?" checked":""} aria-label="الإجابة الصحيحة ${L}"><input data-qo="${n}-${k}" value="${esc(q.o[k])}" maxlength="60" aria-label="الاختيار ${L}"></label>`).join("")}</div>
+    <small class="note" style="display:block;text-align:right">حدّد الدائرة بجانب الإجابة الصحيحة.</small><label>التفسير (اختياري)</label><textarea class="exta" data-qm="${n}" style="min-height:60px">${esc(q.model||"")}</textarea>`}</div>`}).join("");
   $("exCnt").value=EXED.qs.length}
 function exCompress(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();
   im.onload=()=>{const s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));
@@ -1809,7 +1888,8 @@ $("exQs").addEventListener("change",async e=>{
     catch(_){$("exErr").textContent="تعذّر قراءة الصورة أو أنها كبيرة جدًا، جرّب صورة أخرى."}return}
   const a=e.target.closest("[data-qa]");
   if(a){const n=+a.dataset.qa;EXED.qs[n].a=+a.value;a.closest(".exo4").querySelectorAll(".exoa").forEach((l,k)=>l.classList.toggle("sel",k===+a.value))}});
-$("exQs").addEventListener("input",e=>{const o=e.target.closest("[data-qo]");if(o){const [n,k]=o.dataset.qo.split("-").map(Number);EXED.qs[n].o[k]=o.value}});
+$("exQs").addEventListener("click",e=>{const t=e.target.closest("[data-qt]");if(t){const [n,v]=t.dataset.qt.split("-");EXED.qs[+n].t=v;exQsRender()}});
+$("exQs").addEventListener("input",e=>{const p=e.target.closest("[data-qpts]");if(p){EXED.qs[+p.dataset.qpts].pts=Math.max(1,parseInt(toLatin(p.value),10)||1);return}const m=e.target.closest("[data-qm]");if(m){EXED.qs[+m.dataset.qm].model=m.value;return}const o=e.target.closest("[data-qo]");if(o){const [n,k]=o.dataset.qo.split("-").map(Number);EXED.qs[n].o[k]=o.value}});
 $("exGen").onclick=()=>{const n=Math.min(60,Math.max(1,parseInt(toLatin($("exCnt").value),10)||1));
   while(EXED.qs.length<n)EXED.qs.push(exQBlank());
   while(EXED.qs.length>n){const q=EXED.qs[EXED.qs.length-1];if(q.img||q.data||q.a>=0)break;EXED.qs.pop()}exQsRender()};
@@ -1823,8 +1903,8 @@ $("exSave").onclick=async()=>{
   if(!title)return void(er.textContent="اكتب عنوان الامتحان");
   if(!(minutes>=1&&minutes<=300))return void(er.textContent="اكتب مدة الامتحان بالدقائق (1 - 300)");
   if(!N)return void(er.textContent="أضف سؤالًا واحدًا على الأقل");
-  if(!(pass>=1&&pass<=N))return void(er.textContent=`درجة النجاح يجب أن تكون بين 1 و${N}`);
-  for(let i=0;i<N;i++){const q=EXED.qs[i];if(!q.img&&!q.data)return void(er.textContent=`ارفع صورة السؤال ${i+1}`);if(q.a<0)return void(er.textContent=`حدّد الإجابة الصحيحة للسؤال ${i+1}`)}
+  const TOT=EXED.qs.reduce((a,q)=>a+(q.pts||1),0);if(!(pass>=1&&pass<=TOT))return void(er.textContent=`درجة النجاح يجب أن تكون بين 1 و${TOT}`);
+  for(let i=0;i<N;i++){const q=EXED.qs[i];if(!q.img&&!q.data)return void(er.textContent=`ارفع صورة السؤال ${i+1}`);if(q.t!=="essay"&&q.a<0)return void(er.textContent=`حدّد الإجابة الصحيحة للسؤال ${i+1}`)}
   if(!ADMIN_PASS)return void(er.textContent="أعد تسجيل دخول المطور");
   exBusySet(true,"جارٍ رفع صور الأسئلة...");
   try{
@@ -1834,7 +1914,7 @@ $("exSave").onclick=async()=>{
       if(!u||!u.ok)return void(er.textContent=`السؤال ${i+1}: `+exErrTxt(u&&u.error));
       q.img=u.img;q.data=""}
     $("exBusyTxt").textContent="جارٍ حفظ الامتحان...";
-    const r=await api("examSave",{adminPass:ADMIN_PASS,exam:{id:EXED.id,title,grade:$("exGrade").value,minutes,pass,retake:$("exRetake").checked,lesson:$("exLesson").value,questions:EXED.qs.map(q=>({img:q.img,o:q.o})),answers:EXED.qs.map(q=>q.a)}});
+    const r=await api("examSave",{adminPass:ADMIN_PASS,exam:{id:EXED.id,title,grade:$("exGrade").value,minutes,pass,retake:$("exRetake").checked,lesson:$("exLesson").value,questions:EXED.qs.map(q=>({img:q.img,o:q.o,t:q.t||"mcq",pts:q.pts||1,model:q.model||""})),answers:EXED.qs.map(q=>q.t==="essay"?-1:q.a)}});
     if(!r||!r.ok)return void(er.textContent=exErrTxt(r&&r.error));
     const lsnOk=!!r.lesson;exFormReset();ms.style.color="#22c55e";ms.textContent=lsnOk?"✓ تم حفظ الامتحان — سيظهر داخل بطاقة المحاضرة المختارة. لفتح محاضرة تالية بعد النجاح اربطها به من «إدارة الحصص والمحتوى».":"✓ تم حفظ الامتحان ونشره في «الامتحانات الشاملة». لقفل حصة به اربطها من تبويب «إدارة الحصص والمحتوى».";
     await exAdminLoad();exAdminList();nlReqFill();
@@ -1846,7 +1926,7 @@ $("exAdList").addEventListener("click",async e=>{
   const ed=e.target.closest("[data-exedit]"),re=e.target.closest("[data-exre]"),dl=e.target.closest("[data-exdel]"),ms=$("exMsg");
   if(ed){ed.disabled=true;const r=await api("examAdminGet",{adminPass:ADMIN_PASS,id:ed.dataset.exedit});ed.disabled=false;
     if(!r||!r.ok){$("exErr").textContent=exErrTxt(r&&r.error);return}
-    const x=r.exam;EXED={id:x.id,qs:x.questions.map((q,i)=>({img:q.i,data:"",o:q.o.slice(),a:Number(x.answers[i])}))};
+    const x=r.exam;EXED={id:x.id,qs:x.questions.map((q,i)=>({img:q.i,data:"",o:q.o.slice(),a:Number(x.answers[i]),t:q.t||"mcq",pts:q.pts||1,model:q.model||""}))};
     $("exTitle").value=x.title;$("exGrade").value=x.grade;exLessonFill(x.lesson||"");$("exMin").value=x.minutes;$("exPass").value=x.pass;$("exRetake").checked=!!x.retake;
     $("exFormT").textContent="✏️ تعديل الامتحان";$("exCancelEdit").classList.remove("hidden");$("exErr").textContent="";exQsRender();$("exTitle").scrollIntoView({behavior:"smooth",block:"center"});return}
   if(re){const x=EXADM.find(v=>v.id===re.dataset.exre);if(!x)return;re.disabled=true;const r=await api("examSetRetake",{adminPass:ADMIN_PASS,id:x.id,on:!x.retake});
