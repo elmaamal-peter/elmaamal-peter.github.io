@@ -358,6 +358,17 @@ body.guarded iframe{visibility:hidden}
 .rk.r2{background:linear-gradient(135deg,#F1F5F9,#94A3B8);color:#1e293b}
 .rk.r3{background:linear-gradient(135deg,#F5C9A0,#CD7F32);color:#3b1f08}
 .hn.r1 .hc{box-shadow:0 0 0 3px #F4B400}.hn.r2 .hc{box-shadow:0 0 0 3px #94A3B8}.hn.r3 .hc{box-shadow:0 0 0 3px #CD7F32}
+.rk.md{display:flex;align-items:center;justify-content:center;gap:4px;position:relative;overflow:hidden}
+.rk.md-diamond{background:linear-gradient(135deg,#cffafe,#38bdf8 48%,#818cf8);color:#0c2a4a}
+.rk.md-gold{background:linear-gradient(135deg,#FDE68A,#F4B400);color:#4a3600}
+.rk.md-bronze{background:linear-gradient(135deg,#F5C9A0,#CD7F32);color:#3b1f08}
+.rk.md::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);animation:mdshine 2.6s ease-in-out infinite}
+@keyframes mdshine{to{left:140%}}
+.hn.m-diamond .hc{box-shadow:0 0 0 3px #38bdf8,0 0 16px 3px rgba(56,189,248,.7)}.hn.m-gold .hc{box-shadow:0 0 0 3px #F4B400,0 0 14px 2px rgba(244,180,0,.6)}.hn.m-bronze .hc{box-shadow:0 0 0 3px #CD7F32,0 0 12px 2px rgba(205,127,50,.55)}
+.medalb{display:inline-block;margin:6px auto;padding:6px 16px;border-radius:99px;font-weight:800;position:relative;overflow:hidden}
+.medalb.md-diamond{background:linear-gradient(135deg,#cffafe,#38bdf8 48%,#818cf8);color:#0c2a4a}.medalb.md-gold{background:linear-gradient(135deg,#FDE68A,#F4B400);color:#4a3600}.medalb.md-bronze{background:linear-gradient(135deg,#F5C9A0,#CD7F32);color:#3b1f08}
+.medalb::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);animation:mdshine 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.rk.md::after,.medalb::after{animation:none}}
 #mText{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--txt);font:inherit;resize:vertical}
 .quote{font-family:'Amiri','Cairo',serif;font-size:clamp(1.35rem,3.4vw,2.1rem);line-height:2;font-weight:700;color:var(--gold);text-shadow:0 0 22px rgba(var(--gold-rgb),.3);margin-bottom:6px}
 .quote.sm{font-size:1.15rem;line-height:1.9;text-align:center;margin:6px 0 12px;padding:10px 12px;border-radius:12px;background:rgba(var(--gold-rgb),.08);text-shadow:none}
@@ -729,7 +740,7 @@ body.guarded iframe{visibility:hidden}
           </div>
           <label for="exLesson">📌 المحاضرة التي يظهر بداخلها الامتحان</label><select id="exLesson"><option value="">امتحان شامل عام خارج المحاضرات</option></select>
           <p class="note" style="text-align:right;margin:2px 0 8px">يظهر الامتحان داخل بطاقة المحاضرة المختارة تحت الفيديو والمذكرة. اختر «امتحان شامل» ليظهر في قسم «الامتحانات الشاملة».</p>
-          <label class="chk"><input type="checkbox" id="exRetake"> السماح بإعادة الامتحان للراسبين فقط</label>
+          <label class="chk hidden"><input type="checkbox" id="exRetake"> إعادة</label><p class="note" style="text-align:right">🔁 قاعدة الإعادة تلقائية: الراسب يعيد الامتحان حتى ينجح، والناجح يُقفل عليه الامتحان نهائيًا. 💎🥇🥉 أصحاب الدرجة النهائية أو الناقصة 1 أو 2 يدخلون لوحة الشرف تلقائيًا.</p>
           <div class="row" style="align-items:flex-end"><div style="flex:1;min-width:120px"><label for="exCnt">عدد الأسئلة</label><input id="exCnt" inputmode="numeric" value="15"></div><button class="btn blue" id="exGen" type="button">ضبط العدد</button></div>
           <p class="note" style="text-align:right">لكل سؤال: ارفع صورته من جهازك (تُضغط تلقائيًا)، عدّل الاختيارات الأربعة إن لزم (الافتراضي أ/ب/ج/د)، وحدّد الإجابة الصحيحة. درجة النجاح تُحسب من عدد الأسئلة (كل سؤال بدرجة).</p>
           <div id="exQs"></div>
@@ -1435,13 +1446,14 @@ function drawChart(g){
   pts.forEach((x,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(x.p)}" r="4.5" fill="#4F46E5" stroke="var(--card)" stroke-width="2"><title>${esc(x.e)}: ${x.p}%</title></circle>`});
   $("resChart").innerHTML=s+"</svg>";
 }
+const EX_MEDALS={diamond:["💎","ماسي"],gold:["🥇","ذهبي"],bronze:["🥉","برونزي"]};
 async function loadHonor(){
   if(!STUDENTS_API_URL)return;
-  const r=await api("honor",{}),h=r.ok&&Array.isArray(r.honor)?r.honor:[];
+  const r=await api("honor",{grade:CUR&&!CUR.dev?CUR.grade:""}),h=r.ok&&Array.isArray(r.honor)?r.honor:[];
   $("honorSec").classList.toggle("hidden",!h.length);$("honorSec2").classList.toggle("hidden",!h.length);
   const RK=[["r1","الأول 🥇"],["r2","الثاني 🥈"],["r3","الثالث 🥉"]];
-  $("honorList2").innerHTML=$("honorList").innerHTML=h.map((x,i)=>{const im=safeImg(x.avatar),rk=RK[i];
-    return `<div class="hn${rk?" "+rk[0]:""}">${rk?`<span class="rk ${rk[0]}">${rk[1]}</span>`:""}<div class="hc">${im?`<img src="${im}" alt="">`:esc(initial(x.name))}<span class="hs">${esc(x.score)}</span></div><b>${esc(x.name)}</b><small>${esc(x.center)}</small></div>`}).join("");
+  $("honorList2").innerHTML=$("honorList").innerHTML=(()=>{let ri=0;return h.map(x=>{const im=safeImg(x.avatar),md=EX_MEDALS[x.medal],rk=md?null:RK[ri++];
+    return `<div class="hn${md?" m-"+x.medal:rk?" "+rk[0]:""}">${md?`<span class="rk md md-${x.medal}">${md[0]} ${md[1]}</span>`:rk?`<span class="rk ${rk[0]}">${rk[1]}</span>`:""}<div class="hc">${im?`<img src="${im}" alt="">`:esc(initial(x.name))}<span class="hs">${esc(x.score)}</span></div><b>${esc(x.name)}</b><small>${esc(x.center)}</small></div>`}).join("")})();
 }
 
 /* لوحة المعلم: الرسائل ولوحة الشرف */
@@ -1460,7 +1472,7 @@ $("mSend").onclick=async()=>{
 $("mList").addEventListener("click",e=>{const b=e.target.closest("[data-dm]");if(b)armed(b,async()=>{const r=await api("delMessage",{adminPass:ADMIN_PASS,id:b.dataset.dm});if(r.ok)loadAdminMsgs()})});
 async function loadAdminHon(){
   const r=await api("honor",{}),L=r.ok&&r.honor?r.honor:[];
-  $("hList").innerHTML=L.map(x=>`<div class="ed"><div class="edh"><b><span class="av" style="margin-inline-end:8px;vertical-align:middle">${safeImg(x.avatar)?`<img src="${safeImg(x.avatar)}" alt="">`:esc(initial(x.name))}</span>${esc(x.name)} — ${esc(x.score)}</b><button class="btn ghost sm" type="button" data-dh="${esc(x.id)}">حذف</button></div><small>${esc(x.center)}</small></div>`).join("");
+  $("hList").innerHTML=L.map(x=>`<div class="ed"><div class="edh"><b><span class="av" style="margin-inline-end:8px;vertical-align:middle">${safeImg(x.avatar)?`<img src="${safeImg(x.avatar)}" alt="">`:esc(initial(x.name))}</span>${EX_MEDALS[x.medal]?EX_MEDALS[x.medal][0]+" ":""}${esc(x.name)} — ${esc(x.score)}</b><button class="btn ghost sm" type="button" data-dh="${esc(x.id)}">حذف</button></div><small>${esc(x.center)}</small></div>`).join("");
 }
 function fillHonSel(){
   const q=norm($("hQ").value.trim()),sel=$("hStu"),keep=sel.value;
@@ -1655,17 +1667,22 @@ function lActs(l,i,j){
   const lk2=(h,t)=>okL(h)?`<a class="btn ghost" href="${sEsc(h)}" target="_blank" rel="noopener">${t}</a>`:`<button class="btn ghost" type="button" disabled>${t}</button>`;
   return tag+(l.video?`<button class="btn blue" type="button" data-v="${i}-${j}">▶ مشاهدة فيديو الحصة</button>`:`<button class="btn blue" type="button" disabled>▶ الفيديو قريبًا</button>`)
     +(okL(l.pdf)?`<button class="btn ghost" type="button" data-p="${i}-${j}">📄 فتح المذكرة PDF</button>`:`<button class="btn ghost" type="button" disabled>📄 فتح المذكرة PDF</button>`)+lk2(l.quiz,"✎ حل اختبار الحصة")+exLessonCard(l,i)}
+function exStatusHtml(x){
+  if(x.passed)return `<div class="passb">✅ اجتزت الامتحان — درجتك: ${x.passScore!=null?x.passScore:x.best} / ${x.max}</div>`;
+  if(x.tries)return `<div class="exst bad">❌ راسب (درجتك: ${x.lastScore!=null?x.lastScore:x.best} / ${x.max}) — اضغط لإعادة الامتحان واجتياز درجة النجاح</div>`;
+  if(x.inProgress)return '<span class="exst">⏳ محاولة جارية</span>';
+  return ""}
+function exBtnHtml(x,first){
+  return x.canTake?`<button class="btn" type="button" data-ex="${sEsc(x.id)}">${x.inProgress?"متابعة الامتحان ⏳":x.tries?"🔁 إعادة الامتحان":first}</button>`
+    :`<button class="btn ghost" type="button" disabled>🔒 أُقفل الامتحان — تم اجتيازه</button>`}
 function exLessonCard(l,i){
   if(!EXAMS||!CUR||!DATA[CUR.grade])return"";
   const u=DATA[CUR.grade].units[i];if(!u)return"";
   const x=EXAMS.find(v=>v.lesson&&v.lesson===exLKey(u,l));if(!x)return"";
   const nxt=[];DATA[CUR.grade].units.forEach(uu=>uu.lessons.forEach(ll=>{if(ll.req===x.id)nxt.push(ll.t)}));
   const meta=`<small>${x.max} سؤال · ${x.minutes} دقيقة · النجاح من ${x.pass} / ${x.max}</small>`;
-  const st=x.passed?`<div class="passb">✅ اجتزت الامتحان (${x.best!=null?x.best:x.pass}/${x.max})</div>${nxt.length?`<small>🔓 فُتحت لك المحاضرة التالية: ${sEsc(nxt.join(" - "))}</small>`:""}`
-    :x.tries?`<span class="exst bad">❌ لم تجتز — درجتك ${x.best}/${x.max}</span>`:x.inProgress?'<span class="exst">⏳ محاولة جارية</span>':"";
-  const btn=x.canTake?`<button class="btn" type="button" data-ex="${sEsc(x.id)}">${x.inProgress?"متابعة الامتحان ⏳":x.tries?"🔁 إعادة المحاولة":"📝 امتحان المحاضرة — ابدأ الامتحان الآن"}</button>`
-    :`<button class="btn ghost" type="button" disabled>${x.passed?"تم اجتياز الامتحان":"أُغلق — تواصل مع المعلم"}</button>`;
-  return `<div class="exc"><div class="exc-i"><b>📝 امتحان المحاضرة — ${sEsc(x.title)}</b>${meta}${st}</div>${btn}</div>`}
+  const unl=x.passed&&nxt.length?`<small>🔓 فُتحت لك المحاضرة التالية: ${sEsc(nxt.join(" - "))}</small>`:"";
+  return `<div class="exc"><div class="exc-i"><b>📝 امتحان المحاضرة — ${sEsc(x.title)}</b>${meta}${exStatusHtml(x)}${unl}</div>${exBtnHtml(x,"📝 امتحان المحاضرة — ابدأ الامتحان الآن")}</div>`}
 function exRefreshLocks(){if(!CUR||!DATA[CUR.grade])return;document.querySelectorAll("[data-la]").forEach(el=>{const [i,j]=el.dataset.la.split("-").map(Number),u=DATA[CUR.grade].units[i],l=u&&u.lessons[j];if(l)el.innerHTML=lActs(l,i,j)})}
 async function exLoad(){
   if(!CUR||!STUDENTS_API_URL)return;
@@ -1676,10 +1693,7 @@ function exRender(){
   const s=$("exSec"),GEN=(EXAMS||[]).filter(x=>!x.lesson||!exFindLesson(x.grade,x.lesson));
   if(!GEN.length){s.classList.add("hidden");$("exList").innerHTML="";return}
   s.classList.remove("hidden");
-  $("exList").innerHTML=GEN.map(x=>{
-    const st=x.passed?`<span class="exst ok">✅ ناجح${x.best!=null?` — أفضل درجة ${x.best}/${x.max}`:""}</span>`:x.tries?`<span class="exst bad">❌ لم تجتز — درجتك ${x.best}/${x.max}</span>`:x.inProgress?'<span class="exst">⏳ محاولة جارية</span>':'<span class="exst">لم تدخل بعد</span>';
-    const btn=x.canTake?`<button class="btn" type="button" data-ex="${sEsc(x.id)}">${x.inProgress?"متابعة الامتحان ⏳":x.tries?"🔁 إعادة المحاولة":"📝 ابدأ الامتحان"}</button>`:`<button class="btn ghost" type="button" disabled>${x.passed?"تم اجتياز الامتحان":"أُغلق — تواصل مع المعلم"}</button>`;
-    return `<div class="exc"><div class="exc-i"><b>${esc(x.title)}</b><small>${CUR&&CUR.dev?esc(EX_GL[x.grade]||"")+" · ":""}${x.max} سؤال · ${x.minutes} دقيقة · النجاح من ${x.pass} / ${x.max}</small>${st}</div>${btn}</div>`}).join("")}
+  $("exList").innerHTML=GEN.map(x=>`<div class="exc"><div class="exc-i"><b>${esc(x.title)}</b><small>${CUR&&CUR.dev?esc(EX_GL[x.grade]||"")+" · ":""}${x.max} سؤال · ${x.minutes} دقيقة · النجاح من ${x.pass} / ${x.max}</small>${exStatusHtml(x)}</div>${exBtnHtml(x,"📝 ابدأ الامتحان")}</div>`).join("")}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ex]");if(b&&(b.closest("#units")||b.closest("#exSec")))exOpen(b.dataset.ex)});
 
 /* ---- شاشة الامتحان ---- */
@@ -1689,13 +1703,13 @@ function exOpen(id){
   if(!CUR||(EXR&&EXR.running&&!EXR.done))return;
   const x=exById(id);if(!x)return;EXR=null;
   exShow(`<h3>${esc(x.title)}</h3><div class="exinfo"><span>❓ ${x.max} سؤال</span><span>⏱️ ${x.minutes} دقيقة</span><span>🎯 النجاح من ${x.pass}</span></div>
-  <ul class="exrules"><li>يبدأ العدّاد فور الضغط على «ابدأ» ولا يتوقف حتى لو أغلقت الصفحة.</li><li>يُسلَّم الامتحان تلقائيًا عند انتهاء الوقت.</li><li>اضغط على صورة السؤال لتكبيرها.</li>${CUR.dev?"<li>وضع المطور: معاينة غير محدودة ولا تُسجَّل الدرجة.</li>":x.retake?"<li>أتاح المعلم إعادة الامتحان للراسبين فقط.</li>":"<li>لا يمكنك دخول الامتحان أكثر من مرة إلا بإذن المعلم.</li>"}</ul>
+  <ul class="exrules"><li>يبدأ العدّاد فور الضغط على «ابدأ» ولا يتوقف حتى لو أغلقت الصفحة.</li><li>يُسلَّم الامتحان تلقائيًا عند انتهاء الوقت.</li><li>اضغط على صورة السؤال لتكبيرها.</li>${CUR.dev?"<li>وضع المطور: معاينة غير محدودة ولا تُسجَّل الدرجة.</li>":"<li>إن رسبت يمكنك إعادة الامتحان حتى تنجح، وإن نجحت يُقفل الامتحان نهائيًا ولا يمكنك دخوله مرة أخرى.</li>"}</ul>
   <div class="err" id="exStErr"></div><button class="btn full" id="exGo" type="button">${x.inProgress?"متابعة الامتحان":"ابدأ الامتحان الآن"}</button><button class="btn ghost full" id="exCancel" type="button">رجوع</button>`);
   $("exGo").onclick=()=>exBegin(x);$("exCancel").onclick=exClose}
 async function exBegin(x){
   const b=$("exGo");b.disabled=true;b.textContent="جارٍ التحميل...";
   const r=await api("examStart",{examId:x.id,code:CUR.code,deviceId:getDeviceId(),adminPass:devAP()});
-  if(!r||!r.ok){const e=r&&r.error,m={already_taken:"سبق أن دخلت هذا الامتحان ولا يمكن إعادته إلا بإذن المعلم.",maintenance:"🛠️ المنصة في وضع الصيانة مؤقتًا، حاول بعد قليل.",network:"تعذّر الاتصال بالخادم، حاول مرة أخرى.",device_locked:"هذا الحساب مقفل على جهاز آخر.",forbidden:"هذا الامتحان غير متاح لصفك.",missing:"الامتحان غير موجود أو تم حذفه."}[e]||"تعذّر بدء الامتحان، حاول مرة أخرى.";
+  if(!r||!r.ok){const e=r&&r.error,m={already_taken:"اجتزت هذا الامتحان بالفعل، وأُقفل نهائيًا ولا يمكن دخوله مرة أخرى.",maintenance:"🛠️ المنصة في وضع الصيانة مؤقتًا، حاول بعد قليل.",network:"تعذّر الاتصال بالخادم، حاول مرة أخرى.",device_locked:"هذا الحساب مقفل على جهاز آخر.",forbidden:"هذا الامتحان غير متاح لصفك.",missing:"الامتحان غير موجود أو تم حذفه."}[e]||"تعذّر بدء الامتحان، حاول مرة أخرى.";
     $("exStErr").textContent=m;b.disabled=false;b.textContent="حاول مرة أخرى";if(e==="already_taken")exLoad();return}
   exRun(r)}
 function exRun(r){
@@ -1732,7 +1746,7 @@ async function exSubmit(auto){
     exShow(`<h3>تعذّر تسليم الامتحان</h3><p class="note">${r&&r.error==="network"?"تحقق من اتصالك بالإنترنت":"حدث خطأ غير متوقع"} — إجاباتك محفوظة على جهازك، اضغط لإعادة الإرسال.</p><button class="btn full" id="exRetry" type="button">🔁 إعادة إرسال الإجابات</button>`);
     $("exRetry").onclick=()=>{EXR.sent=false;exSubmit(false)};return}
   EXR.running=false;EXR.done=true;store.del(EXR.dk);exResult(r);
-  exLoad();if(r.perfect&&!r.preview)loadHonor()}
+  exLoad();if(r.medal&&!r.preview)loadHonor()}
 function exParentWa(title,sc,mx,pass){
   const p=String(CUR.parent||"").replace(/\D/g,""),num=p.startsWith("20")?p:"20"+p.replace(/^0/,"");
   return waLink(`السلام عليكم ورحمة الله وبركاته،\nولي أمر الطالب/ـة: ${CUR.name}\n\nنُحيطكم علمًا بأن الطالب/ـة لم يجتز امتحان «${title}» على منصة المعمل - د. بيتر مجدي.\n📊 الدرجة: ${sc} من ${mx} (درجة النجاح: ${pass})\n\nنرجو متابعة الطالب/ـة وتشجيعه على المذاكرة والمحاولة من جديد. شكرًا لحضرتكم.`,num)}
@@ -1743,11 +1757,12 @@ function exResult(r){
   const late=r.late?'<p class="note" style="color:var(--err)">⚠️ تجاوزت الوقت المسموح فلم تُحتسب إجاباتك.</p>':"";
   const pv=r.preview?'<p class="note">👁️ معاينة المطور — لم تُسجَّل هذه الدرجة.</p>':"";
   const score=`<div class="exscore" dir="ltr">${sc} / ${mx}</div>`;
+  const md=EX_MEDALS[r.medal],mb=(md?`<div class="medalb md-${r.medal}">${md[0]} الوسام ${md[1]} — ${r.preview?"(معاينة) ":""}دخلت لوحة الشرف!</div>`:"")+(r.passed&&!r.preview?'<p class="note">🔒 أُقفل هذا الامتحان نهائيًا بعد نجاحك — درجتك: '+sc+' / '+mx+'</p>':"");
   let h;
-  if(r.perfect)h=`<div class="exres gold"><div class="exemo">🏆👑🦁</div><h2>إيه يا ابن اللعيبة! 🔥👏 قفّلت الامتحان بالدرجة النهائية!</h2>${score}<p>أداء أسطوري… كمّل يا بطل! 🏆</p>${unl}</div>`;
-  else if(r.passed)h=`<div class="exres ok"><div class="exemo">🎉</div><h2>🎉 مبروك النجاح!</h2>${score}<p>درجة النجاح المطلوبة: ${pass} من ${mx}</p>${unl}</div>`;
-  else{const x=exById(E.id),again=x&&x.retake;
-    h=`<div class="exres bad"><div class="exemo">⚠️</div><h2>للأسف لم تجتز الامتحان</h2>${score}<p>درجة النجاح المطلوبة: ${pass} من ${mx}</p>${r.preview?"":`<a class="btn exwa" target="_blank" rel="noopener" href="${esc(exParentWa(E.title,sc,mx,pass))}">📲 أرسل تقرير النتيجة لولي الأمر الآن (واتساب)</a>`}<p class="note">${again?"أتاح لك المعلم إعادة الامتحان — ذاكر جيدًا ثم حاول مرة أخرى من قائمة الامتحانات.":"لا يمكنك إعادة الامتحان إلا بإذن المعلم، تواصل معه."}</p></div>`}
+  if(r.perfect)h=`<div class="exres gold"><div class="exemo">🏆👑🦁</div><h2>إيه يا ابن اللعيبة! 🔥👏 قفّلت الامتحان بالدرجة النهائية!</h2>${score}<p>أداء أسطوري… كمّل يا بطل! 🏆</p>${mb}${unl}</div>`;
+  else if(r.passed)h=`<div class="exres ok"><div class="exemo">🎉</div><h2>🎉 مبروك النجاح!</h2>${score}<p>درجة النجاح المطلوبة: ${pass} من ${mx}</p>${mb}${unl}</div>`;
+  else{const again=true;
+    h=`<div class="exres bad"><div class="exemo">⚠️</div><h2>للأسف لم تجتز الامتحان</h2>${score}<p>درجة النجاح المطلوبة: ${pass} من ${mx}</p>${r.preview?"":`<a class="btn exwa" target="_blank" rel="noopener" href="${esc(exParentWa(E.title,sc,mx,pass))}">📲 أرسل تقرير النتيجة لولي الأمر الآن (واتساب)</a>`}<p class="note">${again?"❌ راسب — اضغط «إعادة الامتحان» من بطاقة المحاضرة بعد المذاكرة حتى تجتاز درجة النجاح.":"لا يمكنك إعادة الامتحان إلا بإذن المعلم، تواصل معه."}</p></div>`}
   exShow(h+pv+late+'<button class="btn ghost full" id="exOk" type="button">العودة للمحاضرات</button>');
   $("exOk").onclick=exClose;if(r.perfect)exConfetti()}
 function exConfetti(){
@@ -1825,7 +1840,7 @@ $("exSave").onclick=async()=>{
     await exAdminLoad();exAdminList();nlReqFill();
   }finally{exBusySet(false)}};
 function exAdminList(){
-  $("exAdList").innerHTML=EXADM.map(x=>`<div class="nl-row"><div class="nl-info"><b>${esc(x.title)}</b><small>${esc(EX_GL[x.grade]||"")} · ${x.max} سؤال · ${x.minutes} دقيقة · النجاح ${x.pass}/${x.max}${x.retake?" · 🔁 إعادة للراسبين مسموحة":""} · ${exLessonLabel(x)}</small></div><div class="exact"><button class="btn ghost" type="button" data-exedit="${esc(x.id)}">✏️ تعديل</button><button class="btn ghost" type="button" data-exre="${esc(x.id)}">${x.retake?"🚫 منع الإعادة":"🔁 السماح بالإعادة"}</button><button class="btn ghost" type="button" data-exdel="${esc(x.id)}">🗑️ حذف</button></div></div>`).join("")||'<p class="note">لا توجد امتحانات بعد.</p>'}
+  $("exAdList").innerHTML=EXADM.map(x=>`<div class="nl-row"><div class="nl-info"><b>${esc(x.title)}</b><small>${esc(EX_GL[x.grade]||"")} · ${x.max} سؤال · ${x.minutes} دقيقة · النجاح ${x.pass}/${x.max} · ${exLessonLabel(x)}</small></div><div class="exact"><button class="btn ghost" type="button" data-exedit="${esc(x.id)}">✏️ تعديل</button><button class="btn ghost" type="button" data-exdel="${esc(x.id)}">🗑️ حذف</button></div></div>`).join("")||'<p class="note">لا توجد امتحانات بعد.</p>'}
 $("exGrade").addEventListener("change",()=>exLessonFill(""));
 $("exAdList").addEventListener("click",async e=>{
   const ed=e.target.closest("[data-exedit]"),re=e.target.closest("[data-exre]"),dl=e.target.closest("[data-exdel]"),ms=$("exMsg");
