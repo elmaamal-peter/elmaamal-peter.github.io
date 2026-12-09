@@ -371,6 +371,48 @@ body.guarded iframe{visibility:hidden}
 .nl-row:last-child{border-bottom:0}.nl-info{min-width:0;display:flex;flex-direction:column;gap:2px}.nl-info b{overflow-wrap:anywhere}.nl-info small{color:var(--mut)}
 .nl-del{flex:none;padding:8px 12px;margin:0}
 .nl-fname{color:var(--txt);font-weight:700;word-break:break-all}
+/* ===== لوحة المطور + الإشراف + التسجيل الصوتي ===== */
+.av.devav{position:relative;overflow:visible}.av.devav img{border-radius:50%}
+.av.devav::after{content:"🛠️";position:absolute;bottom:-5px;left:-5px;font-size:.55em;background:#fff;border-radius:50%;width:1.5em;height:1.5em;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.45);line-height:1}
+.fm-av{overflow:visible}.fm-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.fm-av.dv{position:relative}.fm-av.dv::after{content:"🛠️";position:absolute;bottom:-5px;left:-5px;font-size:.8rem;background:#fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.fm-pin{padding:1px 9px;border-radius:99px;font-weight:800;font-size:.72rem;background:#dcfce7;color:#166534}
+.fm-post.pinned{border-color:#22c55e;box-shadow:0 0 0 2px rgba(34,197,94,.18)}
+.fm-mod .fm-post,.fm-mod .fm-c{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.fm-hint{font-size:.74rem;color:#64748b;margin:6px 2px 0}
+.fm-audio{display:block;width:100%;margin-top:8px;height:40px}
+.fm-rec{background:#fff;color:#be123c;border:1px solid #fb7185;border-radius:8px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer}
+.fm-rec.on{background:#e11d48;color:#fff;animation:recp 1s infinite}@keyframes recp{50%{opacity:.7}}
+.fm-rect{font-weight:800;color:#be123c;font-size:.85rem}
+.fm-aud{position:relative;margin-top:10px;padding:8px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc}.fm-aud audio{width:100%;height:40px;display:block}
+.fm-aud button{position:absolute;top:-9px;left:-9px;width:26px;height:26px;border-radius:50%;border:0;background:#ef4444;color:#fff;font-weight:800;cursor:pointer;line-height:1}
+#modMenu{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+#modMenu .mm{width:min(420px,100%);background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px}
+#modMenu .mm h5{margin:0 0 4px;font-size:.95rem;text-align:center;color:var(--mut)}
+#modMenu .mm button{padding:13px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--txt);font:inherit;font-weight:800;cursor:pointer}
+#modMenu .mm button.dn{border-color:#fecaca;color:#dc2626}
+.dvp{margin:14px 0;padding:14px;border:1px dashed rgba(var(--gold-rgb),.55);border-radius:14px;background:rgba(var(--gold-rgb),.06)}
+.dvp h3{margin:0 0 10px;font-size:1.05rem;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dv-st{font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--inp);border:1px solid var(--line)}
+.dv-sec{padding:10px 0;border-top:1px solid var(--line)}.dv-sec>b{display:block;margin-bottom:8px;font-size:.92rem}
+.dv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dvp button,.dvp select,.dvp textarea{font:inherit}
+.dvp .dvb{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--btn);color:#fff;font-weight:800;cursor:pointer}
+.dvp .dvb.g{background:var(--inp);color:var(--txt)}.dvp .dvb.on{outline:2px solid var(--gold)}.dvp .dvb.red{background:#dc2626}
+.dvp textarea{width:100%;box-sizing:border-box;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--txt);resize:vertical}
+.dvp select{padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--txt)}
+.dv-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.dv-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}.dv-stats div{background:var(--inp);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:.8rem}.dv-stats b{display:block;font-size:1.15rem;color:var(--gold)}
+.dv-on{max-height:150px;overflow:auto;font-size:.85rem}.dv-on div{display:flex;justify-content:space-between;gap:8px;padding:5px 2px;border-bottom:1px solid var(--line)}
+.dv-msg{font-size:.82rem;color:var(--mut)}
+#prevBar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:9px 12px;background:#f59e0b;color:#1c1917;font-weight:800;font-size:.9rem}
+#prevBar button{border:0;border-radius:8px;padding:6px 12px;background:#1c1917;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+#alertBar{position:fixed;top:12px;left:12px;right:12px;z-index:70;max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:#dc2626;color:#fff;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#alertBar p{margin:0;flex:1;line-height:1.7;white-space:pre-wrap}#alertBar button{border:0;border-radius:8px;background:rgba(255,255,255,.2);color:#fff;font:inherit;font-weight:800;padding:4px 10px;cursor:pointer}
+#maintOv{position:fixed;inset:0;z-index:100;background:var(--bg);color:var(--txt);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px}
+#maintOv h2{color:var(--gold);margin:0}#maintOv p{max-width:420px;line-height:1.9;margin:0}
+@media(max-width:520px){.dv-grid{grid-template-columns:repeat(2,1fr)}}
+
 </style>
 </head>
 <body>
@@ -552,6 +594,18 @@ body.guarded iframe{visibility:hidden}
       <div><span>رقم ولي الأمر</span><b id="accParent" dir="ltr"></b></div>
       <div><span>حالة الاشتراك</span><b class="ok">مُفعّل ✓</b></div>
     </div>
+    <div id="devPanel" class="dvp hidden">
+      <h3>🛠️ لوحة المطور السريعة <span class="dv-st" id="dvStat">⏳ جارٍ الفحص</span></h3>
+      <div class="dv-sec"><b>🎓 التنقل السريع بين الصفوف</b><div class="dv-grid" id="dvGrades"><button type="button" class="dvb g" data-dg="1">1ث</button><button type="button" class="dvb g" data-dg="2">2ث</button><button type="button" class="dvb g" data-dg="3">3ث</button><button type="button" class="dvb g" data-dg="4">2 بكالوريا</button></div></div>
+      <div class="dv-sec"><b>📊 إحصائيات فورية</b><div class="dv-stats" id="dvStats"><div><b>—</b>الطلاب المفعّلون</div><div><b>—</b>المنشورات</div><div><b>—</b>المخالفات</div></div><div class="dv-msg" id="dvStatsSub"></div></div>
+      <div class="dv-sec"><b>🟢 المتصلون الآن (<span id="dvOnN">0</span>)</b><div class="dv-on" id="dvOnList"><span class="dv-msg">لا أحد متصل حاليًا</span></div></div>
+      <div class="dv-sec"><b>👁️ وضع معاينة الطالب</b><button type="button" class="dvb" id="dvPrev">معاينة المنصة كما يراها الطالب</button></div>
+      <div class="dv-sec"><b>📢 تنبيه عاجل للطلاب</b><textarea id="dvAlTxt" rows="2" maxlength="300" placeholder="اكتب نص التنبيه (حتى 300 حرف)"></textarea>
+        <div class="dv-row"><select id="dvAlGr"><option value="all">كل الصفوف</option><option value="1">1 ثانوي</option><option value="2">2 ثانوي</option><option value="3">3 ثانوي</option><option value="4">2 بكالوريا</option></select><button type="button" class="dvb" id="dvAlSend">إرسال التنبيه 📣</button><button type="button" class="dvb g" id="dvAlClr">مسح التنبيه</button></div><div class="dv-msg" id="dvAlMsg"></div></div>
+      <div class="dv-sec"><b>⚙️ التحكم في المنصة</b>
+        <label class="dv-row" style="margin:0"><input type="checkbox" id="dvMaint"> <span>وضع الصيانة المؤقت (يمنع الطلاب من المشاهدة والمنتدى)</span></label>
+        <div class="dv-row"><button type="button" class="dvb g" id="dvAdmin">🔧 لوحة الإدارة الكاملة</button><button type="button" class="dvb red" id="dvReset">🧹 تصفير المنتدى</button></div><div class="dv-msg" id="dvMsg"></div></div>
+    </div>
     <div class="row"><button class="btn ghost" id="accBack" type="button">← العودة للأبواب</button><button class="btn" id="logoutBtn" type="button">تسجيل الخروج</button></div>
   </div>
 </section>
@@ -689,10 +743,11 @@ body.guarded iframe{visibility:hidden}
         <div id="fGradeWrap" class="hidden"><label for="fGrade">الصف المستهدف</label><select id="fGrade"><option value="all">الكل</option><option value="1">1 ثانوي</option><option value="2">2 ثانوي</option><option value="3">3 ثانوي</option><option value="4">2 بكالوريا</option></select></div>
         <textarea id="fText" rows="3" maxlength="600" placeholder="اكتب سؤالك هنا وشارك بـ إستفسارك"></textarea>
         <div class="fm-prev hidden" id="fPrev"><img id="fPrevImg" alt="معاينة الصورة المرفقة"><button type="button" id="fPrevX" aria-label="إزالة الصورة">✕</button></div>
+        <div class="fm-aud hidden" id="fAud"><audio id="fAudEl" controls preload="metadata"></audio><button type="button" id="fAudX" aria-label="حذف التسجيل">✕</button></div>
         <div class="err" id="fErr"></div>
         <div class="fm-acts">
           <button class="fm-send" id="fSend" type="button">إرسال النشر ➤</button>
-          <button class="fm-att" id="fAtt" type="button">📎 إرفاق صورة</button>
+          <button class="fm-rec" id="fRec" type="button">🎤 تسجيل صوتي</button><span class="fm-rect hidden" id="fRecT"></span><button class="fm-att hidden" id="fAtt" type="button">📎 إرفاق صورة</button>
           <input type="file" id="fFile" accept="image/*" class="hidden">
         </div>
       </div>
@@ -704,6 +759,10 @@ body.guarded iframe{visibility:hidden}
   </div>
 </div>
 
+<div id="alertBar" class="hidden" role="alert"><p id="alertTxt"></p><button type="button" id="alertX" aria-label="إغلاق">✕</button></div>
+<div id="maintOv" class="hidden"><h2>🛠️ المنصة تحت الصيانة</h2><p>نقوم بتحديث المنصة الآن. ستعود الخدمة تلقائيًا خلال وقت قصير، شكرًا لصبرك.</p></div>
+<div id="prevBar" class="hidden"><span>👁️ وضع معاينة الطالب — أنت ترى المنصة كما يراها الطالب</span><button type="button" id="prevBack">↩️ العودة لوضع المطور</button></div>
+<div id="modMenu" class="hidden"><div class="mm"><h5 id="mmTitle"></h5><button type="button" id="mmPin"></button><button type="button" class="dn" id="mmDel">🗑️ حذف نهائي</button><button type="button" id="mmCancel">إلغاء</button></div></div>
 <script>
 /* ===================== الإعدادات (عدّلها) ===================== */
 const TEACHER_WA = "201009069893"; /* رقم المطور (الدعم الفني) */
@@ -776,7 +835,7 @@ const logoSVG=(txt,size)=>`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2
 function show(id){["landing","regScreen","waitScreen","classScreen","accScreen","resScreen"].forEach(s=>$(s).classList.toggle("hidden",s!==id));const st=["classScreen","accScreen","resScreen"].includes(id);$("brand").classList.toggle("hidden",st);$("stTop").classList.toggle("hidden",!st)}
 function route(){
   const s=store.get(K_SESS);
-  if(s&&s.code&&DATA[s.grade]){openClass(s);verifySession(s)}else show("landing");
+  if(s&&s.code&&DATA[s.grade]){if(s.dev){const pw=devPw();if(!pw){store.del(K_SESS);show("landing");return}ADMIN_PASS=pw;ROLE="dev"}openClass(s);verifySession(s)}else show("landing");
 }
 $("logoBtn").innerHTML=logoSVG("المعمل");
 
@@ -852,7 +911,7 @@ function openWait(r){
 }
 $("copyBtn").onclick=async()=>{const ok=await copyTxt($("myCode").textContent);$("copyBtn").textContent=ok?"تم النسخ ✓":"انسخه يدويًا";setTimeout(()=>$("copyBtn").textContent="نسخ الكود",1800)};
 function saveSession(st){
-  const s={name:st.name,phone:st.phone,parent:st.parent,mail:st.mail,grade:String(st.grade),code:st.code,avatar:safeImg(st.avatar)||safeImg(store.get(avK(st.code)))};
+  const s={name:st.name,phone:st.phone,parent:st.parent,mail:st.mail,grade:String(st.grade),code:st.code,dev:st.dev?1:0,avatar:safeImg(st.avatar)||safeImg(store.get(avK(st.code)))};
   store.set(K_SESS,s);store.set("lab_has_acct",1);const ok=!!store.get(K_SESS);
   openClass(s);showWelcome();$("saveWarn").classList.toggle("hidden",ok);$("l_pass").value="";
 }
@@ -862,7 +921,7 @@ async function doLogin(){
   if(!id||!pw)return;
   $("loginBtn").disabled=true;
   try{
-    if(!id.includes("@")&&toLatin(id).replace(/\D/g,"")===TEACHER_PHONE){const er=await adminAuth(pw);if(er)$("l_passErr").textContent=er;else{$("l_pass").value="";openAdmin()}return}
+    if(!id.includes("@")&&toLatin(id).replace(/\D/g,"")===TEACHER_PHONE){const er=await adminAuth(pw);if(er)$("l_passErr").textContent=er;else{$("l_pass").value="";if(ROLE==="dev"&&DEV_PROFILE)devSession(pw);else openAdmin()}return}
     if(!STUDENTS_API_URL){$("l_idErr").textContent=noApi;return}
     const r=await api("login",{id,password:pw,deviceId:getDeviceId()});
     if(r.ok){saveSession(r.student);return}
@@ -896,7 +955,7 @@ function openClass(r){
    <div class="lessons"><div class="lin">${u.lessons.length?u.lessons.map((l,j)=>`<div class="les"><small>${lLabel(j)}</small><div class="lrow"><span class="lt">${sEsc(l.t)}</span><button class="dn${ds.has(dkey(u,l))?" on":""}" type="button" disabled data-d="${i}-${j}" aria-pressed="${ds.has(dkey(u,l))}">${ds.has(dkey(u,l))?"تمت المشاهدة ✓":"لم تُشاهد بعد"}</button></div><div class="lacts">
      ${l.video?`<button class="btn blue" type="button" data-v="${i}-${j}">▶ مشاهدة فيديو الحصة</button>`:`<button class="btn blue" type="button" disabled>▶ الفيديو قريبًا</button>`}
      ${okL(l.pdf)?`<button class="btn ghost" type="button" data-p="${i}-${j}">📄 فتح المذكرة PDF</button>`:`<button class="btn ghost" type="button" disabled>📄 فتح المذكرة PDF</button>`}${lnk(l.quiz,"✎ حل اختبار الحصة")}</div></div>`).join(""):'<div class="empty">لا توجد حصص في هذا الباب بعد.</div>'}</div></div></article>`).join("")||'<p class="note">لا يوجد محتوى لهذا الصف بعد.</p>';
-  setTop();updProgress();renderCont();fillPhotos();annRender();loadMsgs();loadHonor();show("classScreen");
+  setTop();updProgress();renderCont();fillPhotos();annRender();loadMsgs();loadHonor();show("classScreen");hbStart();
 }
 $("units").addEventListener("click",async e=>{
   const h=e.target.closest("[data-tg]");
@@ -910,15 +969,17 @@ $("logoutBtn").onclick=()=>{store.del(K_SESS);CUR=null;show("landing")};
 let wmTimer=null;
 const VIEW_LIMIT=3,viewKey=l=>String(CUR.grade)+"|"+String(l.video||l.t||"");
 function showBadge(rem){const b=$("viewBadge");b.textContent=`👁️ المشاهدات المتبقية لك في هذه الحصة: ${rem} من ${VIEW_LIMIT}`;b.classList.toggle("zero",rem<=0);b.classList.remove("hidden")}
+function showUnl(){const b=$("viewBadge");b.textContent="♾️ حساب المطور: مشاهدات مفتوحة وغير محسوبة";b.classList.remove("zero","hidden")}
 function showBlock(t,msg,wa){$("vTitle").textContent=t;$("vBlockTxt").textContent=msg;$("vBlockWa").classList.toggle("hidden",!wa);$("vBlockWa").href=waLink(supportMsg()+"\n\nالمشكلة: الحصة «"+t+"» — "+msg);$("vBlock").classList.remove("hidden");$("vModal").classList.remove("hidden")}
 let viewBusy=false;
 async function openVideo(u){
   if(!CUR||viewBusy)return false;viewBusy=true;
   try{
-    const r=await api("trackView",{code:CUR.code,deviceId:getDeviceId(),lesson:viewKey(u),title:u.t||""});
+    const r=await api("trackView",{adminPass:devAP(),code:CUR.code,deviceId:getDeviceId(),lesson:viewKey(u),title:u.t||""});
+    if(r&&r.error==="maintenance"){$("viewBadge").classList.add("hidden");showBlock(u.t,"🛠️ المنصة في وضع الصيانة مؤقتًا، حاول بعد قليل.",false);return false}
     if(!r.ok){$("viewBadge").classList.add("hidden");showBlock(u.t,r.error==="network"?"تعذّر الاتصال بالخادم للتحقق من عدد المشاهدات، حاول مرة أخرى.":"تعذّر التحقق من عدد المشاهدات، تواصل مع الدعم الفني.",r.error!=="network");return false}
     if(r.allowed===false){showBadge(0);showBlock(u.t,"⛔ استنفدت المشاهدات الثلاث المسموح بها لهذه الحصة. للمتابعة تواصل مع الدعم الفني.",true);return false}
-    showBadge(Math.max(0,Number(r.remaining)||0));playVideo(u);return true;
+    if(r.unlimited)showUnl();else showBadge(Math.max(0,Number(r.remaining)||0));playVideo(u);return true;
   }finally{viewBusy=false}
 }
 function playVideo(u){
@@ -991,7 +1052,7 @@ $("tEnter").onclick=async()=>{const er=await adminAuth($("tPass").value);if(er){
 $("tPass").addEventListener("keydown",e=>{if(e.key==="Enter")$("tEnter").click()});
 function tab(n){if(ROLE==="assistant")n="stu";[["cnt","tabCnt","tbCnt"],["stu","tabStu","tbStu"],["gr","tabGr","tbGr"],["msg","tabMsg","tbMsg"],["hon","tabHon","tbHon"],["vio","tabVio","tbVio"]].forEach(([k,p,b])=>{$(p).classList.toggle("hidden",n!==k);$(b).classList.toggle("ghost",n!==k)});if(n==="cnt")nlRefresh();if(n==="stu")loadStudents();if(n==="gr"){if(!$("grDt").value)$("grDt").value=new Date().toISOString().slice(0,10);loadStudents().then(fillGrSel)}if(n==="msg")loadAdminMsgs();if(n==="hon"){loadAdminHon();loadStudents().then(fillHonSel)}if(n==="vio")loadVio()}
 $("tbCnt").onclick=()=>tab("cnt");$("tbStu").onclick=()=>tab("stu");
-const closeAdmin=()=>{$("tModal").classList.add("hidden");$("tLogin").classList.remove("hidden");$("tTool").classList.add("hidden");$("tPass").value="";$("tErr").textContent="";$("exOut").classList.add("hidden");$("exNote").textContent="";$("saveMsg").textContent="";$("stSearch").value="";$("pwPanel").classList.add("hidden");$("csvOut").classList.add("hidden");$("csvNote").textContent="";ADMIN_PASS="";$("nlMsg").textContent="";$("nlErr").textContent="";ROLE="dev";applyRole();tab("cnt")};
+const closeAdmin=()=>{$("tModal").classList.add("hidden");$("tLogin").classList.remove("hidden");$("tTool").classList.add("hidden");$("tPass").value="";$("tErr").textContent="";$("exOut").classList.add("hidden");$("exNote").textContent="";$("saveMsg").textContent="";$("stSearch").value="";$("pwPanel").classList.add("hidden");$("csvOut").classList.add("hidden");$("csvNote").textContent="";ADMIN_PASS=(CUR&&CUR.dev)?devPw():"";$("nlMsg").textContent="";$("nlErr").textContent="";ROLE="dev";applyRole();tab("cnt")};
 $("tClose").onclick=closeAdmin;$("tCloseTop").onclick=closeAdmin;
 
 /* إدارة المحتوى */
@@ -1039,7 +1100,8 @@ $("edExport").onclick=async()=>{
 
 /* ===================== الاتصال بالخادم + سجل الطلاب ===================== */
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
-let ADMIN_PASS="",ST=[],PW_CODE="",ROLE="dev";
+let ADMIN_PASS="",ST=[],PW_CODE="",ROLE="dev",DEV_PROFILE=null,PREVIEW=false;
+const DEV_KEY="lab_dev_pw",devPw=()=>{try{return sessionStorage.getItem(DEV_KEY)||""}catch(e){return""}},devAP=()=>(CUR&&CUR.dev&&ADMIN_PASS)?ADMIN_PASS:"",isStaff=()=>!!ADMIN_PASS&&!PREVIEW;
 async function api(action,data){
   if(!STUDENTS_API_URL)return{ok:false,error:"no_api"};
   try{const r=await fetch(STUDENTS_API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action},data||{}))});return await r.json()}
@@ -1049,7 +1111,7 @@ function applyRole(){const a=ROLE==="assistant";
   ["tbCnt","tbGr","tbMsg","tbHon","tbVio","stExport"].forEach(id=>$(id).classList.toggle("hidden",a));$("pwPanel").classList.add("hidden")}
 async function adminAuth(pass){
   if(!pass)return"اكتب كلمة السر";
-  if(STUDENTS_API_URL){const r=await api("adminLogin",{phone:TEACHER_PHONE,password:pass});if(r.ok){ADMIN_PASS=pass;ROLE=r.role==="assistant"?"assistant":"dev";return""}return r.error==="network"?"تعذّر الاتصال بالخادم":"بيانات المعلم غير صحيحة"}
+  if(STUDENTS_API_URL){const r=await api("adminLogin",{phone:TEACHER_PHONE,password:pass});if(r.ok){ADMIN_PASS=pass;ROLE=r.role==="assistant"?"assistant":"dev";DEV_PROFILE=r.profile||null;return""}return r.error==="network"?"تعذّر الاتصال بالخادم":"بيانات المعلم غير صحيحة"}
   if(!TEACHER_PASS)return"اربط STUDENTS_API_URL أو اضبط TEACHER_PASS أولًا";
   if(pass===TEACHER_PASS){ADMIN_PASS=pass;ROLE="dev";return""}return"بيانات المعلم غير صحيحة";
 }
@@ -1127,7 +1189,7 @@ function updProgress(){
   $("pgTxt").textContent=`أنجزت ${dn} من ${tot} حصة — ${p}%`;
   $("pgFill").style.width=p+"%";$("pgBar").setAttribute("aria-valuenow",p);updUnits();
 }
-function refreshAv(){if(!CUR)return;const n=initial(CUR.name);setAv($("avTop"),CUR.avatar,n);setAv($("avBig"),CUR.avatar,n);$("avDel").style.display=CUR.avatar?"":"none"}
+function refreshAv(){if(!CUR)return;["avTop","avBig"].forEach(i=>$(i).classList.toggle("devav",!!CUR.dev));const n=initial(CUR.name);setAv($("avTop"),CUR.avatar,n);setAv($("avBig"),CUR.avatar,n);$("avDel").style.display=CUR.avatar?"":"none"}
 function setTop(){refreshAv()}
 function setMyAvatar(src){
   if(!CUR)return;src=safeImg(src);CUR.avatar=src;
@@ -1190,7 +1252,7 @@ function openAcc(){
   if(!CUR)return;const g=DATA[CUR.grade];
   refreshAv();$("accName").textContent=CUR.name;$("accMail").textContent=CUR.mail||"—";
   $("accGrade").textContent=g?g.name:"—";$("accPhone").textContent=CUR.phone||"—";$("accParent").textContent=CUR.parent||"—";
-  show("accScreen");scrollTo(0,0);
+  show("accScreen");devPanelRender();scrollTo(0,0);
 }
 $("accBtn").onclick=openAcc;$("accBack").onclick=()=>show("classScreen");$("resBack").onclick=()=>show("classScreen");
 
@@ -1365,7 +1427,7 @@ function guardOn(){if(!CUR)return;
   if(!document.body.classList.contains("guarded")){
     document.querySelectorAll("#player iframe").forEach(f=>{if(f.src&&f.src!=="about:blank"){f.dataset.s=f.src;f.src="about:blank"}});
     clipClear();
-    if(!$("vModal").classList.contains("hidden")&&Date.now()-VIO_T>3000){VIO_T=Date.now();api("logViolation",{code:CUR.code,name:CUR.name,phone:CUR.phone,grade:CUR.grade,lesson:$("vTitle").textContent})}}
+    if(!$("vModal").classList.contains("hidden")&&Date.now()-VIO_T>3000){VIO_T=Date.now();api("logViolation",{adminPass:devAP(),code:CUR.code,name:CUR.name,phone:CUR.phone,grade:CUR.grade,lesson:$("vTitle").textContent})}}
   document.body.classList.add("guarded")}
 $("guardBtn").onclick=()=>{document.body.classList.remove("guarded");document.querySelectorAll("#player iframe").forEach(f=>{if(f.dataset.s){f.src=f.dataset.s;delete f.dataset.s}})};
 const clipClear=()=>{try{navigator.clipboard.writeText(" ").catch(()=>{})}catch(e){}};
@@ -1515,6 +1577,7 @@ async function fmApi(action,data){
 function fmMsg(r,fallback){
   const e=(r&&r.error)||"unknown";
   if(e==="device_locked")return DEVICE_MSG;
+  if(e==="maintenance")return "🛠️ المنتدى متوقف مؤقتًا بسبب الصيانة، حاول بعد قليل.";
   if(e==="not_active")return "حسابك غير مفعّل بعد، تواصل مع المستر لتفعيله.";
   if(e==="auth")return "تعذّر التحقق من حسابك، سجّل الخروج ثم ادخل من جديد.";
   let m=fallback+" — السبب: "+e+(r&&r.detail?" ("+r.detail+")":"");
@@ -1523,7 +1586,7 @@ function fmMsg(r,fallback){
 }
 const FM_TAGS={curr:"🧪 سؤال في المنهج",tech:"🛠️ مشكلة في الحساب أو الدفع"};
 let FM_FILTER="all",FM_ADMIN=false,FM_BUSY=false,FM_TAB="all",FM_CAT="curr",FM_IMG="",FM_POSTS=[],FM_OPEN={},FM_REPLY="";
-function forumAuth(){return FM_ADMIN?{adminPass:ADMIN_PASS}:{code:CUR.code,deviceId:getDeviceId()}}
+function forumAuth(){return (FM_ADMIN&&ADMIN_PASS)?{adminPass:ADMIN_PASS}:{code:CUR.code,deviceId:getDeviceId()}}
 function fmWho(){return FM_ADMIN?{name:ROLE==="assistant"?"المعلم":"المطور",role:ROLE==="assistant"?"assistant":"dev"}:{name:CUR.name,role:"student"}}
 const fmStaff=r=>r==="admin"||r==="assistant"||r==="dev";
 const fmUrl=u=>/^(https:\/\/|data:image\/)/.test(String(u||""))?String(u):"";
@@ -1549,41 +1612,45 @@ function openForum(asAdmin){
   const admin=!!asAdmin&&!!ADMIN_PASS;
   if(!admin&&!CUR){authTab("login");show("regScreen");$("l_idErr").textContent="المنتدى متاح للطلاب المسجلين والمعلم فقط، سجّل دخولك أولًا.";return}
   FM_ADMIN=admin;FM_FILTER=(!admin&&CUR&&FORUM_GRADES.some(x=>x[0]===String(CUR.grade)))?String(CUR.grade):"all";
-  FM_TAB="all";FM_CAT="curr";FM_OPEN={};FM_REPLY="";FM_POSTS=[];fmClearImg();fmCats();
+  FM_TAB="all";FM_CAT="curr";FM_OPEN={};FM_REPLY="";FM_POSTS=[];fmClearImg();audClear();fmCats();
   $("fGradeWrap").classList.toggle("hidden",!admin);$("fGrade").value=FM_FILTER;
   $("fErr").textContent="";$("fText").value="";$("fModal").classList.remove("hidden");forumTabs();loadForum();
 }
-function closeForum(){$("fModal").classList.add("hidden");$("fList").textContent="";$("fText").value="";fmClearImg();FM_POSTS=[];document.querySelectorAll(".fm-lb").forEach(n=>n.remove())}
+function closeForum(){$("fModal").classList.add("hidden");$("fList").textContent="";$("fText").value="";fmClearImg();audClear();FM_POSTS=[];document.querySelectorAll(".fm-lb").forEach(n=>n.remove())}
 async function loadForum(silent){
   const st=$("fStatus");
   if(!STUDENTS_API_URL){st.textContent=noApi;$("fList").textContent="";return}
   if(!silent)st.textContent="جارٍ التحميل...";
   const r=await fmApi("forumList",Object.assign({grade:FM_FILTER},forumAuth()));
   if(!r.ok||!Array.isArray(r.posts)){st.textContent=fmMsg(r,"تعذّر تحميل المنتدى");$("fList").textContent="";return}
-  FM_POSTS=r.posts;renderForum();
+  FM_POSTS=r.posts;FM_DEVAV=safeImg(r.devAv);renderForum();
 }
 function renderForum(){
   const sc=$("fScroll"),y=sc.scrollTop;
-  const P=FM_POSTS.filter(p=>(FM_FILTER==="all"||String(p.grade)===FM_FILTER||String(p.grade)==="all")&&(FM_TAB!=="mine"||(FM_ADMIN?fmStaff(p.role):!!p.mine))).sort((a,b)=>Number(b.id)-Number(a.id));
+  const P=FM_POSTS.filter(p=>(FM_FILTER==="all"||String(p.grade)===FM_FILTER||String(p.grade)==="all")&&(FM_TAB!=="mine"||(FM_ADMIN?fmStaff(p.role):!!p.mine))).sort((a,b)=>(Number(b.pin)||0)-(Number(a.pin)||0)||Number(b.id)-Number(a.id));
   $("fStatus").textContent=P.length?"":(FM_TAB==="mine"?"لم تنشر أي موضوع بعد.":"لا توجد منشورات في هذا القسم بعد — كن أول من يسأل!");
-  $("fList").innerHTML=P.map(fmPostHtml).join("");sc.scrollTop=y;
+  $("fList").classList.toggle("fm-mod",isStaff());$("fList").innerHTML=(isStaff()&&P.length?'<div class="fm-hint">💡 اضغط مطولًا على أي منشور أو تعليق لتثبيته أو حذفه.</div>':"")+P.map(fmPostHtml).join("");sc.scrollTop=y;
 }
-function fmRole(r){return r==="dev"?"🛠️ المطور":"👨‍🏫 المعلم"}
+function fmRole(r){return r==="dev"?"🛠️ مطوّر وصانع المنصة":"👨‍🏫 المعلم"}
+let FM_DEVAV="";
+const fmName=(n,r)=>String(n||"طالب")+(r==="dev"?" ✔️":"");
+function fmAvHtml(p){const dv=p.role==="dev",nm=String(p.name||"طالب");const im=dv?FM_DEVAV:"";return`<div class="fm-av${dv?" dv":""}">${im?`<img src="${esc(im)}" alt="">`:esc(nm.trim().charAt(0)||"؟")}</div>`}
 function fmPostHtml(p){
-  const staff=fmStaff(p.role),nm=String(p.name||"طالب"),cs=Array.isArray(p.comments)?p.comments:[],img=fmUrl(p.img);
-  return`<article class="fm-post${staff?" staff":""}"><div class="fm-ph"><div class="fm-av">${esc(nm.trim().charAt(0)||"؟")}</div>
-    <div class="fm-who"><b>${esc(nm)}</b><div class="fm-meta">${staff?`<span class="fm-badge tc">${fmRole(p.role)}</span>`:(fgLabel(p.grade)?`<span class="fm-badge gr">${esc(fgLabel(p.grade))}</span>`:"")}<span>${esc(fmAgo(p.date))}</span></div></div>
+  const staff=fmStaff(p.role),cs=Array.isArray(p.comments)?p.comments:[],img=fmUrl(p.img),aud=fmUrl(p.audio),pin=Number(p.pin)>0;
+  return`<article class="fm-post${staff?" staff":""}${pin?" pinned":""}" data-pk="post" data-pid="${esc(p.id)}"><div class="fm-ph">${fmAvHtml(p)}
+    <div class="fm-who"><b>${esc(fmName(p.name,p.role))}</b><div class="fm-meta">${pin?'<span class="fm-pin">📌 مثبت</span>':""}${staff?`<span class="fm-badge tc">${fmRole(p.role)}</span>`:(fgLabel(p.grade)?`<span class="fm-badge gr">${esc(fgLabel(p.grade))}</span>`:"")}<span>${esc(fmAgo(p.date))}</span></div></div>
     ${FM_TAGS[p.cat]?`<span class="fm-tag">${esc(FM_TAGS[p.cat])}</span>`:""}</div>
-    <p class="fm-text">${esc(p.text)}</p>${img?`<img class="fm-img" src="${esc(img)}" alt="صورة مرفقة" loading="lazy" data-zoom="1">`:""}
-    <div class="fm-foot"><button type="button" class="fm-cbtn" data-tc="${esc(p.id)}">💬 التعليقات (${cs.length})</button>${ADMIN_PASS?`<button type="button" class="fm-del" data-fd="${esc(p.id)}">🗑️ حذف</button>`:""}</div>
+    ${p.text?`<p class="fm-text">${esc(p.text)}</p>`:""}${aud?`<audio class="fm-audio" controls preload="none" src="${esc(aud)}" data-aid="${esc(p.id)}"></audio>`:""}${img?`<img class="fm-img" src="${esc(img)}" alt="صورة مرفقة" loading="lazy" data-zoom="1">`:""}
+    <div class="fm-foot"><button type="button" class="fm-cbtn" data-tc="${esc(p.id)}">💬 التعليقات (${cs.length})</button></div>
     ${FM_OPEN[p.id]?fmCommentsHtml(p,cs):""}</article>`;
 }
 function fmCommentsHtml(p,cs){
-  const one=(c,rep)=>{const st=fmStaff(c.role),tid=c.pid||c.id;
-    return`<div class="fm-c${rep?" rep":""}"><div class="fm-ch"><b>${esc(c.name||"طالب")}</b>${st?`<span class="fm-badge tc">${fmRole(c.role)}</span>`:""}<span class="m">${esc(fmAgo(c.date))}</span></div>
-      <p class="fm-ct">${esc(c.text)}</p><div class="fm-ca"><button type="button" data-rc="${esc(c.id)}">↩️ رد</button>${ADMIN_PASS?`<button type="button" class="d" data-cd="${esc(c.id)}" data-cp="${esc(p.id)}">🗑️ حذف</button>`:""}</div>
+  const one=(c,rep)=>{const st=fmStaff(c.role),tid=c.pid||c.id,pin=Number(c.pin)>0;
+    return`<div class="fm-c${rep?" rep":""}" data-pk="comment" data-cid="${esc(c.id)}" data-pid="${esc(p.id)}"><div class="fm-ch"><b>${esc(fmName(c.name,c.role))}</b>${pin?'<span class="fm-pin">📌 مثبت</span>':""}${st?`<span class="fm-badge tc">${fmRole(c.role)}</span>`:""}<span class="m">${esc(fmAgo(c.date))}</span></div>
+      <p class="fm-ct">${esc(c.text)}</p><div class="fm-ca"><button type="button" data-rc="${esc(c.id)}">↩️ رد</button></div>
       ${String(FM_REPLY)===String(c.id)?`<div class="fm-cin"><input maxlength="300" placeholder="رد على ${esc(c.name||"الطالب")}..."><button type="button" data-rs="${esc(p.id)}" data-par="${esc(tid)}">إرسال</button></div>`:""}</div>`};
-  const tops=cs.filter(c=>!c.pid).sort((a,b)=>Number(a.id)-Number(b.id));
+  const byPin=(x,y)=>(Number(y.pin)||0)-(Number(x.pin)||0)||Number(x.id)-Number(y.id);
+  const tops=cs.filter(c=>!c.pid).sort(byPin);
   const body=tops.length?tops.map(c=>one(c,false)+cs.filter(r=>String(r.pid)===String(c.id)).sort((a,b)=>Number(a.id)-Number(b.id)).map(r=>one(r,true)).join("")).join(""):`<div class="fm-none">لا توجد تعليقات بعد — ابدأ النقاش.</div>`;
   return`<div class="fm-cs">${body}<div class="fm-cin"><input maxlength="300" placeholder="اكتب تعليقك..."><button type="button" data-cs="${esc(p.id)}">إرسال</button></div></div>`;
 }
@@ -1615,20 +1682,148 @@ $("fFile").onchange=async()=>{const f=$("fFile").files[0];$("fFile").value="";if
 $("fPrevX").onclick=fmClearImg;
 $("fSend").onclick=async()=>{
   if(FM_BUSY)return;const t=$("fText").value.trim();
-  if(!t){$("fErr").textContent="اكتب سؤالك أولًا";return}
+  if(!t&&!FM_AUD){$("fErr").textContent="اكتب سؤالك أو سجّل رسالة صوتية أولًا";return}
   if(!FM_ADMIN&&!CUR)return;
   $("fErr").textContent="";FM_BUSY=true;$("fSend").disabled=true;
-  const body=Object.assign({text:t,cat:FM_CAT,img:FM_IMG,grade:FM_ADMIN?$("fGrade").value:String(CUR.grade)},fmWho(),forumAuth());
+  const body=Object.assign({text:t,cat:FM_CAT,audio:FM_AUD,grade:FM_ADMIN?$("fGrade").value:String(CUR.grade)},fmWho(),forumAuth());
   const r=await fmApi("forumPost",body);
   FM_BUSY=false;$("fSend").disabled=false;
-  if(r.ok){$("fText").value="";fmClearImg();FM_TAB="all";forumTabs();loadForum(true)}
-  else $("fErr").textContent=r.error==="wait"?"انتظر لحظات قبل نشر منشور جديد.":(r.error==="img"?"تعذّر رفع الصورة (img) — جرّب صورة أخرى.":fmMsg(r,"تعذّر نشر السؤال"));
+  if(r.ok){$("fText").value="";fmClearImg();audClear();FM_TAB="all";forumTabs();loadForum(true)}
+  else $("fErr").textContent=r.error==="wait"?"انتظر لحظات قبل نشر منشور جديد.":(r.error==="audio"?"تعذّر رفع الرسالة الصوتية — سجّل رسالة أقصر وأعد المحاولة.":r.error==="img"?"تعذّر رفع الصورة (img) — جرّب صورة أخرى.":fmMsg(r,"تعذّر نشر السؤال"));
 };
 $("navForum").addEventListener("click",e=>{e.preventDefault();openForum(false)});
-$("stForum").onclick=()=>openForum(false);
+$("stForum").onclick=()=>openForum(!!(CUR&&CUR.dev&&isStaff()));
 $("tForum").onclick=()=>openForum(true);
 $("fClose").onclick=closeForum;
 $("logoutBtn").addEventListener("click",closeForum);
+
+
+/* ===================== الأصوات: تسجيل حتى 30 ثانية ===================== */
+let FM_AUD="",REC=null,REC_STREAM=null,REC_TM=null,REC_SEC=0,REC_CH=[];
+const REC_MAX=30,REC_BYTES=700*1024;
+function audClear(){recStop(true);FM_AUD="";const a=$("fAudEl");if(a){try{a.pause()}catch(e){}a.removeAttribute("src");$("fAud").classList.add("hidden")}recUi(false)}
+function recUi(on){$("fRec").textContent=on?"⏹️ إيقاف التسجيل":"🎤 تسجيل صوتي";$("fRec").classList.toggle("on",on);$("fRecT").classList.toggle("hidden",!on)}
+function recTick(){REC_SEC++;$("fRecT").textContent="🔴 "+REC_SEC+" / "+REC_MAX+" ث";if(REC_SEC>=REC_MAX)recStop(false)}
+function recRelease(){clearInterval(REC_TM);REC_TM=null;if(REC_STREAM){REC_STREAM.getTracks().forEach(t=>t.stop());REC_STREAM=null}}
+function recStop(discard){
+  const r=REC;REC=null;recRelease();
+  if(!r){recUi(false);return}
+  if(discard){r.onstop=null;try{if(r.state!=="inactive")r.stop()}catch(e){}REC_CH=[];recUi(false);return}
+  try{if(r.state!=="inactive")r.stop()}catch(e){}
+  recUi(false);
+}
+async function recStart(){
+  $("fErr").textContent="";
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){$("fErr").textContent="متصفحك لا يدعم التسجيل الصوتي، جرّب Chrome أو Safari حديثًا.";return}
+  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){$("fErr").textContent="اسمح للمتصفح باستخدام الميكروفون ثم أعد المحاولة.";return}
+  const mt=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus"].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||"";
+  let r;try{r=new MediaRecorder(st,Object.assign(mt?{mimeType:mt}:{},{audioBitsPerSecond:32000}))}catch(e){st.getTracks().forEach(t=>t.stop());$("fErr").textContent="تعذّر بدء التسجيل على هذا الجهاز.";return}
+  audClear();REC=r;REC_STREAM=st;REC_CH=[];REC_SEC=0;
+  r.ondataavailable=e=>{if(e.data&&e.data.size)REC_CH.push(e.data)};
+  r.onstop=()=>{recRelease();const ch=REC_CH;REC_CH=[];if(!ch.length)return;
+    const raw=(r.mimeType||mt||"audio/webm").split(";")[0].toLowerCase(),base=/^audio\/(webm|ogg|mp4|x-m4a|mpeg)$/.test(raw)?raw:"audio/webm";
+    const blob=new Blob(ch,{type:base});
+    if(blob.size>REC_BYTES){$("fErr").textContent="التسجيل كبير الحجم، سجّل رسالة أقصر.";return}
+    if(blob.size<400){$("fErr").textContent="التسجيل قصير جدًا، حاول مرة أخرى.";return}
+    const fr=new FileReader();fr.onload=()=>{const b64=String(fr.result).split(",")[1]||"";FM_AUD="data:"+base+";base64,"+b64;const a=$("fAudEl");a.src=URL.createObjectURL(blob);$("fAud").classList.remove("hidden")};fr.readAsDataURL(blob)};
+  r.start();recUi(true);$("fRecT").textContent="🔴 0 / "+REC_MAX+" ث";REC_TM=setInterval(recTick,1000);
+}
+$("fRec").onclick=()=>{if(REC)recStop(false);else recStart()};
+$("fAudX").onclick=audClear;
+/* بديل التشغيل إذا رفض المتصفح رابط Drive المباشر */
+$("fList").addEventListener("error",async e=>{
+  const a=e.target;if(!a||a.tagName!=="AUDIO"||a.dataset.fb)return;a.dataset.fb="1";
+  const r=await fmApi("forumAudio",Object.assign({postId:a.dataset.aid},forumAuth()));
+  if(r.ok&&r.data){a.src="data:"+(r.mime||"audio/webm")+";base64,"+r.data;try{a.load()}catch(_){}}
+},true);
+
+/* ===================== قائمة الإشراف (ضغط مطوّل) ===================== */
+let LP_T=null,LP_X=0,LP_Y=0,MOD=null;
+function modTarget(el){const c=el.closest&&el.closest(".fm-c[data-pk]");if(c)return{kind:"comment",id:c.dataset.cid,pid:c.dataset.pid};const p=el.closest&&el.closest(".fm-post[data-pk]");return p?{kind:"post",id:p.dataset.pid,pid:p.dataset.pid}:null}
+function modPinned(t){const p=FM_POSTS.find(x=>String(x.id)===String(t.pid));if(!p)return false;if(t.kind==="post")return Number(p.pin)>0;const c=(p.comments||[]).find(x=>String(x.id)===String(t.id));return !!c&&Number(c.pin)>0}
+function openMod(t){
+  if(!t||!isStaff()||MOD)return;MOD=t;t.pinned=modPinned(t);
+  $("mmTitle").textContent=t.kind==="post"?"إشراف على المنشور":"إشراف على التعليق";
+  $("mmPin").textContent=t.pinned?"📌 إلغاء التثبيت":"📌 تثبيت";
+  const d=$("mmDel");d.textContent="🗑️ حذف نهائي";delete d.dataset.arm;
+  $("modMenu").classList.remove("hidden");try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
+}
+function closeMod(){MOD=null;$("modMenu").classList.add("hidden")}
+$("fList").addEventListener("pointerdown",e=>{
+  if(!isStaff()||(e.pointerType==="mouse"&&e.button!==0))return;
+  if(e.target.closest("input,textarea,button,audio,a,img"))return;
+  const t=modTarget(e.target);if(!t)return;LP_X=e.clientX;LP_Y=e.clientY;clearTimeout(LP_T);LP_T=setTimeout(()=>openMod(t),600);
+});
+["pointerup","pointercancel","pointerleave"].forEach(ev=>$("fList").addEventListener(ev,()=>clearTimeout(LP_T)));
+$("fList").addEventListener("pointermove",e=>{if(LP_T&&(Math.abs(e.clientX-LP_X)>10||Math.abs(e.clientY-LP_Y)>10))clearTimeout(LP_T)});
+$("fList").addEventListener("contextmenu",e=>{if(!isStaff())return;const t=modTarget(e.target);if(!t||e.target.closest("input,textarea"))return;e.preventDefault();openMod(t)});
+$("mmCancel").onclick=closeMod;
+$("modMenu").addEventListener("click",e=>{if(e.target===$("modMenu"))closeMod()});
+$("mmPin").onclick=async()=>{
+  const t=MOD;if(!t)return;closeMod();
+  const r=await fmApi("forumPin",{adminPass:ADMIN_PASS,kind:t.kind,id:t.id,pin:!t.pinned});
+  if(r.ok)loadForum(true);else $("fStatus").textContent=fmMsg(r,"تعذّر تغيير التثبيت");
+};
+$("mmDel").onclick=()=>armed($("mmDel"),async()=>{
+  const t=MOD;if(!t)return;closeMod();
+  const r=t.kind==="post"?await fmApi("forumDelete",{adminPass:ADMIN_PASS,id:t.id}):await fmApi("forumCommentDelete",{adminPass:ADMIN_PASS,postId:t.pid,id:t.id});
+  if(r.ok)loadForum(true);else $("fStatus").textContent=fmMsg(r,"تعذّر الحذف");
+});
+
+/* ===================== جلسة المطور + النبض + التنبيه والصيانة ===================== */
+function devSession(pw){
+  const p=DEV_PROFILE||{};try{sessionStorage.setItem(DEV_KEY,pw)}catch(e){}
+  saveSession({name:"Ahmed Mohamed",phone:TEACHER_PHONE,parent:p.parent||"",mail:p.mail||"",grade:String(p.grade||"3"),code:p.code||"",avatar:p.avatar||"",dev:1});
+}
+let HB_T=null,CFG={maintenance:false,alert:null};
+const ALERT_K="lab_alert_seen";
+function cfgApply(){
+  const m=!!CFG.maintenance&&!!CUR&&!ADMIN_PASS;$("maintOv").classList.toggle("hidden",!m);
+  const al=CFG.alert,bar=$("alertBar");let seen="";try{seen=localStorage.getItem(ALERT_K)||""}catch(e){}
+  const show=!!al&&!!CUR&&(al.grade==="all"||String(al.grade)===String(CUR.grade))&&String(al.id)!==seen;
+  if(show)$("alertTxt").textContent="📢 "+al.text;bar.classList.toggle("hidden",!show);
+  const mc=$("dvMaint");if(mc)mc.checked=!!CFG.maintenance;
+}
+$("alertX").onclick=()=>{try{if(CFG.alert)localStorage.setItem(ALERT_K,String(CFG.alert.id))}catch(e){}$("alertBar").classList.add("hidden")};
+async function hbTick(){if(!CUR||!STUDENTS_API_URL)return;const r=await api("hb",{code:CUR.code});if(r&&r.ok&&r.cfg){CFG=r.cfg;cfgApply()}}
+function hbStart(){hbStop();hbTick();HB_T=setInterval(()=>{if(!document.hidden)hbTick()},45000)}
+function hbStop(){clearInterval(HB_T);HB_T=null;CFG={maintenance:false,alert:null};$("maintOv").classList.add("hidden");$("alertBar").classList.add("hidden")}
+$("logoutBtn").addEventListener("click",()=>{hbStop();clearInterval(DV_T);DV_T=null;PREVIEW=false;$("prevBar").classList.add("hidden");ADMIN_PASS="";ROLE="dev";DEV_PROFILE=null;try{sessionStorage.removeItem(DEV_KEY)}catch(e){}});
+
+/* ===================== لوحة المطور (داخل «حسابي») ===================== */
+let DV_T=null;
+const dvOn=()=>!!(CUR&&CUR.dev&&ADMIN_PASS&&!PREVIEW);
+const dvNum=n=>(Number(n)||0).toLocaleString("ar-EG");
+function devPanelRender(){
+  const on=dvOn()&&CUR.phone===TEACHER_PHONE;$("devPanel").classList.toggle("hidden",!on);clearInterval(DV_T);DV_T=null;
+  if(!on)return;
+  document.querySelectorAll("#dvGrades [data-dg]").forEach(b=>b.classList.toggle("on",b.dataset.dg===String(CUR.grade)));
+  $("dvMaint").checked=!!CFG.maintenance;dvRefresh();DV_T=setInterval(dvRefresh,20000);
+}
+async function dvRefresh(){
+  if($("accScreen").classList.contains("hidden")||!dvOn()){clearInterval(DV_T);DV_T=null;return}
+  const t0=Date.now(),p=await api("ping");
+  $("dvStat").textContent=p&&p.ok?"🟢 متصل · "+(Date.now()-t0)+"ms":"🔴 غير متصل";
+  const [s,o]=await Promise.all([api("stats",{adminPass:ADMIN_PASS}),api("online",{adminPass:ADMIN_PASS})]);
+  if(s&&s.ok){const st=s.students||{};
+    $("dvStats").innerHTML=`<div><b>${dvNum(st.total)}</b>الطلاب المفعّلون</div><div><b>${dvNum(s.forumPosts)}</b>المنشورات</div><div><b>${dvNum(s.violations)}</b>المخالفات</div>`;
+    $("dvStatsSub").textContent=`سمالوط ${dvNum(st.samalut)} · المنيا ${dvNum(st.minya)} · أونلاين ${dvNum(st.online)} · عدد المخالفين ${dvNum(s.violators)}`}
+  if(o&&o.ok){$("dvOnN").textContent=dvNum(o.count);
+    $("dvOnList").innerHTML=o.list.length?o.list.map(x=>`<div><span>${esc(x.name||"طالب")}</span><span class="dv-msg">${esc(gShort(x.grade)||"")} · ${esc(fmAgo(x.at))}</span></div>`).join(""):'<span class="dv-msg">لا أحد متصل حاليًا</span>'}
+}
+$("dvGrades").addEventListener("click",e=>{const b=e.target.closest("[data-dg]");if(!b||!CUR||!DATA[b.dataset.dg])return;
+  CUR=Object.assign({},CUR,{grade:b.dataset.dg});const s=store.get(K_SESS);if(s){s.grade=b.dataset.dg;store.set(K_SESS,s)}openClass(CUR)});
+$("dvPrev").onclick=()=>{PREVIEW=true;$("prevBar").classList.remove("hidden");document.body.style.paddingTop="44px";show("classScreen")};
+$("prevBack").onclick=()=>{PREVIEW=false;$("prevBar").classList.add("hidden");document.body.style.paddingTop="";openAcc()};
+$("dvAlSend").onclick=async()=>{const t=$("dvAlTxt").value.trim(),m=$("dvAlMsg");if(!t){m.textContent="اكتب نص التنبيه أولًا";return}
+  m.textContent="جارٍ الإرسال...";const r=await api("setAlert",{adminPass:ADMIN_PASS,text:t,grade:$("dvAlGr").value});
+  if(r.ok){m.textContent="✅ أُرسل التنبيه، يصل للطلاب خلال دقيقة تقريبًا";$("dvAlTxt").value="";CFG.alert=r.alert;try{localStorage.setItem(ALERT_K,String(r.alert.id))}catch(e){}}else m.textContent="تعذّر الإرسال ("+(r.error||"")+")"};
+$("dvAlClr").onclick=async()=>{const m=$("dvAlMsg");const r=await api("clearAlert",{adminPass:ADMIN_PASS});if(r.ok){CFG.alert=null;m.textContent="✅ تم مسح التنبيه"}else m.textContent="تعذّر المسح ("+(r.error||"")+")"};
+$("dvMaint").onchange=async()=>{const c=$("dvMaint"),on=c.checked,m=$("dvMsg");const r=await api("setMaintenance",{adminPass:ADMIN_PASS,on});
+  if(r.ok){CFG.maintenance=!!r.maintenance;m.textContent=r.maintenance?"🛠️ وضع الصيانة مفعّل — الطلاب ممنوعون من المشاهدة والمنتدى":"✅ تم إيقاف وضع الصيانة"}else{c.checked=!on;m.textContent="تعذّر التغيير ("+(r.error||"")+")"}};
+$("dvAdmin").onclick=()=>openAdmin();
+$("dvReset").onclick=()=>armed($("dvReset"),async()=>{const m=$("dvMsg");m.textContent="جارٍ التصفير...";const r=await api("forumReset",{adminPass:ADMIN_PASS});
+  m.textContent=r.ok?`✅ تم تصفير المنتدى: ${dvNum(r.posts)} منشور و${dvNum(r.comments)} تعليق و${dvNum(r.files)} ملف صوتي`:"تعذّر التصفير ("+(r.error||"")+")"});
 
 route();
 loadSheet();
