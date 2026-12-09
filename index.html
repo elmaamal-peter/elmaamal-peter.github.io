@@ -612,7 +612,7 @@ body.guarded iframe{visibility:hidden}
   <div class="pgbox"><b id="pgTxt"></b><div class="pg-bar" id="pgBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="pgFill"></div></div></div>
   <p class="note hidden" id="saveWarn" style="color:var(--err)">تنبيه: متصفحك لا يسمح بحفظ الدخول (ربما وضع التصفح الخفي)، وقد تحتاج لإدخال كود التفعيل في كل زيارة.</p>
   <div id="honorSec2" class="hidden"><h3 class="sec-t" style="text-align:right;margin:6px 0 4px">🏆 لوحة الشرف</h3><div class="honor" id="honorList2"></div></div>
-  <div id="exSec" class="hidden"><h3 class="sec-t" style="text-align:right;margin:6px 0 4px">📝 الامتحانات</h3><div id="exList"></div></div>
+  <div id="exSec" class="hidden"><h3 class="sec-t" style="text-align:right;margin:6px 0 4px">📝 الامتحانات الشاملة</h3><div id="exList"></div></div>
   <div class="grid" id="units"></div>
   <button class="fab" id="chatFab" type="button">اسأل المستر 💬</button>
 </section>
@@ -727,6 +727,8 @@ body.guarded iframe{visibility:hidden}
             <div style="flex:1;min-width:100px"><label for="exMin">المدة (دقيقة)</label><input id="exMin" inputmode="numeric" placeholder="20"></div>
             <div style="flex:1;min-width:100px"><label for="exPass">درجة النجاح</label><input id="exPass" inputmode="numeric" placeholder="8"></div>
           </div>
+          <label for="exLesson">📌 المحاضرة التي يظهر بداخلها الامتحان</label><select id="exLesson"><option value="">امتحان شامل عام خارج المحاضرات</option></select>
+          <p class="note" style="text-align:right;margin:2px 0 8px">يظهر الامتحان داخل بطاقة المحاضرة المختارة تحت الفيديو والمذكرة. اختر «امتحان شامل» ليظهر في قسم «الامتحانات الشاملة».</p>
           <label class="chk"><input type="checkbox" id="exRetake"> السماح بإعادة الامتحان للراسبين فقط</label>
           <div class="row" style="align-items:flex-end"><div style="flex:1;min-width:120px"><label for="exCnt">عدد الأسئلة</label><input id="exCnt" inputmode="numeric" value="15"></div><button class="btn blue" id="exGen" type="button">ضبط العدد</button></div>
           <p class="note" style="text-align:right">لكل سؤال: ارفع صورته من جهازك (تُضغط تلقائيًا)، عدّل الاختيارات الأربعة إن لزم (الافتراضي أ/ب/ج/د)، وحدّد الإجابة الصحيحة. درجة النجاح تُحسب من عدد الأسئلة (كل سؤال بدرجة).</p>
@@ -1625,6 +1627,14 @@ var EXAMS=null,EXERR=false,EXFOR="",EXR=null,EXADM=[],EXED=null;
 const EX_GL={1:"1 ثانوي",2:"2 ثانوي",3:"3 ثانوي",4:"2 بكالوريا"},EX_L=["أ","ب","ج","د"];
 const exById=id=>(EXAMS||[]).find(x=>x.id===id);
 const exImg=id=>"https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w1600";
+/* ---- ربط الامتحان بمحاضرة: المفتاح = معرّف الحصة إن وُجد، وإلا (الباب|العنوان) ---- */
+const exLKey=(u,l)=>l.id?"id:"+l.id:"t:"+u.t+"|"+l.t;
+function exFindLesson(g,key){const D=DATA[g];if(!D||!key)return null;for(let i=0;i<D.units.length;i++){const u=D.units[i];for(let j=0;j<u.lessons.length;j++)if(exLKey(u,u.lessons[j])===key)return{u:u,l:u.lessons[j],i:i,j:j}}return null}
+function exLessonOpts(g,sel){let h='<option value="">امتحان شامل عام خارج المحاضرات</option>',found=!sel;const D=DATA[g];
+  if(D)D.units.forEach(u=>{if(!u.lessons.length)return;h+='<optgroup label="'+esc(u.t)+'">'+u.lessons.map(l=>{const k=exLKey(u,l);if(k===sel)found=true;return '<option value="'+esc(k)+'"'+(k===sel?" selected":"")+'>'+esc(l.t)+'</option>'}).join("")+'</optgroup>'});
+  if(!found)h+='<option value="'+esc(sel)+'" selected>محاضرة غير موجودة حاليًا</option>';return h}
+function exLessonFill(sel){const s=$("exLesson");if(!s)return;s.innerHTML=exLessonOpts($("exGrade").value,sel===undefined?s.value:sel)}
+function exLessonLabel(x){if(!x.lesson)return"🌐 امتحان شامل";const f=exFindLesson(x.grade,x.lesson);return f?"📌 "+esc(f.l.t):"📌 محاضرة محذوفة (يظهر ضمن الشاملة)"}
 function exSync(){const c=CUR?CUR.code:"";if(c!==EXFOR){EXFOR=c;EXAMS=null;EXERR=false}}
 
 /* ---- تعديلات «الامتحان المطلوب» تُحفظ مؤقتًا (30 دقيقة) فوق نسخة الجدول المنشورة حتى تتحدّث ---- */
@@ -1644,7 +1654,18 @@ function lActs(l,i,j){
   const tag=!l.req?"":CUR.dev?'<div class="passb">🔓 مفتوحة للمطور — مرتبطة بامتحان</div>':x?`<div class="passb">✅ اجتزت امتحان (${sEsc(x.title)})</div>`:"";
   const lk2=(h,t)=>okL(h)?`<a class="btn ghost" href="${sEsc(h)}" target="_blank" rel="noopener">${t}</a>`:`<button class="btn ghost" type="button" disabled>${t}</button>`;
   return tag+(l.video?`<button class="btn blue" type="button" data-v="${i}-${j}">▶ مشاهدة فيديو الحصة</button>`:`<button class="btn blue" type="button" disabled>▶ الفيديو قريبًا</button>`)
-    +(okL(l.pdf)?`<button class="btn ghost" type="button" data-p="${i}-${j}">📄 فتح المذكرة PDF</button>`:`<button class="btn ghost" type="button" disabled>📄 فتح المذكرة PDF</button>`)+lk2(l.quiz,"✎ حل اختبار الحصة")}
+    +(okL(l.pdf)?`<button class="btn ghost" type="button" data-p="${i}-${j}">📄 فتح المذكرة PDF</button>`:`<button class="btn ghost" type="button" disabled>📄 فتح المذكرة PDF</button>`)+lk2(l.quiz,"✎ حل اختبار الحصة")+exLessonCard(l,i)}
+function exLessonCard(l,i){
+  if(!EXAMS||!CUR||!DATA[CUR.grade])return"";
+  const u=DATA[CUR.grade].units[i];if(!u)return"";
+  const x=EXAMS.find(v=>v.lesson&&v.lesson===exLKey(u,l));if(!x)return"";
+  const nxt=[];DATA[CUR.grade].units.forEach(uu=>uu.lessons.forEach(ll=>{if(ll.req===x.id)nxt.push(ll.t)}));
+  const meta=`<small>${x.max} سؤال · ${x.minutes} دقيقة · النجاح من ${x.pass} / ${x.max}</small>`;
+  const st=x.passed?`<div class="passb">✅ اجتزت الامتحان (${x.best!=null?x.best:x.pass}/${x.max})</div>${nxt.length?`<small>🔓 فُتحت لك المحاضرة التالية: ${sEsc(nxt.join(" - "))}</small>`:""}`
+    :x.tries?`<span class="exst bad">❌ لم تجتز — درجتك ${x.best}/${x.max}</span>`:x.inProgress?'<span class="exst">⏳ محاولة جارية</span>':"";
+  const btn=x.canTake?`<button class="btn" type="button" data-ex="${sEsc(x.id)}">${x.inProgress?"متابعة الامتحان ⏳":x.tries?"🔁 إعادة المحاولة":"📝 امتحان المحاضرة — ابدأ الامتحان الآن"}</button>`
+    :`<button class="btn ghost" type="button" disabled>${x.passed?"تم اجتياز الامتحان":"أُغلق — تواصل مع المعلم"}</button>`;
+  return `<div class="exc"><div class="exc-i"><b>📝 امتحان المحاضرة — ${sEsc(x.title)}</b>${meta}${st}</div>${btn}</div>`}
 function exRefreshLocks(){if(!CUR||!DATA[CUR.grade])return;document.querySelectorAll("[data-la]").forEach(el=>{const [i,j]=el.dataset.la.split("-").map(Number),u=DATA[CUR.grade].units[i],l=u&&u.lessons[j];if(l)el.innerHTML=lActs(l,i,j)})}
 async function exLoad(){
   if(!CUR||!STUDENTS_API_URL)return;
@@ -1652,9 +1673,10 @@ async function exLoad(){
   if(r&&r.ok){EXAMS=Array.isArray(r.exams)?r.exams:[];EXERR=false}else EXERR=true;
   exRender();exRefreshLocks()}
 function exRender(){
-  const s=$("exSec");if(!EXAMS||!EXAMS.length){s.classList.add("hidden");return}
+  const s=$("exSec"),GEN=(EXAMS||[]).filter(x=>!x.lesson||!exFindLesson(x.grade,x.lesson));
+  if(!GEN.length){s.classList.add("hidden");$("exList").innerHTML="";return}
   s.classList.remove("hidden");
-  $("exList").innerHTML=EXAMS.map(x=>{
+  $("exList").innerHTML=GEN.map(x=>{
     const st=x.passed?`<span class="exst ok">✅ ناجح${x.best!=null?` — أفضل درجة ${x.best}/${x.max}`:""}</span>`:x.tries?`<span class="exst bad">❌ لم تجتز — درجتك ${x.best}/${x.max}</span>`:x.inProgress?'<span class="exst">⏳ محاولة جارية</span>':'<span class="exst">لم تدخل بعد</span>';
     const btn=x.canTake?`<button class="btn" type="button" data-ex="${sEsc(x.id)}">${x.inProgress?"متابعة الامتحان ⏳":x.tries?"🔁 إعادة المحاولة":"📝 ابدأ الامتحان"}</button>`:`<button class="btn ghost" type="button" disabled>${x.passed?"تم اجتياز الامتحان":"أُغلق — تواصل مع المعلم"}</button>`;
     return `<div class="exc"><div class="exc-i"><b>${esc(x.title)}</b><small>${CUR&&CUR.dev?esc(EX_GL[x.grade]||"")+" · ":""}${x.max} سؤال · ${x.minutes} دقيقة · النجاح من ${x.pass} / ${x.max}</small>${st}</div>${btn}</div>`}).join("")}
@@ -1742,11 +1764,11 @@ function nlReqOpts(g,sel,keep){
   if(keep&&sel&&!L.some(x=>x.id===sel))h+=`<option value="${esc(sel)}" selected>امتحان آخر (${esc(sel)})</option>`;return h}
 function nlReqFill(){const s=$("nlReq");if(!s)return;const v=s.value;s.innerHTML=nlReqOpts($("nlGrade").value,v,false)}
 async function exAdminLoad(){const r=await api("examAdminList",{adminPass:ADMIN_PASS});if(r&&r.ok)EXADM=Array.isArray(r.exams)?r.exams:[];return r}
-function exAdminInit(){if(!EXED)exFormReset();exAdminLoad().then(()=>{exAdminList();nlReqFill()})}
+function exAdminInit(){if(!EXED)exFormReset();exAdminLoad().then(()=>{exAdminList();nlReqFill();exLessonFill()})}
 const exQBlank=()=>({img:"",data:"",o:EX_L.slice(),a:-1});
 function exFormReset(){
   EXED={id:"",qs:Array.from({length:15},exQBlank)};
-  ["exTitle","exMin","exPass"].forEach(i=>$(i).value="");$("exRetake").checked=false;$("exGrade").value="1";
+  ["exTitle","exMin","exPass"].forEach(i=>$(i).value="");$("exRetake").checked=false;$("exGrade").value="1";exLessonFill("");
   $("exFormT").textContent="➕ إنشاء امتحان جديد";$("exCancelEdit").classList.add("hidden");$("exErr").textContent="";exQsRender()}
 function exQsRender(){
   $("exQs").innerHTML=EXED.qs.map((q,n)=>{const src=q.data||(q.img?exImg(q.img):"");
@@ -1797,19 +1819,20 @@ $("exSave").onclick=async()=>{
       if(!u||!u.ok)return void(er.textContent=`السؤال ${i+1}: `+exErrTxt(u&&u.error));
       q.img=u.img;q.data=""}
     $("exBusyTxt").textContent="جارٍ حفظ الامتحان...";
-    const r=await api("examSave",{adminPass:ADMIN_PASS,exam:{id:EXED.id,title,grade:$("exGrade").value,minutes,pass,retake:$("exRetake").checked,questions:EXED.qs.map(q=>({img:q.img,o:q.o})),answers:EXED.qs.map(q=>q.a)}});
+    const r=await api("examSave",{adminPass:ADMIN_PASS,exam:{id:EXED.id,title,grade:$("exGrade").value,minutes,pass,retake:$("exRetake").checked,lesson:$("exLesson").value,questions:EXED.qs.map(q=>({img:q.img,o:q.o})),answers:EXED.qs.map(q=>q.a)}});
     if(!r||!r.ok)return void(er.textContent=exErrTxt(r&&r.error));
-    exFormReset();ms.style.color="#22c55e";ms.textContent="✓ تم حفظ الامتحان ونشره للطلاب. اربطه بحصة من تبويب «إدارة الحصص والمحتوى».";
+    const lsnOk=!!r.lesson;exFormReset();ms.style.color="#22c55e";ms.textContent=lsnOk?"✓ تم حفظ الامتحان — سيظهر داخل بطاقة المحاضرة المختارة. لفتح محاضرة تالية بعد النجاح اربطها به من «إدارة الحصص والمحتوى».":"✓ تم حفظ الامتحان ونشره في «الامتحانات الشاملة». لقفل حصة به اربطها من تبويب «إدارة الحصص والمحتوى».";
     await exAdminLoad();exAdminList();nlReqFill();
   }finally{exBusySet(false)}};
 function exAdminList(){
-  $("exAdList").innerHTML=EXADM.map(x=>`<div class="nl-row"><div class="nl-info"><b>${esc(x.title)}</b><small>${esc(EX_GL[x.grade]||"")} · ${x.max} سؤال · ${x.minutes} دقيقة · النجاح ${x.pass}/${x.max}${x.retake?" · 🔁 إعادة للراسبين مسموحة":""}</small></div><div class="exact"><button class="btn ghost" type="button" data-exedit="${esc(x.id)}">✏️ تعديل</button><button class="btn ghost" type="button" data-exre="${esc(x.id)}">${x.retake?"🚫 منع الإعادة":"🔁 السماح بالإعادة"}</button><button class="btn ghost" type="button" data-exdel="${esc(x.id)}">🗑️ حذف</button></div></div>`).join("")||'<p class="note">لا توجد امتحانات بعد.</p>'}
+  $("exAdList").innerHTML=EXADM.map(x=>`<div class="nl-row"><div class="nl-info"><b>${esc(x.title)}</b><small>${esc(EX_GL[x.grade]||"")} · ${x.max} سؤال · ${x.minutes} دقيقة · النجاح ${x.pass}/${x.max}${x.retake?" · 🔁 إعادة للراسبين مسموحة":""} · ${exLessonLabel(x)}</small></div><div class="exact"><button class="btn ghost" type="button" data-exedit="${esc(x.id)}">✏️ تعديل</button><button class="btn ghost" type="button" data-exre="${esc(x.id)}">${x.retake?"🚫 منع الإعادة":"🔁 السماح بالإعادة"}</button><button class="btn ghost" type="button" data-exdel="${esc(x.id)}">🗑️ حذف</button></div></div>`).join("")||'<p class="note">لا توجد امتحانات بعد.</p>'}
+$("exGrade").addEventListener("change",()=>exLessonFill(""));
 $("exAdList").addEventListener("click",async e=>{
   const ed=e.target.closest("[data-exedit]"),re=e.target.closest("[data-exre]"),dl=e.target.closest("[data-exdel]"),ms=$("exMsg");
   if(ed){ed.disabled=true;const r=await api("examAdminGet",{adminPass:ADMIN_PASS,id:ed.dataset.exedit});ed.disabled=false;
     if(!r||!r.ok){$("exErr").textContent=exErrTxt(r&&r.error);return}
     const x=r.exam;EXED={id:x.id,qs:x.questions.map((q,i)=>({img:q.i,data:"",o:q.o.slice(),a:Number(x.answers[i])}))};
-    $("exTitle").value=x.title;$("exGrade").value=x.grade;$("exMin").value=x.minutes;$("exPass").value=x.pass;$("exRetake").checked=!!x.retake;
+    $("exTitle").value=x.title;$("exGrade").value=x.grade;exLessonFill(x.lesson||"");$("exMin").value=x.minutes;$("exPass").value=x.pass;$("exRetake").checked=!!x.retake;
     $("exFormT").textContent="✏️ تعديل الامتحان";$("exCancelEdit").classList.remove("hidden");$("exErr").textContent="";exQsRender();$("exTitle").scrollIntoView({behavior:"smooth",block:"center"});return}
   if(re){const x=EXADM.find(v=>v.id===re.dataset.exre);if(!x)return;re.disabled=true;const r=await api("examSetRetake",{adminPass:ADMIN_PASS,id:x.id,on:!x.retake});
     if(r&&r.ok){x.retake=!!r.retake;exAdminList()}else{re.disabled=false;ms.style.color="var(--err)";ms.textContent=exErrTxt(r&&r.error)}return}
