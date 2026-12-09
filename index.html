@@ -2224,5 +2224,134 @@ loadSheet();
 })();
 </script>
 <!-- نهاية إخفاء زر إرفاق صورة في المنتدى -->
+<!-- بداية نظام الحماية الشامل + ملء الشاشة التلقائي عند الحصص -->
+<style>
+@keyframes pulseWarn {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+@keyframes shakeAlert {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+.lab-anim-shake { animation: shakeAlert 0.55s ease-in-out; }
+.lab-anim-pulse { animation: pulseWarn 1.2s infinite ease-in-out; }
+</style>
+
+<script>
+(function() {
+  var DEV_PHONE = '01009069893';
+  var volKeys = ['AudioVolumeDown', 'AudioVolumeUp', 'VolumeDown', 'VolumeUp', 'PrintScreen'];
+  var lastWarn = 0;
+  var lessonActive = false;
+
+  function isDeveloper() {
+    try {
+      var raw = localStorage.getItem('lab_user') || localStorage.getItem('user') || document.body.textContent || '';
+      return raw.indexOf(DEV_PHONE) > -1 && !!sessionStorage.getItem('lab_admin_pass');
+    } catch (e) { return false; }
+  }
+
+  function enterFullScreenSafe() {
+    if (isDeveloper()) return;
+    var el = document.documentElement;
+    try {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (el.requestFullscreen) el.requestFullscreen().catch(function() {});
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      }
+    } catch (e) {}
+  }
+
+  function showShieldOverlay(mode) {
+    if (isDeveloper()) return;
+    var existing = document.getElementById('labSecurityShield');
+    if (existing) existing.remove();
+
+    var isCapture = (mode === 'capture');
+    var shield = document.createElement('div');
+    shield.id = 'labSecurityShield';
+    shield.style.cssText = 'position:fixed;inset:0;background:rgba(9,13,26,0.98);z-index:99999999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:inherit;backdrop-filter:blur(10px);';
+
+    if (isCapture) {
+      shield.innerHTML =
+        '<div style="position:fixed;top:18px;left:18px;display:flex;align-items:center;gap:10px;z-index:100000000;direction:ltr;">' +
+          '<button type="button" onclick="document.getElementById(\'labSecurityShield\').remove()" title="إغلاق" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:rgba(239,68,68,0.25);color:#fff;font-size:18px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>' +
+          '<span class="lab-anim-pulse" style="padding:6px 14px;border-radius:999px;background:#ef4444;color:#fff;font-weight:900;font-size:13px;box-shadow:0 4px 14px rgba(239,68,68,0.45);">هتتحظر لو اتكررت</span>' +
+        '</div>' +
+        '<div class="lab-anim-shake" style="max-width:430px;padding:28px 22px;border-radius:20px;background:rgba(239,68,68,0.12);border:2px solid #ef4444;box-shadow:0 0 40px rgba(239,68,68,0.35);">' +
+          '<div style="font-size:56px;margin-bottom:10px;">🚫⚠️</div>' +
+          '<h2 style="font-size:26px;font-weight:900;color:#fff;margin:0 0 12px;">ممنوع التصوير يا عم!</h2>' +
+          '<div class="lab-anim-pulse" style="display:inline-block;padding:8px 16px;border-radius:10px;background:#ef4444;color:#fff;font-weight:bold;font-size:15px;margin-bottom:14px;">' +
+            'لو اتكرر حسابك هيتحظر فورًا 🔒' +
+          '</div>' +
+          '<p style="font-size:13.5px;color:#fca5a5;line-height:1.7;margin:0;">' +
+            'تم تسجيل محاولة التصوير في سجل المخالفات، وتصوير المحتوى يعرضك للإيقاف والغرامة 2000 جنيه.' +
+          '</p>' +
+        '</div>';
+    } else {
+      shield.innerHTML =
+        '<div style="position:fixed;top:18px;left:18px;z-index:100000000;">' +
+          '<button type="button" onclick="document.getElementById(\'labSecurityShield\').remove()" title="إغلاق" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:rgba(56,189,248,0.2);color:#fff;font-size:18px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>' +
+        '</div>' +
+        '<div class="lab-anim-shake" style="max-width:420px;padding:28px 22px;border-radius:20px;background:rgba(56,189,248,0.1);border:2px solid #38bdf8;box-shadow:0 0 36px rgba(56,189,248,0.25);">' +
+          '<div style="font-size:54px;margin-bottom:12px;">🔒🛡️</div>' +
+          '<h2 style="font-size:24px;font-weight:900;color:#fff;margin:0 0 10px;">تأكد من أن البرنامج مغلق 🔒</h2>' +
+          '<p style="font-size:14px;color:#cbd5e1;line-height:1.7;margin:0;">' +
+            'تم رصد خروجك من نافذة المنصة أو سحب الستارة العلوية. أغلق أي برنامج خارجي أولًا ثم اضغط على علامة ✕ بالأعلى للمتابعة.' +
+          '</p>' +
+        '</div>';
+    }
+
+    document.body.appendChild(shield);
+
+    if (isCapture) {
+      try {
+        if (typeof reportViolation === 'function') reportViolation('ممنوع التصوير يا عم (زر الصوت/التصوير)');
+        else if (typeof logViolation_ === 'function') logViolation_('ممنوع التصوير يا عم (زر الصوت/التصوير)');
+      } catch (e) {}
+    }
+  }
+
+  // 1. تفعيل ملء الشاشة تلقائيًا عند فتح أي فيديو أو مذكرة
+  document.addEventListener('click', function(e) {
+    var target = e.target.closest('button, a');
+    if (!target) return;
+    var txt = (target.textContent || '').trim();
+    if (txt.indexOf('شاهد') > -1 || txt.indexOf('فيديو') > -1 || txt.indexOf('المذكرة') > -1 || txt.indexOf('المحاضرة') > -1) {
+      lessonActive = true;
+      enterFullScreenSafe();
+    }
+  }, true);
+
+  // 2. رصد أزرار رفع وخفض الصوت وزر التصوير
+  document.addEventListener('keydown', function(e) {
+    var k = e.key || '';
+    if (volKeys.indexOf(k) > -1 || e.keyCode === 44 || e.keyCode === 174 || e.keyCode === 175 || e.keyCode === 182 || e.keyCode === 183) {
+      var now = Date.now();
+      if (now - lastWarn > 2000) {
+        lastWarn = now;
+        showShieldOverlay('capture');
+      }
+    }
+  }, true);
+
+  // 3. رصد سحب الستارة أو الخروج من التطبيق أو الخروج من ملء الشاشة أثناء الحصة
+  document.addEventListener('visibilitychange', function() {
+    if (document.hidden) showShieldOverlay('leave');
+  });
+  window.addEventListener('blur', function() {
+    showShieldOverlay('leave');
+  });
+  document.addEventListener('fullscreenchange', function() {
+    if (lessonActive && !document.fullscreenElement) {
+      lessonActive = false;
+      showShieldOverlay('leave');
+    }
+  });
+})();
+</script>
+<!-- نهاية نظام الحماية الشامل + ملء الشاشة التلقائي -->
 </body>
 </html>
