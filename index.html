@@ -484,6 +484,275 @@ body.guarded iframe{visibility:hidden}
 @media(max-width:520px){.dv-grid{grid-template-columns:repeat(2,1fr)}}
 
 </style>
+<style id="labV2Css">
+/* ===== الواجب السريع + شوف أخطاءك + حماية الفيديو ===== */
+.hwq{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;background:rgba(var(--card-rgb),.5)}
+.hwq>b,.hwq .edh b{display:block;margin-bottom:6px}
+.hwo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hwo button{padding:12px 4px;border-radius:10px;border:2px solid var(--line);background:var(--inp);color:var(--txt);font:inherit;font-weight:900;font-size:1.05rem;cursor:pointer}
+.hwo button.on{border-color:var(--gold);background:rgba(var(--gold-rgb),.22);color:var(--gold)}
+.hwq input.hwe{margin-top:8px}
+.hwpg{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 2px}.hwpg i{display:block;height:100%;width:0;background:#22c55e;transition:width .25s}
+.mk-sum{padding:10px 12px;border-radius:12px;background:rgba(239,68,68,.12);border:1px solid #ef4444;color:#ef4444;font-weight:800;text-align:center;margin:8px 0}
+.mk-sum.all{background:rgba(34,197,94,.14);border-color:#22c55e;color:#22c55e}
+.mk-opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.mk-o{padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--inp);font-weight:800}
+.mk-o.good{border-color:#22c55e;background:rgba(34,197,94,.16);color:#22c55e}
+.mk-o.bad{border-color:#ef4444;background:rgba(239,68,68,.16);color:#ef4444}
+.exrv.mk-ok{border-right:3px solid #22c55e}.exrv.mk-bad{border-right:3px solid #ef4444}
+.mkonly .mk-ok{display:none}
+.expend{padding:14px;border-radius:12px;background:rgba(250,204,21,.18);border:2px solid #facc15;color:#b45309;font-weight:900;line-height:1.8;text-align:center;margin:8px 0}
+.expend small{display:block;font-weight:700;font-size:.82rem;margin-top:6px}
+.player.isfs .fsx{display:inline-flex;top:10px;left:10px;padding:9px 16px;font-size:1.05rem;border-radius:12px;background:rgba(220,38,38,.92);border:1px solid #fff;color:#fff}
+@keyframes pulseWarn{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes shakeAlert{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.lab-anim-shake{animation:shakeAlert .55s ease-in-out}.lab-anim-pulse{animation:pulseWarn 1.2s infinite ease-in-out}
+</style>
+<style id="labV3Css">
+/* =====================================================================
+   الهوية البصرية الجديدة V3 — طبقة تنسيق فقط (لا تغيّر أي دالة أو زر)
+   الوضع الليلي: كحلي + إضاءات بنفسجية/زرقاء + زجاج  |  الوضع النهاري: أبيض + تموجات بنفسجية
+   ===================================================================== */
+:root{--lab-ease:cubic-bezier(.22,.8,.26,1)}
+/* ---------- المتغيرات: الوضع الليلي ---------- */
+:root,:root[data-theme=dark]{
+  --bg:#07061c;--card:#15133f;--card-rgb:21,19,63;--inp:#0f0d30;--line:rgba(150,130,255,.2);
+  --txt:#F4F2FF;--mut:#a9a6d6;--gold:#A78BFA;--blue:#8EA2FF;--btn:#5B4BF0;--btn2:#4338CA;
+  --gold-rgb:167,139,250;--blue-rgb:142,162,255;--err:#ff7b8a;
+  --lab-glass:rgba(255,255,255,.05);--lab-glass-b:rgba(167,139,250,.28);--lab-shadow:0 10px 36px rgba(3,2,20,.55);
+}
+/* ---------- المتغيرات: الوضع النهاري ---------- */
+:root[data-theme=light]{
+  --bg:#FFFFFF;--card:#FFFFFF;--card-rgb:255,255,255;--inp:#FFFFFF;--line:rgba(109,76,220,.16);
+  --txt:#1e1b4b;--mut:#6b6a8f;--gold:#4F46E5;--blue:#7C3AED;--btn:#5B4BF0;--btn2:#4338CA;
+  --gold-rgb:79,70,229;--blue-rgb:124,58,237;--err:#dc2626;
+  --lab-glass:rgba(255,255,255,.82);--lab-glass-b:rgba(124,92,230,.16);--lab-shadow:0 12px 34px rgba(79,70,229,.13);
+}
+html{background:var(--bg);color-scheme:dark}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=dark] body{background:
+  radial-gradient(1000px 560px at 88% -8%,rgba(124,58,237,.42),transparent 62%),
+  radial-gradient(900px 600px at -6% 18%,rgba(37,99,235,.30),transparent 60%),
+  radial-gradient(900px 520px at 62% 112%,rgba(99,102,241,.32),transparent 62%),
+  linear-gradient(165deg,#06051a 0%,#0c0a2b 48%,#130f3e 100%);background-attachment:fixed}
+html[data-theme=light] body{background:
+  radial-gradient(800px 420px at 100% 0,rgba(167,139,250,.16),transparent 60%),
+  linear-gradient(180deg,#FFFFFF 0%,#FBFAFF 60%,#F4F0FF 100%);background-attachment:fixed}
+/* موجات الخلفية */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-repeat:no-repeat}
+html[data-theme=dark] body::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%232563EB' stop-opacity='.34'/%3E%3Cstop offset='.55' stop-color='%236D28D9' stop-opacity='.42'/%3E%3Cstop offset='1' stop-color='%237C3AED' stop-opacity='.28'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 200C240 110 430 280 720 205S1200 80 1440 170V320H0Z'/%3E%3Cpath fill='%234F46E5' fill-opacity='.2' d='M0 250C300 185 520 310 800 250S1260 170 1440 235V320H0Z'/%3E%3Cpath fill='none' stroke='%23A78BFA' stroke-opacity='.4' stroke-width='2' d='M0 160C260 70 470 240 760 170S1230 50 1440 130'/%3E%3Cpath fill='none' stroke='%2360A5FA' stroke-opacity='.3' stroke-width='1.5' d='M0 190C280 110 500 270 780 200S1250 90 1440 160'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 360' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='1' x2='0'%3E%3Cstop offset='0' stop-color='%237C3AED' stop-opacity='.45'/%3E%3Cstop offset='1' stop-color='%232563EB' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23b)' d='M800 0V250C700 300 600 170 480 150S250 90 180 0Z'/%3E%3Cpath fill='none' stroke='%23C4B5FD' stroke-opacity='.4' stroke-width='2' d='M800 210C700 260 590 140 470 118S260 70 210 0'/%3E%3Cpath fill='none' stroke='%2393C5FD' stroke-opacity='.3' stroke-width='1.5' d='M800 150C720 200 610 100 500 80S310 40 270 0'/%3E%3C/svg%3E");background-position:0 100%,100% 0;background-size:100% 46%,70% 40%;opacity:.95}
+html[data-theme=light] body::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23C4B5FD' stop-opacity='.6'/%3E%3Cstop offset='1' stop-color='%238B5CF6' stop-opacity='.38'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 190C240 100 430 270 720 200S1200 70 1440 160V320H0Z'/%3E%3Cpath fill='%23A78BFA' fill-opacity='.22' d='M0 245C300 175 520 305 800 245S1260 160 1440 225V320H0Z'/%3E%3Cpath fill='none' stroke='%238B5CF6' stroke-opacity='.3' stroke-width='2' d='M0 150C260 60 470 230 760 160S1230 40 1440 120'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 360' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='1' x2='0'%3E%3Cstop offset='0' stop-color='%23C4B5FD' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23C4B5FD' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23b)' d='M800 0V250C700 300 600 170 480 150S250 90 180 0Z'/%3E%3Cpath fill='none' stroke='%238B5CF6' stroke-opacity='.28' stroke-width='2' d='M800 210C700 260 590 140 470 118S260 70 210 0'/%3E%3Cpath fill='none' stroke='%23A78BFA' stroke-opacity='.25' stroke-width='1.5' d='M800 150C720 200 610 100 500 80S310 40 270 0'/%3E%3C/svg%3E");background-position:0 100%,100% 0;background-size:100% 44%,68% 38%}
+#bg{opacity:.45}
+html[data-theme=light] #bg{opacity:.22}
+::selection{background:rgba(124,92,230,.45);color:#fff}
+*{scrollbar-width:thin;scrollbar-color:rgba(139,120,255,.5) transparent}
+
+/* ---------- الشريط العلوي (زجاجي) ---------- */
+.pubnav,.stbar{background:var(--lab-glass)!important;border:1px solid var(--lab-glass-b)!important;border-radius:20px;box-shadow:var(--lab-shadow);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.nb-right .logo-btn svg,.stbar svg{filter:drop-shadow(0 0 10px rgba(var(--gold-rgb),.55))}
+.nb-links a{border-radius:12px;transition:background .25s var(--lab-ease),color .25s,transform .25s var(--lab-ease)}
+.nb-links a:hover{transform:translateY(-1px);background:rgba(var(--gold-rgb),.16)}
+.theme-toggle,.ibtn{background:var(--lab-glass);border:1px solid var(--lab-glass-b);box-shadow:0 4px 16px rgba(var(--gold-rgb),.18);transition:transform .35s var(--lab-ease),box-shadow .25s}
+.theme-toggle:hover{transform:rotate(18deg) scale(1.08);box-shadow:0 0 18px rgba(var(--gold-rgb),.45)}
+.ibtn:hover{transform:translateY(-2px);box-shadow:0 0 18px rgba(var(--gold-rgb),.4)}
+.bdd{background:rgba(var(--card-rgb),.96);border-color:var(--lab-glass-b);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+
+/* ---------- الأزرار ---------- */
+.btn{background:linear-gradient(135deg,#7366FF 0%,#5B4BF0 55%,#4338CA 100%);box-shadow:0 6px 18px rgba(79,70,229,.38),inset 0 1px 0 rgba(255,255,255,.22);overflow:hidden;transition:transform .25s var(--lab-ease),box-shadow .25s,filter .25s}
+.btn:not(.fsx){position:relative}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);opacity:0;pointer-events:none}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(79,70,229,.5),inset 0 1px 0 rgba(255,255,255,.28);filter:brightness(1.06)}
+.btn:hover::after{opacity:1;left:130%;transition:left .7s var(--lab-ease),opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--lab-glass);border:1px solid var(--lab-glass-b);color:var(--gold);box-shadow:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn.ghost:hover{background:rgba(var(--gold-rgb),.16);box-shadow:0 0 18px rgba(var(--gold-rgb),.3)}
+.btn.blue{background:linear-gradient(135deg,#3B82F6,#4F46E5)}
+.btn.green{background:linear-gradient(135deg,#34d399,#22c55e);color:#05220f;box-shadow:0 6px 18px rgba(34,197,94,.32)}
+.btn.royal{background:linear-gradient(135deg,#8B5CF6,#5B4BF0)}
+.btn.exgo{background:linear-gradient(135deg,#f59e0b,#facc15)}
+.btn.exwa{background:#25d366}
+/* نبض خفيف لأزرار الدخول */
+@keyframes labPulse{0%,100%{box-shadow:0 6px 18px rgba(79,70,229,.38),0 0 0 0 rgba(139,92,246,.5)}60%{box-shadow:0 6px 18px rgba(79,70,229,.38),0 0 0 12px rgba(139,92,246,0)}}
+#enterBtn,#loginBtn,#navSignup,#toLogin,#tEnter{animation:labPulse 2.8s ease-out infinite}
+#navLogin{animation:labPulse 3.4s ease-out infinite}
+.fab{background:linear-gradient(135deg,#8B5CF6,#4F46E5);animation:labPulse 3s ease-out infinite;border:1px solid rgba(255,255,255,.25)}
+
+/* ---------- البطاقات الزجاجية ---------- */
+.card,.unit,.gc,.pgbox,.cont,.idcard,.exside,.exmain,.exq,.ed{background:rgba(var(--card-rgb),.6)!important;border:1px solid var(--lab-glass-b)!important;box-shadow:var(--lab-shadow)!important;-webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25)}
+html[data-theme=light] .card,html[data-theme=light] .unit,html[data-theme=light] .gc,html[data-theme=light] .pgbox,html[data-theme=light] .cont,html[data-theme=light] .idcard,html[data-theme=light] .exside,html[data-theme=light] .exmain,html[data-theme=light] .exq,html[data-theme=light] .ed{background:rgba(255,255,255,.88)!important}
+.card.fbox{background:#eef2f6!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.unit,.gc,.cont{transition:transform .3s var(--lab-ease),box-shadow .3s,border-color .3s}
+.unit:hover,.gc:hover{transform:translateY(-4px);border-color:rgba(var(--gold-rgb),.55)!important;box-shadow:0 16px 40px rgba(var(--gold-rgb),.22)!important}
+.unit{border-right:4px solid var(--blue)!important}
+.gc{border-top:3px solid var(--blue)!important}
+.top{background:var(--lab-glass)!important;border:1px solid var(--lab-glass-b)!important}
+h1,h2.sec-t,.sec-t{text-shadow:0 0 24px rgba(var(--gold-rgb),.35)}
+html[data-theme=light] h1,html[data-theme=light] .sec-t,html[data-theme=light] .quote,html[data-theme=light] .verse{text-shadow:none}
+.quote{color:var(--txt);text-shadow:none}
+html[data-theme=dark] .quote{text-shadow:0 0 28px rgba(139,92,246,.45)}
+html[data-theme=light] .quote{color:#2a1f8f}
+.quote.sm{background:rgba(var(--gold-rgb),.1);border:1px solid var(--lab-glass-b)}
+
+/* ---------- الصفحة الرئيسية ---------- */
+.eq{background:var(--lab-glass);border:1px solid var(--lab-glass-b);border-style:solid;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--lab-shadow)}
+.eq .fm{background:linear-gradient(135deg,#8B5CF6,#4F46E5);box-shadow:0 0 22px rgba(139,92,246,.55);animation:labPulse 3s ease-out infinite}
+.badges span{background:var(--lab-glass);border:1px solid var(--lab-glass-b);color:var(--txt);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .25s var(--lab-ease),background .25s,box-shadow .25s}
+.badges span:hover{transform:translateY(-3px);background:rgba(var(--gold-rgb),.18);box-shadow:0 8px 20px rgba(var(--gold-rgb),.25)}
+.hero-act{gap:12px}
+.hero-act .btn{border-radius:16px;padding:16px 14px;flex-direction:column;gap:4px;min-height:74px}
+.hero-act .btn.ghost{border-color:rgba(96,165,250,.45);color:var(--txt);background:rgba(59,130,246,.12)}
+#enterBtn{flex:1.4 1 190px}
+.hexwrap::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.5),rgba(59,130,246,.18) 55%,transparent 70%);filter:blur(22px);animation:labBreath 5.5s ease-in-out infinite}
+html[data-theme=light] .hexwrap::before{background:radial-gradient(circle,rgba(167,139,250,.5),transparent 68%)}
+@keyframes labBreath{50%{transform:scale(1.12);opacity:.7}}
+.hexframe{background:linear-gradient(135deg,#C4B5FD,#7C3AED 50%,#4F46E5)}
+.idcard{border-radius:18px}
+/* شريط المعادلات الكيميائية */
+.eqbar{background:linear-gradient(90deg,rgba(30,27,100,.92),rgba(76,45,170,.9),rgba(30,27,100,.92));border-top:1px solid rgba(167,139,250,.45);box-shadow:0 -8px 30px rgba(79,70,229,.35);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+html[data-theme=light] .eqbar{background:linear-gradient(90deg,#4F46E5,#7C3AED,#4F46E5)}
+.eqtrack{animation-duration:38s;will-change:transform}
+.eqtrack span{text-shadow:0 0 12px rgba(196,181,253,.7);letter-spacing:.3px}
+.eqbar:hover .eqtrack{animation-play-state:paused}
+
+/* ---------- واجهة الطالب ---------- */
+html[data-theme=dark] .welcome{background:linear-gradient(90deg,rgba(79,70,229,.35),rgba(37,99,235,.25));border:1px solid var(--lab-glass-b);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html[data-theme=light] .welcome{background:linear-gradient(90deg,#6D5BFF,#8B5CF6)}
+.welcome{border-radius:16px}
+.shero{border:1px solid var(--lab-glass-b);box-shadow:var(--lab-shadow)}
+html[data-theme=dark] .shero{background:linear-gradient(135deg,rgba(79,70,229,.38),rgba(124,58,237,.22) 55%,rgba(21,19,63,.7));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html[data-theme=light] .shero{background:linear-gradient(135deg,#FFFFFF,#EDE9FE 70%,#DDD6FE);color:#1e1b4b}
+html[data-theme=light] .hexs .benz{color:#6D28D9}
+.shero::before{background:rgba(167,139,250,.14)}
+.pg-bar,.ubar{background:rgba(var(--gold-rgb),.14)}
+#pgFill,.ufill{background:linear-gradient(90deg,#6366F1,#A78BFA,#60A5FA);box-shadow:0 0 12px rgba(139,92,246,.6)}
+.hn .hc{background:rgba(var(--gold-rgb),.14)}
+.av{background:linear-gradient(135deg,#8B5CF6,#4F46E5)}
+.av.big{box-shadow:0 0 0 4px rgba(var(--gold-rgb),.25),0 0 28px rgba(139,92,246,.55)}
+.uhead b,.les .lt{letter-spacing:0}
+.lockb{background:rgba(239,68,68,.1)}
+
+/* ---------- صفحة «حسابي» ---------- */
+#accScreen .card{max-width:560px!important;margin:10px auto;padding:26px;position:relative;overflow:hidden}
+#accScreen .card::before{content:"";position:absolute;inset:-40% -20% auto auto;width:70%;height:80%;background:radial-gradient(circle,rgba(139,92,246,.28),transparent 65%);pointer-events:none}
+.acc-h{flex-direction:column;text-align:center;gap:10px}
+.acc-h div div{direction:ltr}
+.acc-l div{background:rgba(var(--gold-rgb),.07);border:1px solid var(--lab-glass-b);border-radius:14px;margin-bottom:8px;padding:12px 14px}
+.acc-l div:nth-child(1) span::before{content:"🎓 "}.acc-l div:nth-child(2) span::before{content:"🪪 "}.acc-l div:nth-child(3) span::before{content:"👨‍👩‍👦 "}.acc-l div:nth-child(4) span::before{content:"✅ "}
+#logoutBtn{background:linear-gradient(135deg,#7C3AED,#4F46E5);flex:1.3}
+
+/* ---------- لوحة تحكم المدرس ---------- */
+#tModal{background:rgba(5,4,22,.8)}
+#tModal .adm{background:rgba(var(--card-rgb),.82)!important;overflow:auto}
+html[data-theme=light] #tModal{background:rgba(30,27,75,.45)}
+html[data-theme=light] #tModal .adm{background:rgba(255,255,255,.95)!important}
+.admbar{background:var(--card);border-bottom:1px solid var(--lab-glass-b)}
+.admbar h4{font-size:1.15rem;color:var(--txt)}
+.admbar h4::before{content:"🎓 "}
+#tModal .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin-bottom:14px}
+#tModal .tabs .btn{flex:none;min-width:0;min-height:96px;flex-direction:column;justify-content:center;gap:8px;padding:12px 6px 16px;border-radius:18px;font-size:.8rem;line-height:1.5;text-align:center;white-space:normal}
+#tModal .tabs .btn::before{font-size:1.75rem;line-height:1;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+#tModal .tabs .btn:not(.ghost){background:linear-gradient(145deg,#6D5BFF,#4338CA);color:#fff;border-color:transparent;box-shadow:0 10px 26px rgba(79,70,229,.55)}
+#tModal .tabs .btn.ghost{color:var(--txt)}
+#tModal .tabs .btn::after{content:"";position:absolute;left:50%;bottom:8px;width:34px;height:3px;border-radius:9px;background:var(--tc,#8B5CF6);opacity:1;top:auto;transform:translateX(-50%);transition:width .3s var(--lab-ease)}
+#tModal .tabs .btn:hover::after{width:52px;left:50%}
+#tbStu{--tc:#6366F1}#tbCnt{--tc:#06b6d4}#tbGr{--tc:#f59e0b}#tbMsg{--tc:#ec4899}#tbHon{--tc:#eab308}#tbVio{--tc:#ef4444}#tbEx{--tc:#14b8a6}#tbEs{--tc:#f43f5e}#tbHw{--tc:#22c55e}
+#tbStu::before{content:"📖"}#tbCnt::before{content:"🎬"}#tbGr::before{content:"📅"}#tbMsg::before{content:"👥"}#tbHon::before{content:"🏆"}
+/* بطاقات إحصائيات سجل الطلاب */
+.areabar{gap:12px;margin:12px 0}
+.areabar .abtn{border-radius:18px;padding:14px 8px;border:1px solid var(--lab-glass-b);background:var(--lab-glass);color:var(--txt);font-size:.95rem;position:relative;transition:transform .25s var(--lab-ease),box-shadow .25s}
+.areabar .abtn:hover{transform:translateY(-3px)}
+.areabar .abtn .acnt{font-size:1.1rem;min-width:44px;text-align:center;padding:3px 14px;background:rgba(var(--gold-rgb),.2)}
+.areabar .abtn[data-area=all]{background:linear-gradient(145deg,#6D5BFF,#4338CA);color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(79,70,229,.45)}
+.areabar .abtn[data-area=all] .acnt{background:rgba(255,255,255,.22)}
+.areabar .abtn[data-area=samalut]{background:linear-gradient(145deg,rgba(251,146,60,.2),rgba(244,114,82,.12));border-color:rgba(251,146,60,.45)}
+.areabar .abtn[data-area=minya]{background:linear-gradient(145deg,rgba(52,211,153,.2),rgba(16,185,129,.1));border-color:rgba(52,211,153,.45)}
+.areabar .abtn[data-area=online]{background:linear-gradient(145deg,rgba(96,165,250,.22),rgba(59,130,246,.1));border-color:rgba(96,165,250,.5)}
+.areabar .abtn.on:not([data-area=all]){box-shadow:0 0 0 2px var(--gold),0 8px 22px rgba(var(--gold-rgb),.3)}
+.areabar .abtn[data-area=all].on{box-shadow:0 0 0 2px #fff,0 10px 26px rgba(79,70,229,.6)}
+.tbl-w{border-radius:16px;border-color:var(--lab-glass-b);background:rgba(var(--card-rgb),.45)}
+table.st th,table.rs th,.vio-t th{background:rgba(var(--gold-rgb),.1)}
+table.st tbody tr{transition:background .2s}table.st tbody tr:hover{background:rgba(var(--gold-rgb),.08)}
+input,select,textarea{transition:border-color .25s,box-shadow .25s,background .25s}
+input,select{background:var(--inp);border-color:var(--lab-glass-b);border-radius:12px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.25)}
+html[data-theme=dark] select option{background:#15133f;color:#fff}
+.note{color:var(--mut)}
+.mbar,.mbar span{color:var(--txt)}
+
+/* ---------- نوافذ منبثقة (غير الفيديو) ---------- */
+#fModal,#exModal{background:rgba(5,4,22,.82)}
+.shield{background:#000}
+
+/* ---------- حركة الظهور (مرة واحدة عند الظهور) ---------- */
+@keyframes labIn{from{opacity:0;transform:translateY(16px) scale(.985)}}
+@keyframes labSlide{from{opacity:0;transform:translateY(-12px)}}
+.pubnav,.stbar{animation:labSlide .6s var(--lab-ease) backwards}
+#regScreen,#waitScreen,#accScreen .card,#resScreen .card,.shero,.welcome,.ann,.cont,.pgbox,.hero2,.idcard,#tModal .adm,.exbox{animation:labIn .6s var(--lab-ease) backwards}
+.gc,.unit,.hn,.badges span,.exc,.areabar .abtn,#tModal .tabs .btn{animation:labIn .55s var(--lab-ease) backwards}
+.gc:nth-child(2),.unit:nth-child(2),.hn:nth-child(2),.badges span:nth-child(2),.areabar .abtn:nth-child(2),#tModal .tabs .btn:nth-child(2){animation-delay:.07s}
+.gc:nth-child(3),.unit:nth-child(3),.hn:nth-child(3),.badges span:nth-child(3),.areabar .abtn:nth-child(3),#tModal .tabs .btn:nth-child(3){animation-delay:.14s}
+.gc:nth-child(4),.unit:nth-child(4),.hn:nth-child(4),.badges span:nth-child(4),.areabar .abtn:nth-child(4),#tModal .tabs .btn:nth-child(4){animation-delay:.21s}
+.unit:nth-child(n+5),.hn:nth-child(n+5),#tModal .tabs .btn:nth-child(n+5){animation-delay:.28s}
+/* تبديل سلس بين الوضعين */
+html.lab-tx,html.lab-tx *,html.lab-tx *::before,html.lab-tx *::after{transition:background-color .4s ease,color .4s ease,border-color .4s ease,box-shadow .4s ease!important}
+
+/* ---------- ذرات وكرات كيميائية عائمة ---------- */
+#labFx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
+.lab-atom{position:absolute;bottom:-40px;width:var(--s);height:var(--s);border-radius:50%;opacity:0;
+  background:radial-gradient(circle at 32% 30%,#fff 0,var(--c1) 38%,var(--c2) 100%);
+  box-shadow:0 0 calc(var(--s)*1.6) var(--c2),0 0 calc(var(--s)*.5) var(--c1);
+  animation:labFloat var(--d) linear var(--dl) infinite;will-change:transform,opacity}
+.lab-atom.mol::before,.lab-atom.mol::after{content:"";position:absolute;border-radius:50%;background:inherit;box-shadow:inherit}
+.lab-atom.mol::before{width:60%;height:60%;top:-62%;left:92%}
+.lab-atom.mol::after{width:46%;height:46%;top:86%;left:-52%}
+.lab-atom.ring{background:none;box-shadow:0 0 calc(var(--s)*.9) var(--c2),inset 0 0 calc(var(--s)*.5) var(--c2);border:1.5px solid var(--c1);border-radius:30%}
+@keyframes labFloat{
+  0%{transform:translate3d(0,0,0) rotate(0);opacity:0}
+  10%{opacity:var(--o)}
+  50%{transform:translate3d(var(--dx),-55vh,0) rotate(var(--r))}
+  90%{opacity:var(--o)}
+  100%{transform:translate3d(calc(var(--dx)*-.6),-112vh,0) rotate(calc(var(--r)*2));opacity:0}}
+html[data-theme=dark] .lab-atom{--c1:#c4b5fd;--c2:#7c5cff}
+html[data-theme=dark] .lab-atom.b{--c1:#93c5fd;--c2:#3b82f6}
+html[data-theme=light] .lab-atom{--c1:#c4b5fd;--c2:#8b5cf6}
+html[data-theme=light] .lab-atom.b{--c1:#bfdbfe;--c2:#60a5fa}
+html[data-theme=light] .lab-atom{box-shadow:0 0 calc(var(--s)*1.1) rgba(139,92,246,.55)}
+body.guarded #labFx,body:has(#vModal:not(.hidden)) #labFx,body:has(#exModal:not(.hidden)) #labFx{display:none}
+
+/* ---------- موبايل / أداء / تقليل الحركة ---------- */
+@media(max-width:700px){
+  .card,.unit,.gc,.pgbox,.cont,.idcard,.exside,.exmain,.exq,.ed{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  #tModal .tabs{grid-template-columns:repeat(3,1fr)}
+  .areabar{grid-template-columns:repeat(2,1fr)}
+  .hero-act .btn{min-height:64px}
+  body::before{opacity:.8}
+}
+@media(prefers-reduced-motion:reduce){
+  #enterBtn,#loginBtn,#navSignup,#navLogin,#toLogin,#tEnter,.fab,.eq .fm,.hexwrap::before,.lab-atom{animation:none!important}
+  .pubnav,.stbar,.gc,.unit,.hn,.shero,.welcome,.card,.hero2{animation:none!important}
+  .lab-atom{opacity:.35;bottom:auto}
+}
+</style>
+<style id="labV4Css">
+/* ===== الكورسات مطوية افتراضيًا + زر العرض/الإخفاء ===== */
+.lab-cwrap{display:flex;justify-content:center;margin:14px 0 6px}
+.lab-ctoggle{padding:15px 34px;font-size:1.08rem;border-radius:18px;gap:10px;min-width:min(320px,90%);box-shadow:0 10px 28px rgba(79,70,229,.5),inset 0 1px 0 rgba(255,255,255,.25)}
+.lab-ctoggle.open{background:var(--lab-glass);color:var(--gold);border:1px solid var(--lab-glass-b);box-shadow:var(--lab-shadow)}
+#gradeCards{max-height:0;overflow:hidden;opacity:0;visibility:hidden;margin-top:0;margin-bottom:0;transform:translateY(-10px);transition:max-height .6s var(--lab-ease),opacity .45s ease,transform .5s var(--lab-ease),margin .5s var(--lab-ease),visibility 0s linear .6s}
+#gradeCards.lab-open{max-height:1400px;opacity:1;visibility:visible;transform:none;margin-top:18px;margin-bottom:18px;transition:max-height .7s var(--lab-ease),opacity .5s ease .08s,transform .55s var(--lab-ease),margin .5s var(--lab-ease),visibility 0s}
+#gradeCards.lab-open.lab-done{overflow:visible}
+#gradeCards.lab-open .gc{animation:labIn .5s var(--lab-ease) backwards}
+#gradeCards.lab-open .gc:nth-child(2){animation-delay:.08s}#gradeCards.lab-open .gc:nth-child(3){animation-delay:.16s}#gradeCards.lab-open .gc:nth-child(4){animation-delay:.24s}
+@media(prefers-reduced-motion:reduce){#gradeCards,#gradeCards.lab-open{transition:none}}
+</style>
+<style id="labV5Css">
+.lab-sbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0;padding:10px 14px;border-radius:14px;background:rgba(var(--gold-rgb),.12);border:1px solid var(--lab-glass-b);font-weight:800;color:var(--txt)}
+.lab-sbar.hidden{display:none!important}
+.lab-sbar.none{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.5);color:var(--err)}
+.lab-sclr{border:1px solid var(--lab-glass-b);background:var(--lab-glass);color:var(--gold);border-radius:999px;padding:6px 14px;font:inherit;font-size:.82rem;font-weight:800;cursor:pointer;transition:transform .2s,background .2s}
+.lab-sclr:hover{transform:translateY(-1px);background:rgba(var(--gold-rgb),.2)}
+mark.lab-hl{background:rgba(250,204,21,.85);color:#1c1400;border-radius:4px;padding:0 2px}
+</style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -541,6 +810,7 @@ body.guarded iframe{visibility:hidden}
   </div>
   <h2 class="sec-t" id="coursesSec">الكورسات</h2>
   <p class="bio note" id="tBio" style="max-width:60ch;margin:0 auto"></p>
+  <div class="lab-cwrap"><button type="button" class="btn lab-ctoggle" id="labCToggle" aria-expanded="false" aria-controls="gradeCards">📚 عرض جميع الكورسات ▾</button></div>
   <div class="grid g3" id="gradeCards"></div>
   <div class="eqbar" aria-label="معادلات كيميائية موزونة"><div class="eqtrack"><span>2CO + O₂ → 2CO₂</span><span>2H₂ + O₂ → 2H₂O</span><span>CH₄ + 2O₂ → CO₂ + 2H₂O</span><span>NaOH + HCl → NaCl + H₂O</span><span>N₂ + 3H₂ ⇌ 2NH₃</span><span>2CO + O₂ → 2CO₂</span><span>2H₂ + O₂ → 2H₂O</span><span>CH₄ + 2O₂ → CO₂ + 2H₂O</span><span>NaOH + HCl → NaCl + H₂O</span><span>N₂ + 3H₂ ⇌ 2NH₃</span><span>2CO + O₂ → 2CO₂</span><span>2H₂ + O₂ → 2H₂O</span><span>CH₄ + 2O₂ → CO₂ + 2H₂O</span><span>NaOH + HCl → NaCl + H₂O</span><span>N₂ + 3H₂ ⇌ 2NH₃</span><span>2CO + O₂ → 2CO₂</span><span>2H₂ + O₂ → 2H₂O</span><span>CH₄ + 2O₂ → CO₂ + 2H₂O</span><span>NaOH + HCl → NaCl + H₂O</span><span>N₂ + 3H₂ ⇌ 2NH₃</span></div></div>
 </section>
@@ -701,7 +971,7 @@ body.guarded iframe{visibility:hidden}
     <div class="vbadge hidden" id="viewBadge" role="status"></div>
     <div class="player" id="player">
       <div class="shield"><span id="shName"></span></div>
-      <button class="btn ghost fsx" id="fsExit" type="button">✕ خروج من الشاشة الكاملة</button>
+      <button class="btn ghost fsx" id="fsExit" type="button" aria-label="إغلاق الفيديو والعودة لصفحة المحاضرة" title="إغلاق الفيديو">✕ إغلاق</button>
       <div class="vblock hidden" id="vBlock"><p id="vBlockTxt" style="margin:0"></p><a class="btn green" id="vBlockWa" target="_blank" rel="noopener">تواصل مع الدعم الفني 📲</a></div>
       <div class="wm" id="wm1"></div><div class="wm" id="wm2"></div>
     </div>
@@ -718,7 +988,7 @@ body.guarded iframe{visibility:hidden}
       <button class="btn full" id="tEnter" type="button">دخول</button>
     </div>
     <div id="tTool" class="hidden">
-      <div class="tabs"><button class="btn" id="tbStu" type="button">سجل الطلاب</button><button class="btn ghost" id="tbCnt" type="button">إدارة الحصص والمحتوى</button><button class="btn ghost" id="tbGr" type="button">الدرجات</button><button class="btn ghost" id="tbMsg" type="button">الرسائل والإشعارات</button><button class="btn ghost" id="tbHon" type="button">لوحة الشرف</button><button class="btn ghost" id="tbVio" type="button">تنبيهات الحماية ومخالفات التصوير 🚨</button><button class="btn ghost" id="tbEx" type="button">📝 إدارة الامتحانات</button><button class="btn ghost" id="tbEs" type="button">✍️ تصحيح المقالي</button></div>
+      <div class="tabs"><button class="btn" id="tbStu" type="button">سجل الطلاب</button><button class="btn ghost" id="tbCnt" type="button">إدارة الحصص والمحتوى</button><button class="btn ghost" id="tbGr" type="button">الدرجات</button><button class="btn ghost" id="tbMsg" type="button">الرسائل والإشعارات</button><button class="btn ghost" id="tbHon" type="button">لوحة الشرف</button><button class="btn ghost" id="tbVio" type="button">تنبيهات الحماية ومخالفات التصوير 🚨</button><button class="btn ghost" id="tbEx" type="button">📝 إدارة الامتحانات</button><button class="btn ghost" id="tbEs" type="button">✍️ تصحيح المقالي</button><button class="btn ghost" id="tbHw" type="button">📚 إدارة الواجبات</button></div>
       <div id="tabCnt" class="hidden">
         <div class="ed nl-card" id="nlCard">
           <div class="edh"><b>➕ إضافة حصة جديدة إلى الجدول مباشرة</b></div>
@@ -755,6 +1025,26 @@ body.guarded iframe{visibility:hidden}
         <p class="note" id="exNote"></p>
       </div>
       <div id="tabEs" class="hidden"><div class="ed"><div class="edh"><b>✍️ إجابات المقالي في انتظار التصحيح</b><button class="btn ghost" id="esRef" type="button" style="padding:6px 12px;margin:0">تحديث 🔄</button></div><p class="note" id="esMsg"></p><div id="esList"></div></div></div>
+      <div id="tabHw" class="hidden">
+        <div class="ed nl-card">
+          <div class="edh"><b id="hwFormT">➕ إنشاء واجب جديد (بدون صور)</b><button class="btn ghost hidden" id="hwCancelEdit" type="button" style="padding:6px 12px;margin:0">إلغاء التعديل</button></div>
+          <div class="row">
+            <div style="flex:1;min-width:130px"><label for="hwGrade">الصف الدراسي</label><select id="hwGrade"><option value="1">1 ثانوي</option><option value="2">2 ثانوي</option><option value="3">3 ثانوي</option><option value="4">2 بكالوريا</option></select></div>
+            <div style="flex:2;min-width:190px"><label for="hwLesson">📌 المحاضرة التي يتبعها الواجب</label><select id="hwLesson"></select></div>
+          </div>
+          <label for="hwTitle">عنوان الواجب (اختياري)</label><input id="hwTitle" maxlength="150" autocomplete="off" placeholder="يُكتب تلقائيًا: واجب — اسم المحاضرة">
+          <div class="row" style="align-items:flex-end"><div style="flex:1;min-width:120px"><label for="hwCnt">عدد الأسئلة</label><input id="hwCnt" inputmode="numeric" value="10"></div><button class="btn blue" id="hwGen" type="button">ضبط العدد</button></div>
+          <p class="note" style="text-align:right">اضغط على الإجابة الصحيحة لكل سؤال (أ / ب / ج / د). التفسير اختياري ويظهر للطالب في «شوف أخطاءك». الواجب بدون صور.</p>
+          <div id="hwQs"></div>
+          <button class="btn blue full" id="hwAddQ" type="button">+ إضافة سؤال</button>
+          <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="hwLockV" checked style="width:20px;height:20px;flex:none"> 🔒 قفل فيديو المحاضرة حتى يُسلَّم الواجب</label>
+          <div class="err" id="hwErr"></div>
+          <button class="btn green full" id="hwSave" type="button">حفظ الواجب ونشره</button>
+          <div class="nl-busy hidden" id="hwBusy" role="status" aria-live="polite"><span class="nl-spin"></span><span id="hwBusyTxt"></span></div>
+          <p class="note" id="hwMsg"></p>
+        </div>
+        <div class="ed"><div class="edh"><b>🗂️ الواجبات الحالية</b></div><div id="hwAdList"></div></div>
+      </div>
       <div id="tabEx" class="hidden">
         <div class="ed nl-card">
           <div class="edh"><b id="exFormT">➕ إنشاء امتحان جديد</b><button class="btn ghost hidden" id="exCancelEdit" type="button" style="padding:6px 12px;margin:0">إلغاء التعديل</button></div>
@@ -806,7 +1096,7 @@ body.guarded iframe{visibility:hidden}
       <div id="tabVio" class="hidden">
         <div class="row"><button class="btn" id="vioRefresh" type="button">🔄 تحديث</button><button class="btn ghost" id="vioClear" type="button">🗑️ مسح السجل</button></div>
         <p class="note" id="vioStatus"></p>
-        <div class="tbl-w"><table class="vio-t"><thead><tr><th>الاسم</th><th>الهاتف</th><th>الحصة</th><th>عدد المحاولات</th><th>التاريخ</th><th></th></tr></thead><tbody id="vioBody"></tbody></table></div>
+        <div class="tbl-w"><table class="vio-t"><thead><tr><th>الاسم</th><th>الهاتف</th><th>الحصة</th><th>عدد المحاولات</th><th>اليوم</th><th>التاريخ</th><th></th></tr></thead><tbody id="vioBody"></tbody></table></div>
       </div>
       <div id="tabStu" class="hidden">
         <div class="row"><button class="btn" id="stRefresh" type="button">🔄 تحديث القائمة</button><button class="btn blue" id="stExport" type="button">تصدير السجل (Excel / CSV)</button></div>
@@ -814,9 +1104,10 @@ body.guarded iframe{visibility:hidden}
         <div id="pwPanel" class="ed hidden"><b id="pwWho"></b>
           <label for="pwNew">كلمة المرور الجديدة (6 أحرف على الأقل)</label><input id="pwNew" autocomplete="off" style="direction:ltr;text-align:right">
           <div class="err" id="pwErr"></div><button class="btn full" id="pwSave" type="button">حفظ كلمة المرور في الجدول</button></div>
-        <label for="stSearch">بحث في السجل</label><input id="stSearch" placeholder="اسم، رقم، بريد، أو كود...">
+        <label for="stSearch">بحث في السجل</label><input id="stSearch" placeholder="اسم (أو جزء منه)، رقم الطالب، ولي الأمر، الكود، أو رقم الكشف..." autocomplete="off">
         <div class="areabar" id="areaBar"></div>
         <p class="note" id="stCount"></p>
+        <div class="lab-sbar hidden" id="labSBar" role="status" aria-live="polite"><span id="labSRes"></span><button type="button" class="lab-sclr" id="labSClear">✕ مسح البحث</button></div>
         <div class="tbl-w"><table class="st"><thead><tr><th>الاسم</th><th>الصف</th><th>رقم الطالب</th><th>رقم ولي الأمر</th><th>البريد الإلكتروني</th><th>كود الطالب</th><th>المنطقة / الكشف</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="stBody"></tbody></table></div>
         <textarea id="csvOut" class="hidden" readonly></textarea>
         <p class="note" id="csvNote"></p>
@@ -1015,7 +1306,7 @@ function saveSession(st){
 }
 async function doLogin(){
   const id=$("l_id").value.trim(),pw=$("l_pass").value;
-  $("l_idErr").textContent=id?"":"اكتب بريدك الإلكتروني أو رقم هاتفك";$("l_passErr").textContent=pw?"":"اكتب كلمة المرور";$("actWa").classList.add("hidden");
+  $("l_idErr").textContent=id?"":"اكتب بريدك الإلكتروني أو رقم هاتفك";$("l_passErr").textContent=pw?"":"اكتب كلمة المرور";$("actWa").classList.add("hidden");$("actWa").textContent="تواصل مع المستر لتفعيل حسابك 📲";
   if(!id||!pw)return;
   $("loginBtn").disabled=true;
   try{
@@ -1025,6 +1316,7 @@ async function doLogin(){
     if(r.ok){saveSession(r.student);return}
     if(r.error==="not_active"){$("l_passErr").textContent="حسابك بانتظار تفعيل المستر.";$("actWa").href=waLink(`أريد تفعيل حسابي في منصة المعمل. الاسم: ${r.name} — كود الطالب: ${r.code}`);$("actWa").classList.remove("hidden")}
     else if(r.error==="device_locked")$("l_passErr").textContent=DEVICE_MSG;
+    else if(r.error==="banned_screenshot"){$("l_passErr").textContent=BAN_MSG;$("actWa").href=waLink(`أريد فك حظر حسابي في منصة المعمل. الاسم: ${r.name||""} — كود الطالب: ${r.code||""}`);$("actWa").textContent="تواصل مع المستر لفك الحظر 📲";$("actWa").classList.remove("hidden")}
     else $("l_passErr").textContent=r.error==="network"?"تعذّر الاتصال بالخادم، حاول مرة أخرى":"بيانات الدخول غير صحيحة";
   }finally{$("loginBtn").disabled=false}
 }
@@ -1051,7 +1343,7 @@ function openClass(r){
   const lnk=(h,t)=>okL(h)?`<a class="btn ghost" href="${sEsc(h)}" target="_blank" rel="noopener">${t}</a>`:`<button class="btn ghost" type="button" disabled>${t}</button>`;
   $("units").innerHTML=g.units.map((u,i)=>`<article class="unit"><button class="uhead" type="button" aria-expanded="false" data-tg><span class="uh-main"><small>${bLabel(i)}</small><b>${sEsc(u.t)}</b><span class="umeta">▶ ${u.lessons.length} محاضرة</span><span class="uprog"><span class="uprog-t">تقدمك: <span class="ud" data-ud="${i}">${unitDone(u)}</span> من ${u.lessons.length}</span><span class="ubar"><span class="ufill" data-uf="${i}" style="width:${u.lessons.length?Math.round(unitDone(u)*100/u.lessons.length):0}%"></span></span></span><span class="uopen">افتح الباب <span class="chev" aria-hidden="true">⌄</span></span></span></button>
    <div class="lessons"><div class="lin">${u.lessons.length?u.lessons.map((l,j)=>`<div class="les"><small>${lLabel(j)}</small><div class="lrow"><span class="lt">${sEsc(l.t)}</span><button class="dn${ds.has(dkey(u,l))?" on":""}" type="button" disabled data-d="${i}-${j}" aria-pressed="${ds.has(dkey(u,l))}">${ds.has(dkey(u,l))?"تمت المشاهدة ✓":"لم تُشاهد بعد"}</button></div><div class="lacts" data-la="${i}-${j}">${lActs(l,i,j)}</div></div>`).join(""):'<div class="empty">لا توجد حصص في هذا الباب بعد.</div>'}</div></div></article>`).join("")||'<p class="note">لا يوجد محتوى لهذا الصف بعد.</p>';
-  setTop();updProgress();renderCont();fillPhotos();annRender();loadMsgs();loadHonor();show("classScreen");hbStart();exLoad();
+  setTop();updProgress();renderCont();fillPhotos();annRender();loadMsgs();loadHonor();show("classScreen");hbStart();exLoad();hwLoad();
 }
 $("units").addEventListener("click",async e=>{
   const h=e.target.closest("[data-tg]");
@@ -1071,6 +1363,7 @@ let viewBusy=false;
 async function openVideo(u){
   if(!CUR||viewBusy)return false;viewBusy=true;
   try{
+    if(!CUR.dev){if(HWS===null&&!HWERR)await hwLoad();const hq=hwOfLesson(u);if(hq&&!hq.done){hwOpen(hq.id);return false}}   /* الواجب أولًا ثم فيديو الشرح */
     const r=await api("trackView",{adminPass:devAP(),code:CUR.code,deviceId:getDeviceId(),lesson:viewKey(u),title:u.t||""});
     if(r&&r.error==="maintenance"){$("viewBadge").classList.add("hidden");showBlock(u.t,"🛠️ المنصة في وضع الصيانة مؤقتًا، حاول بعد قليل.",false);return false}
     if(!r.ok){$("viewBadge").classList.add("hidden");showBlock(u.t,r.error==="network"?"تعذّر الاتصال بالخادم للتحقق من عدد المشاهدات، حاول مرة أخرى.":"تعذّر التحقق من عدد المشاهدات، تواصل مع الدعم الفني.",r.error!=="network");return false}
@@ -1088,13 +1381,14 @@ function playVideo(u){
   setWm();
   moveWm();wmTimer=setInterval(moveWm,4000);
   $("vModal").classList.remove("hidden");
+  if(!(CUR&&CUR.dev))enterFs();          /* الطالب: ملء الشاشة تلقائيًا عند تشغيل أي حصة (المطور مستثنى) */
 }
 function moveWm(){
   ["wm1","wm2"].forEach((id,i)=>{const el=$(id);
     el.style.top=(12+Math.random()*(i?21:35)+(i?45:0))+"%";
     el.style.left=(2+Math.random()*50)+"%"});
 }
-function closeVideo(){clearInterval(wmTimer);$("vBlock").classList.add("hidden");$("viewBadge").classList.add("hidden");$("player").classList.remove("pdfm");exitFs();const f=$("player").querySelector("iframe");if(f)f.remove();$("vModal").classList.add("hidden")}
+function closeVideo(){VP_CLOSING=true;setTimeout(()=>{VP_CLOSING=false},800);VP_FS=false;vpRemoveShield();clearInterval(wmTimer);$("vBlock").classList.add("hidden");$("viewBadge").classList.add("hidden");$("player").classList.remove("pdfm");exitFs();const f=$("player").querySelector("iframe");if(f)f.remove();$("vModal").classList.add("hidden")}
 $("vClose").onclick=closeVideo;
 /* ملء الشاشة: الحاوية الأب (المشغل + العلامة المائية + طبقة الحماية) */
 const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
@@ -1120,7 +1414,7 @@ function fsUi(){
   moveWm();
 }
 $("vFs").onclick=()=>inFs()?exitFs():enterFs();
-$("fsExit").onclick=exitFs;
+$("fsExit").onclick=closeVideo;
 document.addEventListener("fullscreenchange",fsUi);document.addEventListener("webkitfullscreenchange",fsUi);
 
 /* ===================== الحماية داخل الصفحة ===================== */
@@ -1147,7 +1441,7 @@ let taps=0,tapT=null;
 $("logoBtn").onclick=()=>{taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;$("tModal").classList.remove("hidden");$("tPass").focus()}};
 $("tEnter").onclick=async()=>{const er=await adminAuth($("tPass").value);if(er){$("tErr").textContent=er;return}$("tErr").textContent="";openAdmin()};
 $("tPass").addEventListener("keydown",e=>{if(e.key==="Enter")$("tEnter").click()});
-function tab(n){if(ROLE==="assistant")n="stu";[["cnt","tabCnt","tbCnt"],["stu","tabStu","tbStu"],["gr","tabGr","tbGr"],["msg","tabMsg","tbMsg"],["hon","tabHon","tbHon"],["vio","tabVio","tbVio"],["ex","tabEx","tbEx"],["es","tabEs","tbEs"]].forEach(([k,p,b])=>{$(p).classList.toggle("hidden",n!==k);$(b).classList.toggle("ghost",n!==k)});if(n==="cnt"){nlRefresh();exAdminLoad().then(nlRefresh)}if(n==="ex")exAdminInit();if(n==="es")esLoad();if(n==="stu")loadStudents();if(n==="gr"){if(!$("grDt").value)$("grDt").value=new Date().toISOString().slice(0,10);loadStudents().then(fillGrSel)}if(n==="msg")loadAdminMsgs();if(n==="hon"){loadAdminHon();loadStudents().then(fillHonSel)}if(n==="vio")loadVio()}
+function tab(n){if(ROLE==="assistant"&&n!=="es")n="stu";[["cnt","tabCnt","tbCnt"],["stu","tabStu","tbStu"],["gr","tabGr","tbGr"],["msg","tabMsg","tbMsg"],["hon","tabHon","tbHon"],["vio","tabVio","tbVio"],["ex","tabEx","tbEx"],["es","tabEs","tbEs"],["hw","tabHw","tbHw"]].forEach(([k,p,b])=>{$(p).classList.toggle("hidden",n!==k);$(b).classList.toggle("ghost",n!==k)});if(n==="cnt"){nlRefresh();exAdminLoad().then(nlRefresh)}if(n==="ex")exAdminInit();if(n==="es")esLoad();if(n==="hw")hwAdminInit();if(n==="stu")loadStudents();if(n==="gr"){if(!$("grDt").value)$("grDt").value=new Date().toISOString().slice(0,10);loadStudents().then(fillGrSel)}if(n==="msg")loadAdminMsgs();if(n==="hon"){loadAdminHon();loadStudents().then(fillHonSel)}if(n==="vio")loadVio()}
 $("tbCnt").onclick=()=>tab("cnt");$("tbStu").onclick=()=>tab("stu");
 const closeAdmin=()=>{$("tModal").classList.add("hidden");$("tLogin").classList.remove("hidden");$("tTool").classList.add("hidden");$("tPass").value="";$("tErr").textContent="";$("exOut").classList.add("hidden");$("exNote").textContent="";$("saveMsg").textContent="";$("stSearch").value="";$("pwPanel").classList.add("hidden");$("csvOut").classList.add("hidden");$("csvNote").textContent="";ADMIN_PASS=(CUR&&CUR.dev)?devPw():"";$("nlMsg").textContent="";$("nlErr").textContent="";ROLE="dev";applyRole();tab("cnt")};
 $("tClose").onclick=closeAdmin;$("tCloseTop").onclick=closeAdmin;
@@ -1201,11 +1495,11 @@ let ADMIN_PASS="",ST=[],PW_CODE="",ROLE="dev",DEV_PROFILE=null,PREVIEW=false;
 const DEV_KEY="lab_dev_pw",devPw=()=>{try{return sessionStorage.getItem(DEV_KEY)||""}catch(e){return""}},devAP=()=>(CUR&&CUR.dev&&ADMIN_PASS)?ADMIN_PASS:"",isStaff=()=>!!ADMIN_PASS&&!PREVIEW;
 async function api(action,data){
   if(!STUDENTS_API_URL)return{ok:false,error:"no_api"};
-  try{const r=await fetch(STUDENTS_API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action},data||{}))});return await r.json()}
+  try{const r=await fetch(STUDENTS_API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action},data||{}))});const j=await r.json();if(j&&(j.error==="banned_screenshot"||j.banned===true)){try{banHit()}catch(_){}}return j}
   catch(e){return{ok:false,error:"network"}}
 }
 function applyRole(){const a=ROLE==="assistant";
-  ["tbCnt","tbGr","tbMsg","tbHon","tbVio","tbEx","stExport"].forEach(id=>$(id).classList.toggle("hidden",a));$("pwPanel").classList.add("hidden")}
+  ["tbCnt","tbGr","tbMsg","tbHon","tbVio","tbEx","tbHw","stExport"].forEach(id=>$(id).classList.toggle("hidden",a));$("pwPanel").classList.add("hidden")}
 async function adminAuth(pass){
   if(!pass)return"اكتب كلمة السر";
   if(STUDENTS_API_URL){const r=await api("adminLogin",{phone:TEACHER_PHONE,password:pass});if(r.ok){ADMIN_PASS=pass;ROLE=r.role==="assistant"?"assistant":"dev";DEV_PROFILE=r.profile||null;return""}return r.error==="network"?"تعذّر الاتصال بالخادم":"بيانات المعلم غير صحيحة"}
@@ -1226,22 +1520,41 @@ let STAREA="all";
 const AREA_ORDER={samalut:1,minya:2,online:3},AREA_BTNS=[["all","📋 الكل"],["samalut","📍 سمالوط"],["minya","📍 المنيا"],["online","💻 أونلاين"]];
 const listNum=r=>{const n=parseInt(toLatin(String(r.listNo||"")),10);return isNaN(n)?1e9:n};
 const cmp=(x,y)=>x<y?-1:x>y?1:0;
+/* ---- البحث الفوري: تجاهل الهمزات (أ إ آ ا) و(ة ه) و(ى ي) والتشكيل، وتطابق كل كلمات البحث بأي ترتيب ---- */
+const normS=v=>norm(v).replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[\u064B-\u065F\u0670\u0640]/g,"");
+let SQ=[];
+function hl(v){
+  const t=String(v==null?"":v);if(!SQ.length)return esc(t);
+  let n="";const mp=[];
+  for(let i=0;i<t.length;i++){const c=normS(t[i]);for(let k=0;k<c.length;k++){n+=c[k];mp.push(i)}}
+  const mark=new Array(t.length).fill(false);
+  for(const w of SQ){let p=n.indexOf(w);while(p>-1){for(let k=p;k<p+w.length;k++)mark[mp[k]]=true;p=n.indexOf(w,p+1)}}
+  let o="",on=false;
+  for(let i=0;i<t.length;i++){if(mark[i]&&!on){o+='<mark class="lab-hl">';on=true}else if(!mark[i]&&on){o+="</mark>";on=false}o+=esc(t[i])}
+  return on?o+"</mark>":o;
+}
 function renderReg(){
-  const q=norm($("stSearch").value.trim()),asst=ROLE==="assistant";
-  const found=ST.filter(r=>!q||norm([r.name,gShort(r.grade),r.phone,r.parent,r.mail,r.code,r.active?"مفعل":"غير مفعل"].join(" ")).includes(q));
+  const qRaw=$("stSearch").value.trim(),asst=ROLE==="assistant";
+  SQ=normS(qRaw).split(/\s+/).filter(Boolean);
+  const found=ST.filter(r=>{if(!SQ.length)return true;const h=normS([r.name,gShort(r.grade),r.phone,r.parent,r.mail,r.code,r.listNo,r.banned?"محظور":(r.active?"مفعل":"غير مفعل")].join(" "));return SQ.every(w=>h.includes(w))});
   const cnt=k=>k==="all"?ST.length:ST.filter(r=>r.area===k).length;
   $("areaBar").innerHTML=AREA_BTNS.map(([k,t])=>`<button type="button" class="abtn${STAREA===k?" on":""}" data-area="${k}">${t} <span class="acnt">${cnt(k)}</span></button>`).join("");
   const rows=found.filter(r=>STAREA==="all"||r.area===STAREA).sort((a,b)=>cmp(AREA_ORDER[a.area]||9,AREA_ORDER[b.area]||9)||cmp(listNum(a),listNum(b))||cmp(String(a.grade),String(b.grade)));
   $("stCount").textContent=ST.length?`عدد الطلاب: ${ST.length} · المعروض: ${rows.length}`:"لا يوجد طلاب في الجدول بعد.";
-  $("stBody").innerHTML=rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(gShort(r.grade))}</td><td dir="ltr">${esc(r.phone)}</td><td dir="ltr">${esc(r.parent)}</td><td dir="ltr">${esc(r.mail)}</td><td dir="ltr">${esc(r.code)}</td><td>${esc(AREAS[r.area]||"")}${r.listNo?" · "+esc(r.listNo):""}</td>
-   <td>${r.active?'<b style="color:#22c55e">مفعل</b>':'<b style="color:var(--err)">غير مفعل</b>'}</td>
-   <td style="white-space:nowrap">${asst?"":`<button class="btn ghost sm" type="button" title="تغيير كلمة المرور" data-pw="${esc(r.code)}">🔑</button> `}<button class="btn ${r.active?"ghost":"green"} sm" type="button" title="${r.active?"إيقاف الحساب":"تفعيل الحساب"}" data-act="${esc(r.code)}">${r.active?"⛔ إيقاف":"✅ تفعيل"}</button>${asst?"":` <button class="btn ghost sm" type="button" title="فك ارتباط الجهاز" data-dev="${esc(r.code)}">📱 فك ارتباط الجهاز</button> ${Number(r.rv)>=1?'<button class="btn green sm" type="button" disabled title="تم التصفير — لا يُسمح بتصفير ثانٍ">✅ تم التصفير (1/1)</button>':`<button class="btn ghost sm" type="button" title="تصفير مشاهدات الطالب (مرة واحدة فقط)" data-rv="${esc(r.code)}">🔄 تصفير المشاهدات</button>`} <button class="btn ghost sm" type="button" title="حذف" data-rdel="${esc(r.code)}">🗑️</button>`}</td></tr>`).join("");
+  {const sb=$("labSBar");if(sb){sb.classList.toggle("hidden",!SQ.length);$("labSRes").textContent=`🔎 نتائج البحث: ${rows.length} طالب`;sb.classList.toggle("none",SQ.length>0&&!rows.length)}}
+  $("stBody").innerHTML=rows.map(r=>`<tr><td>${hl(r.name)}</td><td>${esc(gShort(r.grade))}</td><td dir="ltr">${hl(r.phone)}</td><td dir="ltr">${hl(r.parent)}</td><td dir="ltr">${hl(r.mail)}</td><td dir="ltr">${hl(r.code)}</td><td>${esc(AREAS[r.area]||"")}${r.listNo?" · "+hl(r.listNo):""}</td>
+   <td>${r.banned?'<b style="color:var(--err)">🚫 محظور (تصوير)</b>':r.active?'<b style="color:#22c55e">مفعل</b>':'<b style="color:var(--err)">غير مفعل</b>'}</td>
+   <td style="white-space:nowrap">${asst?"":`<button class="btn ghost sm" type="button" title="تغيير كلمة المرور" data-pw="${esc(r.code)}">🔑</button> `}${r.banned?`<button class="btn green sm" type="button" title="فك الحظر وإعادة تفعيل الحساب" data-unban="${esc(r.code)}">🔓 فك الحظر</button>`:`<button class="btn ${r.active?"ghost":"green"} sm" type="button" title="${r.active?"إيقاف الحساب":"تفعيل الحساب"}" data-act="${esc(r.code)}">${r.active?"⛔ إيقاف":"✅ تفعيل"}</button>`}${asst?"":` <button class="btn ghost sm" type="button" title="فك ارتباط الجهاز" data-dev="${esc(r.code)}">📱 فك ارتباط الجهاز</button> ${Number(r.rv)>=1?'<button class="btn green sm" type="button" disabled title="تم التصفير — لا يُسمح بتصفير ثانٍ">✅ تم التصفير (1/1)</button>':`<button class="btn ghost sm" type="button" title="تصفير مشاهدات الطالب (مرة واحدة فقط)" data-rv="${esc(r.code)}">🔄 تصفير المشاهدات</button>`} <button class="btn ghost sm" type="button" title="حذف" data-rdel="${esc(r.code)}">🗑️</button>`}</td></tr>`).join("");
 }
 $("areaBar").addEventListener("click",e=>{const b=e.target.closest("[data-area]");if(b){STAREA=b.dataset.area;renderReg()}});
-$("stSearch").addEventListener("input",renderReg);$("stRefresh").onclick=loadStudents;
+$("stSearch").addEventListener("input",renderReg);
+$("labSClear").addEventListener("click",()=>{$("stSearch").value="";renderReg();$("stSearch").focus()});$("stRefresh").onclick=loadStudents;
 $("stBody").addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b)return;
-  if(ROLE==="assistant"&&!b.dataset.act)return;
+  if(ROLE==="assistant"&&!b.dataset.act&&!b.dataset.unban)return;
+  if(b.dataset.unban){const s=ST.find(x=>x.code===b.dataset.unban);b.disabled=true;const r=await api("unbanStudent",{adminPass:ADMIN_PASS,code:b.dataset.unban});
+    if(r&&r.ok){if(s){s.banned=false;s.active=true}renderReg();$("stStatus").textContent="تم فك الحظر وإعادة تفعيل الحساب ✓ — وصُفِّر عدّاد مخالفات اليوم"}
+    else{b.disabled=false;$("stStatus").textContent=r&&r.error==="network"?"تعذّر الاتصال بالخادم":"تعذّر فك الحظر، حاول مرة أخرى"}return}
   if(b.dataset.pw){const s=ST.find(x=>x.code===b.dataset.pw);PW_CODE=b.dataset.pw;$("pwWho").textContent="تغيير كلمة مرور: "+(s?s.name:"");$("pwNew").value="";$("pwErr").textContent="";$("pwPanel").classList.remove("hidden");$("pwNew").focus()}
   else if(b.dataset.dev)armed(b,async()=>{b.disabled=true;const r=await api("resetDevice",{adminPass:ADMIN_PASS,code:b.dataset.dev});b.disabled=false;$("stStatus").textContent=r.ok?"تم فك ارتباط جهاز الطالب ✓ — يستطيع الآن الدخول من هاتفه الجديد":"تعذّر فك الارتباط، حاول مرة أخرى"});
   else if(b.dataset.rv){const s=ST.find(x=>x.code===b.dataset.rv);
@@ -1517,28 +1830,81 @@ $("hAdd").onclick=async()=>{
 };
 $("hList").addEventListener("click",e=>{const b=e.target.closest("[data-dh]");if(b)armed(b,async()=>{const r=await api("delHonor",{adminPass:ADMIN_PASS,id:b.dataset.dh});if(r.ok)loadAdminHon()})});
 
-/* ===================== أقصى حماية للشاشة ===================== */
+/* ===================== Pro Max Video Protection — داخل مشغّل الفيديو فقط (حساب المطور مستثنى) ===================== */
 const isTyping=()=>{const a=document.activeElement;return !!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)};
-let VIO_T=0;
-function guardOn(){if(!CUR)return;
-  $("gMsg").textContent=`⚠️ ممنوع تصوير أو تسجيل الشاشة — حسابك مراقب: ${CUR.name} - ${CUR.phone}`;
-  if(!document.body.classList.contains("guarded")){
-    document.querySelectorAll("#player iframe").forEach(f=>{if(f.src&&f.src!=="about:blank"){f.dataset.s=f.src;f.src="about:blank"}});
-    clipClear();
-    if(!$("vModal").classList.contains("hidden")&&Date.now()-VIO_T>3000){VIO_T=Date.now();api("logViolation",{adminPass:devAP(),code:CUR.code,name:CUR.name,phone:CUR.phone,grade:CUR.grade,lesson:$("vTitle").textContent})}}
-  document.body.classList.add("guarded")}
-$("guardBtn").onclick=()=>{document.body.classList.remove("guarded");document.querySelectorAll("#player iframe").forEach(f=>{if(f.dataset.s){f.src=f.dataset.s;delete f.dataset.s}})};
 const clipClear=()=>{try{navigator.clipboard.writeText(" ").catch(()=>{})}catch(e){}};
-window.addEventListener("blur",()=>setTimeout(()=>{const a=document.activeElement;if(a&&a.tagName==="IFRAME")return;if(!document.hasFocus())guardOn()},80));
-document.addEventListener("visibilitychange",()=>{if(document.hidden)guardOn()});
-window.addEventListener("pagehide",guardOn);
+let VIO_T=0,VP_CLOSING=false,VP_FS=false;
+const vpOpen=()=>!$("vModal").classList.contains("hidden");
+/* الحماية فعّالة فقط أثناء تشغيل فيديو/مذكرة داخل المشغّل، وللطالب العادي فقط */
+const vpOn=()=>!!CUR&&!CUR.dev&&vpOpen()&&!VP_CLOSING&&!!$("player").querySelector("iframe");
+function vpPause(){document.querySelectorAll("#player iframe").forEach(f=>{if(f.src&&f.src!=="about:blank"){f.dataset.s=f.src;f.src="about:blank"}})}
+function vpResume(){document.querySelectorAll("#player iframe").forEach(f=>{if(f.dataset.s){f.src=f.dataset.s;delete f.dataset.s}})}
+function vpRemoveShield(){const x=document.getElementById("labSecurityShield");if(x)x.remove()}
+function vpShield(mode){
+  vpRemoveShield();
+  const cap=mode==="capture",el=document.createElement("div"),host=fsEl()||document.body;
+  el.id="labSecurityShield";el.dataset.mode=mode;el.setAttribute("role","alertdialog");
+  el.style.cssText="position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:inherit;direction:rtl;background:"+(cap?"radial-gradient(circle at 50% 30%,#7f1d1d,#1a0505 78%)":"#05070f");
+  const top='<div style="position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:10px;direction:ltr"><button type="button" data-x aria-label="إغلاق" style="width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:'+(cap?"#ef4444":"rgba(255,255,255,.14)")+';color:#fff;font-size:22px;font-weight:900;cursor:pointer;line-height:1">✕</button>'+(cap?'<span class="lab-anim-pulse" style="padding:7px 14px;border-radius:999px;background:#ef4444;color:#fff;font-weight:900;font-size:13px;box-shadow:0 4px 14px rgba(239,68,68,.5)">هتتحظر لو اتكررت</span>':"")+'</div>';
+  el.innerHTML=top+(cap
+    ?'<div class="lab-anim-shake" style="max-width:440px;padding:28px 22px;border-radius:22px;background:rgba(239,68,68,.14);border:2px solid #ef4444;box-shadow:0 0 50px rgba(239,68,68,.45)"><div class="lab-anim-pulse" style="font-size:60px;margin-bottom:8px">🚫</div><h2 style="font-size:28px;font-weight:900;color:#fff;margin:0 0 12px">ممنوع التصوير يا عم! 🚫</h2><div class="lab-anim-pulse" style="display:inline-block;padding:9px 18px;border-radius:12px;background:#ef4444;color:#fff;font-weight:900;font-size:16px;margin-bottom:14px">لو اتكرر حسابك هيتحظر فورًا 🔒</div><p id="labVioCnt" style="font-size:14px;color:#fecaca;font-weight:800;margin:0 0 6px"></p><p style="font-size:13.5px;color:#fca5a5;line-height:1.8;margin:0">تم إيقاف الفيديو وتسجيل المخالفة باسمك. عند تكرارها 3 مرات في اليوم يُحظر حسابك تلقائيًا ويتم إخراجك.</p></div>'
+    :'<div class="lab-anim-shake" style="max-width:420px;padding:28px 22px;border-radius:22px;background:rgba(56,189,248,.1);border:2px solid #38bdf8;box-shadow:0 0 36px rgba(56,189,248,.25)"><div style="font-size:54px;margin-bottom:12px">🔒🛡️</div><h2 style="font-size:25px;font-weight:900;color:#fff;margin:0 0 10px">تأكد من أن البرنامج مغلق 🔒</h2><p style="font-size:14px;color:#cbd5e1;line-height:1.8;margin:0">تم إيقاف الفيديو لأنه رُصد خروجك من الشاشة الكاملة أو من نافذة المنصة أو سحب الستارة العلوية. أغلق أي برنامج تسجيل أو تصوير ثم اضغط ✕ بالأعلى لاستئناف المشاهدة.</p></div>');
+  host.appendChild(el);
+  el.querySelector("[data-x]").onclick=()=>vpShieldClose(mode);
+}
+function vpShieldClose(mode){
+  vpRemoveShield();
+  if(mode==="capture"){closeVideo();return}                         /* بعد مخالفة التصوير: العودة لصفحة المحاضرة */
+  vpResume();                                                       /* بعد ستارة الخروج: استئناف نفس المشاهدة بدون احتساب مشاهدة جديدة */
+  if(vpOn()&&!$("player").classList.contains("pdfm")&&!$("player").classList.contains("isfs"))enterFs();
+}
+function vpLeave(){                                                 /* خروج من الفيديو/النافذة/ملء الشاشة أو سحب الستارة */
+  if(!vpOn()||document.getElementById("labSecurityShield"))return;
+  vpPause();clipClear();vpShield("leave");
+}
+function vpCapture(why){                                            /* أزرار الصوت / PrintScreen / تسجيل الشاشة */
+  if(!vpOn())return;
+  vpPause();clipClear();
+  const x=document.getElementById("labSecurityShield");if(!x||x.dataset.mode!=="capture")vpShield("capture");
+  if(Date.now()-VIO_T>2500){VIO_T=Date.now();
+    api("logViolation",{adminPass:devAP(),code:CUR.code,name:CUR.name,phone:CUR.phone,grade:CUR.grade,lesson:($("vTitle").textContent||"")+" — "+why}).then(r=>{
+      if(r&&r.ok&&r.today!=null){const c=document.getElementById("labVioCnt");if(c)c.textContent="مخالفات اليوم: "+r.today+" من "+(r.limit||3)}})}
+}
+$("guardBtn").onclick=()=>{document.body.classList.remove("guarded");vpResume()};
+const VP_KEYS=["audiovolumedown","audiovolumeup","volumedown","volumeup","printscreen","snapshot"];
+function vpCapKey(e){
+  const k=(typeof e.key==="string"?e.key:"").toLowerCase(),c=(typeof e.code==="string"?e.code:"").toLowerCase();
+  return VP_KEYS.indexOf(k)>-1||VP_KEYS.indexOf(c)>-1||e.keyCode===44||e.keyCode===174||e.keyCode===175||(e.metaKey&&e.shiftKey&&(k==="s"||/^digit[345]$/.test(c)));
+}
+document.addEventListener("keydown",e=>{if(vpOn()&&vpCapKey(e)){e.preventDefault();vpCapture("زر تصوير أو صوت")}},true);
+document.addEventListener("keyup",e=>{if(vpOn()&&vpCapKey(e))vpCapture("زر تصوير أو صوت")},true);
+window.addEventListener("blur",()=>setTimeout(()=>{const a=document.activeElement;if(a&&a.tagName==="IFRAME")return;if(!document.hasFocus())vpLeave()},80));
+document.addEventListener("visibilitychange",()=>{if(document.hidden)vpLeave()});
+window.addEventListener("pagehide",vpLeave);
+function vpFsChange(){const on=!!fsEl();if(on){VP_FS=true;return}if(VP_FS){VP_FS=false;vpLeave()}}
+document.addEventListener("fullscreenchange",vpFsChange);document.addEventListener("webkitfullscreenchange",vpFsChange);
+/* تعطيل getDisplayMedia أثناء الفيديو فقط */
+try{const md=navigator.mediaDevices;if(md&&md.getDisplayMedia){const og=md.getDisplayMedia.bind(md);
+  md.getDisplayMedia=function(){if(vpOn()){vpCapture("محاولة تسجيل الشاشة");return Promise.reject(new DOMException("Permission denied","NotAllowedError"))}return og.apply(md,arguments)}}}catch(e){}
+/* منع النسخ والاختصارات (كما كان سابقًا) — لا علاقة له بالتصوير أو الخروج */
 document.addEventListener("keydown",e=>{
   const k=(typeof e.key==="string"?e.key:"").toLowerCase();if(!k)return;
-  if(k==="printscreen"||k==="snapshot"||(e.metaKey&&e.shiftKey&&k==="s")){e.preventDefault();clipClear();guardOn();return}
   if((e.ctrlKey||e.metaKey)&&["c","x","a","p","s","u"].includes(k)&&!isTyping()){e.preventDefault()}
 },true);
-document.addEventListener("keyup",e=>{const k=(typeof e.key==="string"?e.key:"").toLowerCase();if(k==="printscreen"||k==="snapshot"){clipClear();guardOn()}},true);
 ["copy","cut"].forEach(t=>document.addEventListener(t,e=>{if(!isTyping())e.preventDefault()}));
+
+/* ===== الحظر التلقائي (3 مخالفات في اليوم): طرد الطالب فورًا ===== */
+const BAN_MSG="🚫 تم حظر حسابك تلقائيًا بسبب تكرار مخالفة التصوير (3 مرات في اليوم). تواصل مع المستر لفك الحظر.";
+let BAN_BUSY=false;
+function banHit(){if(CUR&&!CUR.dev)kickBanned()}
+function kickBanned(){
+  if(BAN_BUSY)return;BAN_BUSY=true;
+  try{vpRemoveShield();closeVideo();if(EXR){clearInterval(EXR.tick);EXR=null}$("exModal").classList.add("hidden");closeForum()}catch(e){}
+  const who=CUR;store.del(K_SESS);CUR=null;try{hbStop()}catch(e){}
+  authTab("login");show("regScreen");$("l_idErr").textContent="";$("l_passErr").textContent=BAN_MSG;
+  const a=$("actWa");a.href=waLink(`أريد فك حظر حسابي في منصة المعمل. الاسم: ${who?who.name:""} — كود الطالب: ${who?who.code:""}`);a.textContent="تواصل مع المستر لفك الحظر 📲";a.classList.remove("hidden");
+  setTimeout(()=>{BAN_BUSY=false},1500);
+}
 
 /* ===================== إضافة وحذف الحصص من لوحة المعلم (addLesson / delLesson) ===================== */
 /* الجدول المنشور CSV يتأخر في التحديث بضع دقائق، لذلك تُحفظ تعديلات المعلم مؤقتًا (30 دقيقة) وتُطبَّق فوق نسخة الجدول حتى تظهر فيها */
@@ -1654,14 +2020,14 @@ let VIO=[];
 async function loadVio(){const s=$("vioStatus");s.textContent="جارٍ التحميل...";
   const r=await api("violations",{adminPass:ADMIN_PASS});if(!r.ok){s.textContent=r.error==="network"?"تعذّر الاتصال بالخادم":"تعذّر التحميل";return}
   VIO=Array.isArray(r.violations)?r.violations:[];s.textContent=VIO.length?`عدد الطلاب المخالفين: ${VIO.length}`:"لا توجد مخالفات ✅";
-  $("vioBody").innerHTML=VIO.map(v=>`<tr><td>${esc(v.name)}</td><td dir="ltr">${esc(v.phone)}</td><td>${esc(v.lesson)}</td><td>${esc(v.count)}</td><td>${esc(v.at)}</td><td><button class="btn ghost" type="button" data-vd="${esc(v.code)}">تعطيل الحساب</button></td></tr>`).join("")}
+  $("vioBody").innerHTML=VIO.map(v=>`<tr><td>${esc(v.name)}</td><td dir="ltr">${esc(v.phone)}</td><td>${esc(v.lesson)}</td><td>${esc(v.count)}</td><td>${esc(v.today!=null?v.today:0)} / 3</td><td>${esc(v.at)}</td><td style="white-space:nowrap"><button class="btn ghost" type="button" data-vd="${esc(v.code)}">تعطيل الحساب</button> <button class="btn green sm" type="button" data-vu="${esc(v.code)}">🔓 فك الحظر</button></td></tr>`).join("")}
 $("tbVio").onclick=()=>tab("vio");$("vioRefresh").onclick=loadVio;
 $("vioClear").onclick=function(){armed(this,async()=>{const r=await api("clearViolations",{adminPass:ADMIN_PASS});if(r.ok)loadVio();else $("vioStatus").textContent="تعذّر مسح السجل"})};
 $("vioBody").addEventListener("click",async e=>{const b=e.target.closest("[data-vd]");if(!b)return;b.disabled=true;
   const r=await api("setStatus",{adminPass:ADMIN_PASS,code:b.dataset.vd,active:false});b.textContent=r.ok?"تم التعطيل ✓":"فشل";if(!r.ok)b.disabled=false});
 /* ===================== الامتحانات الإلكترونية بالصور + قفل الحصص بالنجاح + إشعار ولي الأمر ===================== */
 /* الأسئلة والإجابات الصحيحة في ورقة «الامتحانات»؛ الإجابات لا تصل المتصفح، والتصحيح داخل Code.gs عند التسليم */
-var EXAMS=null,EXERR=false,EXFOR="",EXR=null,EXADM=[],EXED=null;
+var EXAMS=null,EXERR=false,EXFOR="",EXR=null,EXADM=[],EXED=null,HWS=null,HWERR=false,HWADM=[],HWR=null,HWED=null;
 const EX_GL={1:"1 ثانوي",2:"2 ثانوي",3:"3 ثانوي",4:"2 بكالوريا"},EX_L=["أ","ب","ج","د"];
 const exById=id=>(EXAMS||[]).find(x=>x.id===id);
 const exImg=id=>"https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w1600";
@@ -1673,7 +2039,7 @@ function exLessonOpts(g,sel){let h='<option value="">امتحان شامل عا�
   if(!found)h+='<option value="'+esc(sel)+'" selected>محاضرة غير موجودة حاليًا</option>';return h}
 function exLessonFill(sel){const s=$("exLesson");if(!s)return;s.innerHTML=exLessonOpts($("exGrade").value,sel===undefined?s.value:sel)}
 function exLessonLabel(x){if(!x.lesson)return"🌐 امتحان شامل";const f=exFindLesson(x.grade,x.lesson);return f?"📌 "+esc(f.l.t):"📌 محاضرة محذوفة (يظهر ضمن الشاملة)"}
-function exSync(){const c=CUR?CUR.code:"";if(c!==EXFOR){EXFOR=c;EXAMS=null;EXERR=false}}
+function exSync(){const c=CUR?CUR.code:"";if(c!==EXFOR){EXFOR=c;EXAMS=null;EXERR=false;HWS=null;HWERR=false}}
 
 /* ---- تعديلات «الامتحان المطلوب» تُحفظ مؤقتًا (30 دقيقة) فوق نسخة الجدول المنشورة حتى تتحدّث ---- */
 var RQ_KEY="lab_rq_overlay",RQ_TTL=30*60*1000;
@@ -1683,23 +2049,36 @@ function rqSet(g,u,l,r){const o=rqLoad();o[rqKey(g,u,l)]={r,ts:Date.now()};store
 function rqApply(D){const o=rqLoad();[1,2,3,4].forEach(g=>(D[g]||[]).forEach(u=>u.lessons.forEach(l=>{const e=o[rqKey(g,u,l)];if(e)l.req=e.r})))}
 
 /* ---- قفل الحصة: مقفلة حتى النجاح (حساب المطور مفتوح دائمًا) ---- */
-function lessonLock(l){if(!l||!l.req||!CUR||CUR.dev)return null;if(EXAMS===null)return{pending:true};const x=exById(l.req);return x&&!x.passed?x:null}
+function lessonLock(l){if(!l||!l.req||!CUR||CUR.dev)return null;if(String(l.req).charAt(0)==="H")return null;if(EXAMS===null)return{pending:true};const x=exById(l.req);return x&&!x.passed?x:null}
+function hwOf(l,i){
+  const u=CUR&&DATA[CUR.grade]&&DATA[CUR.grade].units[i];if(!u||!HWS)return null;
+  const k=exLKey(u,l);
+  return HWS.find(h=>h.lesson===k)||((l.req&&String(l.req).charAt(0)==="H")?(HWS.find(h=>h.id===l.req)||null):null)}
+function hwOfLesson(l){const D=CUR&&DATA[CUR.grade];if(!D)return null;for(let i=0;i<D.units.length;i++){if(D.units[i].lessons.indexOf(l)>-1)return hwOf(l,i)}return null}
 function lActs(l,i,j){
   const lk=lessonLock(l);
   if(lk){return lk.pending?`<div class="lockb">🔒 مقفلة — ${EXERR?"تعذّر التحقق من الامتحان المطلوب، أعد تحميل الصفحة":"جارٍ التحقق من الامتحان المطلوب..."}</div>`
     :`<div class="lockb">🔒 مقفلة — اجتز امتحان (${sEsc(lk.title)}) أولًا</div><button class="btn exgo" type="button" data-ex="${sEsc(lk.id)}">📝 ادخل الامتحان الآن</button>`}
-  const x=l.req?exById(l.req):null;
-  const tag=!l.req?"":CUR.dev?'<div class="passb">🔓 مفتوحة للمطور — مرتبطة بامتحان</div>':x?`<div class="passb">✅ اجتزت امتحان (${sEsc(x.title)})</div>`:"";
+  const isH=String(l.req||"").charAt(0)==="H",x=(l.req&&!isH)?exById(l.req):null;
+  const tag=(!l.req||isH)?"":CUR.dev?'<div class="passb">🔓 مفتوحة للمطور — مرتبطة بامتحان</div>':x?`<div class="passb">✅ اجتزت امتحان (${sEsc(x.title)})</div>`:"";
+  const hw=hwOf(l,i),hwLock=!!hw&&!hw.done&&!CUR.dev;
+  const hwTag=!hw?"":hwLock?'<div class="lockb">🔒 يجب حل الواجب أولًا لفتح فيديو الشرح</div>'
+    :(CUR.dev&&!hw.done)?'<div class="passb">🔓 مفتوح للمطور — للمحاضرة واجب</div>'
+    :hw.done?`<div class="passb">✅ سلّمت الواجب — درجتك ${hw.score} / ${hw.count}</div>`:"";
+  const hwBtn=!hw?"":`<button class="btn exgo" type="button" data-hw="${sEsc(hw.id)}">${hw.done?"🔁 إعادة حل الواجب":CUR.dev?"📚 معاينة الواجب":"📚 حل الواجب أولًا"}</button>`;
   const lk2=(h,t)=>okL(h)?`<a class="btn ghost" href="${sEsc(h)}" target="_blank" rel="noopener">${t}</a>`:`<button class="btn ghost" type="button" disabled>${t}</button>`;
-  return tag+(l.video?`<button class="btn blue" type="button" data-v="${i}-${j}">▶ مشاهدة فيديو الحصة</button>`:`<button class="btn blue" type="button" disabled>▶ الفيديو قريبًا</button>`)
+  const vid=hwLock?`<button class="btn blue" type="button" disabled>🔒 فيديو الشرح — بعد حل الواجب</button>`
+    :l.video?`<button class="btn blue" type="button" data-v="${i}-${j}">▶ مشاهدة فيديو الحصة</button>`:`<button class="btn blue" type="button" disabled>▶ الفيديو قريبًا</button>`;
+  return tag+hwTag+hwBtn+vid
     +(okL(l.pdf)?`<button class="btn ghost" type="button" data-p="${i}-${j}">📄 فتح المذكرة PDF</button>`:`<button class="btn ghost" type="button" disabled>📄 فتح المذكرة PDF</button>`)+lk2(l.quiz,"✎ حل اختبار الحصة")+exLessonCard(l,i)}
-function exStatusHtml(x){if(x.pending)return `<div class="exst">⏳ جاري تصحيح المقالي — برجاء الانتظار</div>`;
+function exStatusHtml(x){if(x.pending)return `<div class="exst">⏳ تم استلام إجاباتك — سيتم تصحيح المقالي وإعلان النتيجة النهائية خلال 42 ساعة</div>`;
   if(x.passed)return `<div class="passb">✅ اجتزت الامتحان — درجتك: ${x.passScore!=null?x.passScore:x.best} / ${x.max}</div>`;
   if(x.tries)return `<div class="exst bad">❌ راسب (درجتك: ${x.lastScore!=null?x.lastScore:x.best} / ${x.max}) — اضغط لإعادة الامتحان واجتياز درجة النجاح</div>`;
   if(x.inProgress)return '<span class="exst">⏳ محاولة جارية</span>';
   return ""}
 function exBtnHtml(x,first){
   return x.canTake?`<button class="btn" type="button" data-ex="${sEsc(x.id)}">${x.inProgress?"متابعة الامتحان ⏳":x.tries?"🔁 إعادة الامتحان":first}</button>`
+    :x.pending?`<button class="btn ghost" type="button" disabled>⏳ بانتظار تصحيح المقالي</button>`
     :`<button class="btn ghost" type="button" disabled>🔒 أُقفل الامتحان — تم اجتيازه</button>`}
 function exLessonCard(l,i){
   if(!EXAMS||!CUR||!DATA[CUR.grade])return"";
@@ -1724,7 +2103,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-ex]");if(b
 
 /* ---- شاشة الامتحان ---- */
 const exShow=h=>{$("exModal").classList.remove("hidden");$("exBox").innerHTML=h;$("exBox").scrollTop=0;$("exModal").scrollTop=0};
-function exClose(){if(EXR&&EXR.running&&!EXR.done)return;if(EXR&&EXR.tick)clearInterval(EXR.tick);EXR=null;$("exModal").classList.add("hidden");$("exBox").classList.remove("wide");$("exBox").innerHTML="";const c=$("exConf");c.getContext("2d").clearRect(0,0,c.width,c.height)}
+function exClose(){if(EXR&&EXR.running&&!EXR.done)return;if(EXR&&EXR.tick)clearInterval(EXR.tick);EXR=null;HWR=null;$("exModal").classList.add("hidden");$("exBox").classList.remove("wide");$("exBox").innerHTML="";const c=$("exConf");c.getContext("2d").clearRect(0,0,c.width,c.height)}
 function exOpen(id){
   if(!CUR||(EXR&&EXR.running&&!EXR.done))return;
   const x=exById(id);if(!x)return;EXR=null;
@@ -1760,7 +2139,7 @@ function exQShow(){
   const n=EXR.cur,q=EXR.Q[n],N=EXR.Q.length,es=q.t==="essay",e=EXR.ess[n]||{};
   $("exMain").innerHTML=`<div class="exqhd"><b>السؤال رقم ${n+1}:</b><span><span class="exbg ${es?"es":""}">${es?"سؤال مقالي":"اختيار من متعدد"}</span> <span class="exbg pt">درجة السؤال (${q.pts||1})</span></span></div>
   <img class="exqi" data-z="1" src="${exImg(q.i)}" alt="صورة السؤال ${n+1}" referrerpolicy="no-referrer" draggable="false">
-  ${es?`<textarea class="exta" id="exTa" placeholder="اكتب إجابتك هنا...">${esc(e.t||"")}</textarea><input type="file" accept="image/*" class="hidden" id="exEf"><button class="btn blue full" type="button" id="exEb">📷 إرفاق صورة الحل</button><div id="exEp">${e.i?`<img class="exqp" src="${exImg(e.i)}" alt="صورة الحل">`:""}</div><p class="err" id="exEe"></p>`
+  ${es?`<textarea class="exta" id="exTa" placeholder="اكتب إجابتك هنا...">${esc(e.t||"")}</textarea><input type="file" accept="image/*" class="hidden" id="exEf"><button class="btn blue full" type="button" id="exEb">📷 رفع صورة الحل</button><div id="exEp">${e.i?`<img class="exqp" src="${exImg(e.i)}" alt="صورة الحل">`:""}</div><p class="err" id="exEe"></p>`
   :`<div class="exopts col">${EX_L.map((L,k)=>`<button class="exo${EXR.ans[n]===k?" on":""}" type="button" data-q="${n}" data-o="${k}"><b>${L}</b>${q.o[k]&&q.o[k]!==L?`<span>${esc(q.o[k])}</span>`:""}</button>`).join("")}</div>`}
   <div class="exnv"><button class="btn ghost" type="button" data-nv="-1"${n?"":" disabled"}>« السابق</button><button class="btn" type="button" data-nv="1"${n<N-1?"":" disabled"}>التالي »</button></div>
   <button class="btn green full exSendB" type="button" style="margin-top:10px">✈️ تسليم الامتحان</button>`;
@@ -1770,7 +2149,7 @@ function exQShow(){
     $("exEf").onchange=async function(){const f=this.files[0];if(!f)return;const b=$("exEb"),er=$("exEe");er.textContent="";b.disabled=true;b.textContent="جارٍ رفع الصورة...";
       try{const d=await exCompress(f),u=await api("essayUpload",{examId:EXR.id,code:CUR.code,deviceId:getDeviceId(),adminPass:devAP(),data:d});
         if(!u||!u.ok)throw 0;(EXR.ess[n]=EXR.ess[n]||{}).i=u.img;exSave();$("exEp").innerHTML=`<img class="exqp" src="${exImg(u.img)}" alt="صورة الحل">`;exPal()}
-      catch(_){er.textContent="تعذّر رفع الصورة، جرّب مرة أخرى."}b.disabled=false;b.textContent="📷 إرفاق صورة الحل"}}
+      catch(_){er.textContent="تعذّر رفع الصورة، جرّب مرة أخرى."}b.disabled=false;b.textContent="📷 رفع صورة الحل"}}
   exPal()}
 function exTick(){
   if(!EXR||!EXR.running)return;
@@ -1804,9 +2183,26 @@ function exParentWa(title,sc,mx,pass){
   return waLink(`السلام عليكم ورحمة الله وبركاته،\nولي أمر الطالب/ـة: ${CUR.name}\n\nنُحيطكم علمًا بأن الطالب/ـة لم يجتز امتحان «${title}» على منصة المعمل - د. بيتر مجدي.\n📊 الدرجة: ${sc} من ${mx} (درجة النجاح: ${pass})\n\nنرجو متابعة الطالب/ـة وتشجيعه على المذاكرة والمحاولة من جديد. شكرًا لحضرتكم.`,num)}
 function exReview(r){
   const E=EXR,rv=Array.isArray(r.review)?r.review:[];
-  exShow('<h3 style="text-align:center">تفاصيل الإجابات</h3>'+E.Q.map((q,n)=>{const v=rv[n]||{},es=q.t==="essay",mine=es?((E.ess[n]&&E.ess[n].t)||"—"):(EX_L[E.ans[n]]||"لم تجب"),ok=v.correct!=null&&!es?(EX_L[v.correct]===mine):null;
-    return `<div class="exrv"><b>سؤال ${n+1}</b> <span class="exbg ${es?"es":""}">${es?"مقالي":"اختيار من متعدد"}</span><img class="exqp" data-z="1" src="${exImg(q.i)}" alt=""><div class="${ok===false||mine==="لم تجب"?"w":ok?"r":""}">إجابتك: ${esc(mine)}</div>${es&&E.ess[n]&&E.ess[n].i?`<img class="exqp" src="${exImg(E.ess[n].i)}" alt="">`:""}${v.correct!=null&&!es?`<div class="r">الإجابة الصحيحة: ${EX_L[v.correct]}</div>`:""}${v.score!=null&&es?`<div class="r">درجتك: ${esc(v.score)} / ${q.pts||1}</div>`:""}${v.model?`<div class="ex"><b>الإجابة والتفسير:</b><br>${esc(v.model)}</div>`:""}</div>`}).join("")+'<button class="btn ghost full" id="exBk" type="button">رجوع للنتيجة</button>');
-  $("exBk").onclick=()=>exResult(r)}
+  showMistakes(rv,{Q:E.Q,es:E.ess},()=>exResult(r))}
+/* ===== «شوف أخطاءك»: يُستخدم للامتحان والواجب معًا ===== */
+function mkCard(v,i,ctx){
+  const q=ctx&&ctx.Q?ctx.Q[i]:null,es=v.t==="essay",img=(q&&q.i)?`<img class="exqp" data-z="1" src="${exImg(q.i)}" alt="" referrerpolicy="no-referrer">`:"";
+  if(es){const a=(ctx&&ctx.es&&ctx.es[i])||{};
+    return `<div class="exrv"><b>سؤال ${v.n}</b> <span class="exbg es">مقالي</span>${img}<div><b>إجابتك:</b> ${esc(a.t||"—")}</div>${a.i?`<img class="exqp" data-z="1" src="${exImg(a.i)}" alt="">`:""}${v.model?`<div class="ex"><b>✅ الإجابة النموذجية:</b><br>${esc(v.model)}</div>`:""}<div class="note" style="text-align:right">⏳ درجة المقالي تُضاف بعد تصحيح المعلم.</div></div>`}
+  const o=(q&&q.o)?q.o:[],ok=!!v.ok,un=v.mine==null||v.mine<0;
+  const chips=EX_L.map((L,k)=>{const good=v.correct===k,bad=!ok&&v.mine===k,t=(o[k]&&o[k]!==L)?" — "+esc(o[k]):"";
+    return `<span class="mk-o${good?" good":bad?" bad":""}">${L}${t}${good?" ✅":bad?" ❌":""}</span>`}).join("");
+  const lines=ok?`<div class="r">✅ إجابتك صحيحة: ${esc(v.mineL)}</div>`
+    :un?`<div class="w">❌ لم تُجب عن هذا السؤال</div><div class="r">✅ الإجابة الصحيحة: ${esc(v.correctL)}</div>`
+    :`<div class="w">❌ إجابتك: ${esc(v.mineL)}</div><div class="r">✅ الإجابة الصحيحة: ${esc(v.correctL)}</div>`;
+  return `<div class="exrv ${ok?"mk-ok":"mk-bad"}"><b>سؤال ${v.n}</b>${img}<div class="mk-opts">${chips}</div>${lines}${v.exp?`<div class="ex"><b>💡 التفسير:</b><br>${esc(v.exp)}</div>`:""}</div>`}
+function showMistakes(rv,ctx,back){
+  const mcq=rv.filter(v=>v.t!=="essay"),wrong=mcq.filter(v=>!v.ok).length;
+  exShow('<h3 style="text-align:center">🔍 شوف أخطاءك</h3><div class="mk-sum'+(wrong?"":" all")+'">'+(wrong?`❌ أخطأت في ${wrong} من ${mcq.length} سؤال — راجع إجاباتك وتعلّم منها`:`🎉 كل إجاباتك الاختيارية صحيحة!`)+'</div>'
+    +(wrong?'<button class="btn ghost full" id="mkTg" type="button" style="margin-top:6px">عرض الأسئلة الخاطئة فقط</button>':"")
+    +'<div id="mkList">'+rv.map((v,i)=>mkCard(v,i,ctx)).join("")+'</div><button class="btn full" id="mkBk" type="button">رجوع للنتيجة</button>');
+  if($("mkTg"))$("mkTg").onclick=function(){const on=$("mkList").classList.toggle("mkonly");this.textContent=on?"عرض كل الأسئلة":"عرض الأسئلة الخاطئة فقط"};
+  $("mkBk").onclick=back}
 function exResult(r){
   const E=EXR,sc=r.score,mx=r.max,pass=r.pass,lessons=[],N=E.Q.length;let ans=0;E.Q.forEach((q,n)=>{if(exAnsd(n))ans++});
   if(r.passed&&CUR&&DATA[CUR.grade])DATA[CUR.grade].units.forEach(u=>u.lessons.forEach(l=>{if(l.req===E.id)lessons.push(l.t)}));
@@ -1815,15 +2211,15 @@ function exResult(r){
   const pv=r.preview?'<p class="note">👁️ معاينة المطور — لم تُسجَّل هذه الدرجة.</p>':"";
   const md=EX_MEDALS[r.medal],mb=md?`<div class="medalb md-${r.medal}">${md[0]} الوسام ${md[1]} — ${r.preview?"(معاينة) ":""}دخلت لوحة الشرف!</div>`:"";
   const pend=!!r.pending,left=r.left!=null?r.left:(!pend&&!r.passed&&!r.perfect?1:0);
-  const st=pend?'<b class="gd">جاري تصحيح المقالي<br>برجاء الانتظار</b>':r.perfect?'<b class="gd">🏆 تقفيل</b>':r.passed?'<b class="gn">ناجح<br><small>بالتوفيق</small></b>':'<b class="rd">راسب</b>';
+  const st=pend?'<b class="gd">⏳ بانتظار التصحيح</b>':r.perfect?'<b class="gd">🏆 تقفيل</b>':r.passed?'<b class="gn">ناجح<br><small>بالتوفيق</small></b>':'<b class="rd">راسب</b>';
   const tiles=`<div class="extl"><div><small>عدد الأسئلة</small><b>${N}</b></div><div><small>المجاب عنها</small><b>${ans}</b></div><div><small>نسبة المجاب عنه</small><b>${(ans/N*100).toFixed(2)}%</b></div><div><small>درجة الامتحان</small><b dir="ltr">${sc}/${mx}</b></div><div><small>النتيجة</small>${st}</div><div><small>عدد المحاولات المتاحة</small><b>${left}</b><small>محاولة</small></div></div>`;
-  let h=(pend?'<div class="exwarn">⚠️ هذه الدرجة بدون تصحيح المقالي، سيتم تصحيح الدرجة بعد إضافة درجة المقالي في أسرع وقت</div>':"")+'<h2 style="text-align:center">نتيجة الامتحان</h2>';
+  let h=(pend?'<div class="expend">⏳ تم استلام إجاباتك — سيتم تصحيح الأسئلة المقالية وإعلان النتيجة النهائية خلال 42 ساعة.<small>الدرجة الظاهرة الآن للأسئلة الاختيارية فقط وستُحدَّث بعد تصحيح المقالي.</small></div>':"")+'<h2 style="text-align:center">نتيجة الامتحان</h2>';
   if(r.perfect&&!pend)h+=`<div class="exres gold"><div class="exemo">🏆👑🦁</div><h2>إيه يا ابن اللعيبة! 🔥👏 قفّلت الامتحان!</h2>${mb}${unl}</div>`;
   h+=tiles;
   if(!pend&&!r.passed&&!r.perfect&&!r.preview)h+=`<a class="btn exwa" target="_blank" rel="noopener" href="${esc(exParentWa(E.title,sc,mx,pass))}">📲 أرسل تقرير النتيجة لولي الأمر (واتساب)</a>`;
   if(!r.perfect)h+=mb+unl;
-  h+=pv+late+'<button class="btn blue full" id="exRv" type="button">👁️ تفاصيل الإجابات</button><button class="btn ghost full" id="exOk" type="button">العودة للمحاضرات</button>';
-  exShow(h);$("exOk").onclick=exClose;$("exRv").onclick=()=>exReview(r);if(r.perfect&&!pend)exConfetti()}
+  h+=pv+late+((Array.isArray(r.review)&&r.review.length)?'<button class="btn exgo full" id="exRv" type="button">🔍 شوف أخطاءك</button>':"")+'<button class="btn ghost full" id="exOk" type="button">العودة للمحاضرات</button>';
+  exShow(h);$("exOk").onclick=exClose;if($("exRv"))$("exRv").onclick=()=>exReview(r);if(r.perfect&&!pend)exConfetti()}
 function exConfetti(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const c=$("exConf"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
@@ -1850,11 +2246,12 @@ $("tabEs").addEventListener("click",async e=>{
 
 /* ---- لوحة التحكم: «📝 إدارة الامتحانات» + قائمة الامتحان المطلوب في الحصص ---- */
 function nlReqOpts(g,sel,keep){
-  const L=EXADM.filter(x=>String(x.grade)===String(g));
-  let h='<option value="">بدون شرط</option>'+L.map(x=>`<option value="${esc(x.id)}"${x.id===sel?" selected":""}>${esc(x.title)}</option>`).join("");
-  if(keep&&sel&&!L.some(x=>x.id===sel))h+=`<option value="${esc(sel)}" selected>امتحان آخر (${esc(sel)})</option>`;return h}
+  const L=EXADM.filter(x=>String(x.grade)===String(g)),H=HWADM.filter(x=>String(x.grade)===String(g));
+  let h='<option value="">بدون شرط</option>'+L.map(x=>`<option value="${esc(x.id)}"${x.id===sel?" selected":""}>${esc(x.title)}</option>`).join("")
+    +(H.length?'<optgroup label="📚 الواجبات (التسليم يفتح الفيديو)">'+H.map(x=>`<option value="${esc(x.id)}"${x.id===sel?" selected":""}>📚 ${esc(x.title)}</option>`).join("")+'</optgroup>':"");
+  if(keep&&sel&&!L.some(x=>x.id===sel)&&!H.some(x=>x.id===sel))h+=`<option value="${esc(sel)}" selected>${String(sel).charAt(0)==="H"?"واجب آخر":"امتحان آخر"} (${esc(sel)})</option>`;return h}
 function nlReqFill(){const s=$("nlReq");if(!s)return;const v=s.value;s.innerHTML=nlReqOpts($("nlGrade").value,v,false)}
-async function exAdminLoad(){const r=await api("examAdminList",{adminPass:ADMIN_PASS});if(r&&r.ok)EXADM=Array.isArray(r.exams)?r.exams:[];return r}
+async function exAdminLoad(){const [r,h]=await Promise.all([api("examAdminList",{adminPass:ADMIN_PASS}),api("hwAdminList",{adminPass:ADMIN_PASS})]);if(r&&r.ok)EXADM=Array.isArray(r.exams)?r.exams:[];if(h&&h.ok)HWADM=Array.isArray(h.hws)?h.hws:[];return r}
 function exAdminInit(){if(!EXED)exFormReset();exAdminLoad().then(()=>{exAdminList();nlReqFill();exLessonFill()})}
 const exQBlank=()=>({img:"",data:"",o:EX_L.slice(),a:-1,t:"mcq",pts:1,model:""});
 function exFormReset(){
@@ -1896,7 +2293,7 @@ $("exGen").onclick=()=>{const n=Math.min(60,Math.max(1,parseInt(toLatin($("exCnt
 $("exAddQ").onclick=()=>{if(EXED.qs.length>=60){$("exErr").textContent="الحد الأقصى 60 سؤالًا";return}EXED.qs.push(exQBlank());exQsRender()};
 $("exCancelEdit").onclick=exFormReset;$("tbEx").onclick=()=>tab("ex");
 function exBusySet(on,t){$("exBusy").classList.toggle("hidden",!on);$("exBusyTxt").textContent=t||"";["exSave","exGen","exAddQ"].forEach(i=>$(i).disabled=on)}
-const exErrTxt=c=>({denied:"رُفض الطلب، أعد تسجيل دخول المطور",network:"تعذّر الاتصال بالخادم",bad_image:"إحدى الصور غير صالحة",too_big:"إحدى الصور أكبر من المسموح",bad_minutes:"مدة الامتحان يجب أن تكون بين 1 و300 دقيقة",bad_pass:"درجة النجاح يجب أن تكون بين 1 وعدد الأسئلة",bad_questions:"بيانات الأسئلة غير مكتملة",missing:"الامتحان غير موجود"}[c]||("تعذّر التنفيذ"+(c?" ("+c+")":"")+" — تأكد من لصق Code.gs الجديد ونشره كإصدار جديد"));
+const exErrTxt=c=>({denied:"رُفض الطلب، أعد تسجيل دخول المطور",network:"تعذّر الاتصال بالخادم",bad_image:"إحدى الصور غير صالحة",too_big:"إحدى الصور أكبر من المسموح",bad_minutes:"مدة الامتحان يجب أن تكون بين 1 و300 دقيقة",bad_pass:"درجة النجاح يجب أن تكون بين 1 وعدد الأسئلة",bad_questions:"بيانات الأسئلة غير مكتملة",missing:"الامتحان غير موجود",already_graded:"تم تصحيح هذا السؤال من قبل",bad_score:"الدرجة غير صحيحة"}[c]||("تعذّر التنفيذ"+(c?" ("+c+")":"")+" — تأكد من لصق Code.gs الجديد ونشره كإصدار جديد"));
 $("exSave").onclick=async()=>{
   const er=$("exErr"),ms=$("exMsg");er.textContent="";ms.textContent="";
   const title=$("exTitle").value.trim(),minutes=parseInt(toLatin($("exMin").value),10),pass=parseInt(toLatin($("exPass").value),10),N=EXED.qs.length;
@@ -1944,6 +2341,127 @@ $("nlList").addEventListener("change",async e=>{
   l.req=s.value;rqSet(g,u,l,l.req);nlRerender();
   ms.style.color="#22c55e";ms.textContent=l.req?"✓ تم ربط الحصة بالامتحان — ستظهر مقفلة للطلاب حتى ينجحوا فيه.":"✓ أُزيل شرط الامتحان من الحصة."});
 
+/* ===================== الواجب الاختياري السريع (بدون صور) ===================== */
+async function hwLoad(){
+  if(!CUR||!STUDENTS_API_URL)return;
+  const r=await api("hwList",{code:CUR.code,deviceId:getDeviceId(),adminPass:devAP()});
+  if(r&&r.ok){HWS=Array.isArray(r.hws)?r.hws:[];HWERR=false}else HWERR=true;   /* عند الفشل تبقى الحصص مفتوحة (الخادم القديم بلا واجبات) */
+  exRefreshLocks()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-hw]");if(b&&b.closest("#units"))hwOpen(b.dataset.hw)});
+async function hwOpen(id){
+  if(!CUR||(EXR&&EXR.running&&!EXR.done))return;
+  exShow('<div class="nl-busy" style="margin:40px 0"><span class="nl-spin"></span><span>جارٍ تحميل الواجب...</span></div>');
+  const r=await api("hwGet",{hwId:id,code:CUR.code,deviceId:getDeviceId(),adminPass:devAP()});
+  if(!r||!r.ok){const m={network:"تعذّر الاتصال بالخادم، حاول مرة أخرى.",maintenance:"🛠️ المنصة في وضع الصيانة مؤقتًا، حاول بعد قليل.",device_locked:"هذا الحساب مقفل على جهاز آخر.",forbidden:"هذا الواجب غير متاح لصفك.",missing:"الواجب غير موجود أو تم حذفه."}[r&&r.error]||"تعذّر تحميل الواجب، حاول مرة أخرى.";
+    exShow(`<h3>تعذّر فتح الواجب</h3><p class="note">${esc(m)}</p><button class="btn ghost full" id="hwX" type="button">رجوع</button>`);$("hwX").onclick=exClose;return}
+  const h=r.hw;HWR={id:h.id,title:h.title,lesson:h.lesson,count:h.count,ans:new Array(h.count).fill(-1),sent:false,warned:false};hwRender()}
+function hwProg(){const H=HWR;if(!H||!$("hwPc"))return;const a=H.ans.filter(x=>x>=0).length,p=Math.round(a/H.count*100);$("hwPc").textContent=`${p}% — أجبت عن ${a} من ${H.count} سؤال`;$("hwPgF").style.width=p+"%"}
+function hwRender(){
+  const H=HWR;
+  exShow(`<h3>📚 ${esc(H.title)}</h3><div class="exinfo"><span>❓ ${H.count} سؤال</span><span>👆 اضغط الإجابة لكل سؤال</span><span>♾️ بدون وقت</span></div>
+  <div class="hwpg"><i id="hwPgF"></i></div><div class="note" id="hwPc" style="margin:4px 0 8px"></div>
+  ${H.ans.map((a,n)=>`<div class="hwq"><b>سؤال ${n+1}</b><div class="hwo">${EX_L.map((L,k)=>`<button type="button" data-hq="${n}" data-ho="${k}" class="${a===k?"on":""}">${L}</button>`).join("")}</div></div>`).join("")}
+  <div class="err" id="hwErrS"></div><button class="btn green full" id="hwSend" type="button">✈️ تسليم الواجب</button><button class="btn ghost full" id="hwCancel" type="button">رجوع</button>`);
+  hwProg();
+  $("hwSend").onclick=()=>{const un=HWR.ans.filter(a=>a<0).length;if(un&&!HWR.warned){HWR.warned=true;$("hwErrS").textContent=`⚠️ لم تُجب عن ${un} سؤال. اضغط «تسليم الواجب» مرة أخرى للتأكيد.`;return}hwSubmit()};
+  $("hwCancel").onclick=exClose}
+$("exBox").addEventListener("click",e=>{
+  const b=e.target.closest("[data-hq]");if(!b||!HWR||HWR.sent)return;
+  const n=+b.dataset.hq,k=+b.dataset.ho;HWR.ans[n]=k;HWR.warned=false;if($("hwErrS"))$("hwErrS").textContent="";
+  b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));hwProg()});
+async function hwSubmit(){
+  const H=HWR;if(!H||H.sent)return;H.sent=true;
+  exShow('<div class="nl-busy" style="margin:40px 0"><span class="nl-spin"></span><span>جارٍ تسليم الواجب وتصحيحه...</span></div>');
+  const body={hwId:H.id,code:CUR.code,deviceId:getDeviceId(),adminPass:devAP(),answers:H.ans};
+  let r=null;for(let t=0;t<3;t++){r=await api("hwSubmit",body);if(!(r&&r.error==="network"))break;await new Promise(z=>setTimeout(z,1200*(t+1)))}
+  if(!r||!r.ok){H.sent=false;
+    exShow(`<h3>تعذّر تسليم الواجب</h3><p class="note">${r&&r.error==="network"?"تحقق من اتصالك بالإنترنت":"حدث خطأ غير متوقع"} — إجاباتك ما زالت محفوظة، اضغط لإعادة الإرسال.</p><button class="btn full" id="hwRetry" type="button">🔁 إعادة إرسال الإجابات</button><button class="btn ghost full" id="hwBack" type="button">رجوع للأسئلة</button>`);
+    $("hwRetry").onclick=hwSubmit;$("hwBack").onclick=hwRender;return}
+  if(!r.preview&&HWS){const h=HWS.find(x=>x.id===r.hwId);if(h){h.done=true;h.score=r.score;h.best=r.best!=null?r.best:r.score;h.attempts=r.attempts||1}}
+  hwResult(r);exRefreshLocks()}
+function hwResult(r){
+  const sc=r.score,mx=r.max,pct=mx?Math.round(sc*100/mx):0,perfect=!!r.perfect,f=exFindLesson(CUR.grade,r.lesson||(HWR&&HWR.lesson)),canVid=!!(f&&f.l.video),H=HWR;
+  exShow(`<h2 style="text-align:center">نتيجة الواجب</h2>
+  <div class="exres ${perfect?"gold":pct>=50?"ok":"bad"}"><div class="exemo">${perfect?"🏆":pct>=50?"✅":"📚"}</div><h2>${perfect?"ممتاز! كل إجاباتك صحيحة 👏":"تم تسليم الواجب ✓"}</h2><div class="exscore" dir="ltr">${sc} / ${mx}</div>${(r.unlocked&&canVid)?'<div class="exunl">🔓 تم فتح فيديو الشرح — يمكنك مشاهدته الآن</div>':""}</div>
+  ${r.preview?'<p class="note">👁️ معاينة المطور — لم تُسجَّل هذه الدرجة.</p>':""}${(r.attempts>1&&r.best!=null)?`<p class="note">أفضل درجة لك: ${r.best} / ${mx} · عدد المحاولات: ${r.attempts}</p>`:""}
+  <button class="btn exgo full" id="hwRv" type="button">🔍 شوف أخطاءك</button>
+  ${canVid?'<button class="btn green full" id="hwVid" type="button">▶ مشاهدة فيديو الشرح الآن</button>':""}
+  <button class="btn blue full" id="hwAgain" type="button">🔁 إعادة الواجب</button><button class="btn ghost full" id="hwOk" type="button">العودة للمحاضرات</button>`);
+  $("hwRv").onclick=()=>showMistakes(Array.isArray(r.review)?r.review:[],{},()=>hwResult(r));
+  $("hwOk").onclick=exClose;
+  $("hwAgain").onclick=()=>{if(!H)return;H.ans.fill(-1);H.sent=false;H.warned=false;hwRender()};
+  if($("hwVid"))$("hwVid").onclick=()=>{exClose();(async()=>{if(await openVideo(f.l))autoDone(f.i,f.j)})()}}
+
+/* ---- لوحة التحكم: «📚 إدارة الواجبات» ---- */
+const hwErrTxt=c=>({denied:"رُفض الطلب، أعد تسجيل دخول المطور",network:"تعذّر الاتصال بالخادم",missing:"بيانات ناقصة: العنوان والصف والمحاضرة مطلوبة",bad_questions:"بيانات الأسئلة غير صالحة (الحد الأقصى 100 سؤال)"}[c])||("تعذّر التنفيذ"+(c?" ("+c+")":"")+" — تأكد من لصق Code.gs الجديد ونشره كإصدار جديد");
+const hwBlank=()=>({a:-1,e:""});
+function hwBusy(on,t){$("hwBusy").classList.toggle("hidden",!on);$("hwBusyTxt").textContent=t||"";["hwSave","hwGen","hwAddQ"].forEach(i=>$(i).disabled=on)}
+function hwLessonOpts(g,sel){let h='<option value="">— اختر المحاضرة —</option>',found=!sel;const D=DATA[g];
+  if(D)D.units.forEach(u=>{if(!u.lessons.length)return;h+='<optgroup label="'+esc(u.t)+'">'+u.lessons.map(l=>{const k=exLKey(u,l);if(k===sel)found=true;return '<option value="'+esc(k)+'"'+(k===sel?" selected":"")+'>'+esc(l.t)+'</option>'}).join("")+'</optgroup>'});
+  if(!found)h+='<option value="'+esc(sel)+'" selected>محاضرة غير موجودة حاليًا</option>';return h}
+function hwLessonFill(sel){const s=$("hwLesson");if(!s)return;s.innerHTML=hwLessonOpts($("hwGrade").value,sel===undefined?s.value:sel)}
+function hwFormReset(){HWED={id:"",qs:Array.from({length:10},hwBlank)};$("hwTitle").value="";$("hwGrade").value="1";hwLessonFill("");$("hwLockV").checked=true;
+  $("hwFormT").textContent="➕ إنشاء واجب جديد (بدون صور)";$("hwCancelEdit").classList.add("hidden");$("hwErr").textContent="";hwQsRender()}
+function hwQsRender(){
+  $("hwQs").innerHTML=HWED.qs.map((q,n)=>`<div class="hwq"><div class="edh"><b>سؤال ${n+1}${q.a>=0?" ✓":""}</b><button class="btn ghost nl-del" type="button" data-hdel="${n}" aria-label="حذف السؤال">🗑️</button></div><div class="hwo">${EX_L.map((L,k)=>`<button type="button" data-ha="${n}-${k}" class="${q.a===k?"on":""}">${L}</button>`).join("")}</div><input class="hwe" data-he="${n}" maxlength="500" placeholder="تفسير الإجابة (اختياري)" value="${esc(q.e)}"></div>`).join("");
+  $("hwCnt").value=HWED.qs.length}
+$("hwQs").addEventListener("click",e=>{
+  const a=e.target.closest("[data-ha]");
+  if(a){const [n,k]=a.dataset.ha.split("-").map(Number);HWED.qs[n].a=k;a.parentNode.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i===k));const hd=a.closest(".hwq").querySelector(".edh b");if(hd)hd.textContent="سؤال "+(n+1)+" ✓";return}
+  const d=e.target.closest("[data-hdel]");if(d)armed(d,()=>{HWED.qs.splice(+d.dataset.hdel,1);hwQsRender()})});
+$("hwQs").addEventListener("input",e=>{const i=e.target.closest("[data-he]");if(i)HWED.qs[+i.dataset.he].e=i.value});
+$("hwGrade").addEventListener("change",()=>hwLessonFill(""));
+$("hwGen").onclick=()=>{const n=Math.min(100,Math.max(1,parseInt(toLatin($("hwCnt").value),10)||1));
+  while(HWED.qs.length<n)HWED.qs.push(hwBlank());
+  while(HWED.qs.length>n){const q=HWED.qs[HWED.qs.length-1];if(q.a>=0||q.e)break;HWED.qs.pop()}hwQsRender()};
+$("hwAddQ").onclick=()=>{if(HWED.qs.length>=100){$("hwErr").textContent="الحد الأقصى 100 سؤال";return}HWED.qs.push(hwBlank());hwQsRender()};
+$("hwCancelEdit").onclick=hwFormReset;
+function hwAdminInit(){if(!HWED)hwFormReset();exAdminLoad().then(()=>{hwAdminList();hwLessonFill();nlReqFill()})}
+function hwLessonLabel(x){const f=x.lesson?exFindLesson(x.grade,x.lesson):null;return f?"📌 "+esc(f.l.t):"📌 محاضرة غير موجودة"}
+function hwAdminList(){
+  $("hwAdList").innerHTML=HWADM.map(x=>`<div class="nl-row"><div class="nl-info"><b>${esc(x.title)}</b><small>${esc(EX_GL[x.grade]||"")} · ${x.count} سؤال · ${hwLessonLabel(x)}</small></div><div class="exact"><button class="btn ghost" type="button" data-hwedit="${esc(x.id)}">✏️ تعديل</button><button class="btn ghost" type="button" data-hwdel="${esc(x.id)}">🗑️ حذف</button></div></div>`).join("")||'<p class="note">لا توجد واجبات بعد.</p>'}
+$("hwSave").onclick=async()=>{
+  const er=$("hwErr"),ms=$("hwMsg");er.textContent="";ms.textContent="";
+  const g=$("hwGrade").value,lesson=$("hwLesson").value,N=HWED.qs.length;
+  if(!lesson)return void(er.textContent="اختر المحاضرة التي يتبعها الواجب");
+  if(!N)return void(er.textContent="أضف سؤالًا واحدًا على الأقل");
+  const miss=HWED.qs.findIndex(q=>q.a<0);if(miss>=0)return void(er.textContent=`حدّد الإجابة الصحيحة للسؤال ${miss+1}`);
+  if(!ADMIN_PASS)return void(er.textContent="أعد تسجيل دخول المطور");
+  const f=exFindLesson(g,lesson);let title=$("hwTitle").value.trim();if(!title)title="واجب — "+(f?f.l.t:"المحاضرة");
+  hwBusy(true,"جارٍ حفظ الواجب...");
+  try{
+    const r=await api("hwSave",{adminPass:ADMIN_PASS,hw:{id:HWED.id,title,grade:g,lesson,answers:HWED.qs.map(q=>q.a),exps:HWED.qs.map(q=>q.e)}});
+    if(!r||!r.ok)return void(er.textContent=hwErrTxt(r&&r.error));
+    let note="";
+    if($("hwLockV").checked&&f){
+      if(!f.l.req||String(f.l.req).charAt(0)==="H"){
+        const q=await api("setLessonReq",{adminPass:ADMIN_PASS,grade:g,id:f.l.id||"",unit:f.u.t,title:f.l.t,video:f.l.video||"",req:r.id});
+        if(q&&q.ok){f.l.req=r.id;rqSet(g,f.u,f.l,r.id);note=" وقُفل فيديو المحاضرة حتى تسليمه."}
+        else note=" (تعذّر تسجيل القفل في الجدول، لكن القفل يعمل من واجهة الطالب).";
+      }else note=" المحاضرة مرتبطة بامتحان مطلوب لفتحها، لذا القفل بالواجب يعمل من واجهة الطالب فقط.";
+    }
+    hwFormReset();ms.style.color="#22c55e";ms.textContent="✓ تم حفظ الواجب ونشره ("+r.count+" سؤال)."+note;
+    await exAdminLoad();hwAdminList();nlReqFill();if(CUR)hwLoad();
+  }finally{hwBusy(false)}};
+$("hwAdList").addEventListener("click",async e=>{
+  const ed=e.target.closest("[data-hwedit]"),dl=e.target.closest("[data-hwdel]"),ms=$("hwMsg");
+  if(ed){ed.disabled=true;const r=await api("hwAdminGet",{adminPass:ADMIN_PASS,id:ed.dataset.hwedit});ed.disabled=false;
+    if(!r||!r.ok){$("hwErr").textContent=hwErrTxt(r&&r.error);return}
+    const x=r.hw,ex=Array.isArray(x.exps)?x.exps:[];
+    HWED={id:x.id,qs:(x.answers||[]).map((a,i)=>({a:Number(a),e:ex[i]||""}))};
+    $("hwGrade").value=x.grade;hwLessonFill(x.lesson||"");$("hwTitle").value=x.title;
+    $("hwFormT").textContent="✏️ تعديل الواجب";$("hwCancelEdit").classList.remove("hidden");$("hwErr").textContent="";hwQsRender();$("hwTitle").scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(dl)armed(dl,async()=>{const r=await api("hwDelete",{adminPass:ADMIN_PASS,id:dl.dataset.hwdel});
+    if(r&&r.ok){HWADM=HWADM.filter(v=>v.id!==dl.dataset.hwdel);if(HWED&&HWED.id===dl.dataset.hwdel)hwFormReset();hwAdminList();nlReqFill();ms.style.color="#22c55e";ms.textContent="✓ تم حذف الواجب (الحصص المرتبطة به أصبحت بلا شرط)";if(CUR)hwLoad()}
+    else{ms.style.color="var(--err)";ms.textContent=hwErrTxt(r&&r.error)}})});
+
+/* ---- ربط التبويبين: «✍️ تصحيح المقالي» و«📚 إدارة الواجبات» ---- */
+$("tbEs").onclick=()=>tab("es");$("tbHw").onclick=()=>tab("hw");
+/* ---- فك الحظر من سجل المخالفات ---- */
+$("vioBody").addEventListener("click",async e=>{const b=e.target.closest("[data-vu]");if(!b)return;b.disabled=true;
+  const r=await api("unbanStudent",{adminPass:ADMIN_PASS,code:b.dataset.vu});
+  if(r&&r.ok){b.textContent=r.wasBanned?"تم فك الحظر ✓":"لا يوجد حظر ✓";loadVio()}else{b.disabled=false;b.textContent="فشل"}});
+
 /* ===================== المنتدى التعليمي ===================== */
 const FORUM_GRADES=[["all","الكل"],["1","1 ثانوي"],["2","2 ثانوي"],["3","3 ثانوي"],["4","2 بكالوريا"]];
 const fgLabel=g=>{const f=FORUM_GRADES.find(x=>x[0]===String(g));return f?f[1]:""};
@@ -1954,7 +2472,7 @@ async function fmApi(action,data){
     const resp=await fetch(STUDENTS_API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action},data||{}))});
     const txt=await resp.text();let j;
     try{j=JSON.parse(txt)}catch(e){return{ok:false,error:"bad_response",detail:"HTTP "+resp.status+" — "+txt.replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim().slice(0,140)}}
-    return(j&&typeof j==="object")?j:{ok:false,error:"bad_response",detail:"رد غير متوقع من الخادم"};
+    if(j&&(j.error==="banned_screenshot"||j.banned===true)){try{banHit()}catch(_){}}return(j&&typeof j==="object")?j:{ok:false,error:"bad_response",detail:"رد غير متوقع من الخادم"};
   }catch(e){return{ok:false,error:"network",detail:String((e&&e.message)||e)}}
 }
 function fmMsg(r,fallback){
@@ -2296,6 +2814,7 @@ loadSheet();
 (function() {
   setInterval(function() {
     document.querySelectorAll('button, label').forEach(function(el) {
+      if (el.closest && el.closest('#exModal,#tModal')) return;
       if (el.textContent.indexOf('إرفاق صورة') > -1 || el.textContent.indexOf('ارفع ملف') > -1) {
         el.style.display = 'none';
       }
@@ -2304,134 +2823,52 @@ loadSheet();
 })();
 </script>
 <!-- نهاية إخفاء زر إرفاق صورة في المنتدى -->
-<!-- بداية نظام الحماية الشامل + ملء الشاشة التلقائي عند الحصص -->
-<style>
-@keyframes pulseWarn {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.06); }
-}
-@keyframes shakeAlert {
-  0%, 100% { transform: translateX(0); }
-  20%, 60% { transform: translateX(-8px); }
-  40%, 80% { transform: translateX(8px); }
-}
-.lab-anim-shake { animation: shakeAlert 0.55s ease-in-out; }
-.lab-anim-pulse { animation: pulseWarn 1.2s infinite ease-in-out; }
-</style>
-
-<script>
-(function() {
-  var DEV_PHONE = '01009069893';
-  var volKeys = ['AudioVolumeDown', 'AudioVolumeUp', 'VolumeDown', 'VolumeUp', 'PrintScreen'];
-  var lastWarn = 0;
-  var lessonActive = false;
-
-  function isDeveloper() {
-    try {
-      var raw = localStorage.getItem('lab_user') || localStorage.getItem('user') || document.body.textContent || '';
-      return raw.indexOf(DEV_PHONE) > -1 && !!sessionStorage.getItem('lab_admin_pass');
-    } catch (e) { return false; }
+<!-- الحماية صارت داخل مشغّل الفيديو فقط (انظر Pro Max Video Protection في السكربت الرئيسي) -->
+<script id="labV3Fx">
+/* ===== الهوية البصرية V3: كرات/ذرات كيميائية عائمة + تبديل سلس للوضع (إضافة بصرية فقط، لا تلمس أي دالة) ===== */
+(function(){
+  try{
+    var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var fx=document.createElement("div");fx.id="labFx";fx.setAttribute("aria-hidden","true");
+    var w=window.innerWidth||360;
+    var n=w<520?9:(w<900?13:18);                       /* عدد قليل = خفيف على الهاتف */
+    var rnd=function(a,b){return a+Math.random()*(b-a)};
+    for(var i=0;i<n;i++){
+      var a=document.createElement("span");
+      var kind=i%7===0?" ring":(i%3===0?" mol":"");
+      a.className="lab-atom"+kind+(i%2?" b":"");
+      var s=kind.indexOf("ring")>-1?rnd(16,26):(kind?rnd(8,13):rnd(5,11));
+      a.style.cssText="left:"+rnd(2,97).toFixed(1)+"%;--s:"+s.toFixed(1)+"px;--d:"+rnd(22,44).toFixed(1)+"s;--dl:-"+rnd(0,40).toFixed(1)+"s;--dx:"+rnd(-70,70).toFixed(0)+"px;--r:"+rnd(-160,160).toFixed(0)+"deg;--o:"+rnd(.35,.75).toFixed(2);
+      if(reduce){a.style.bottom=rnd(5,90).toFixed(0)+"%";a.style.opacity=".3"}
+      fx.appendChild(a);
+    }
+    document.body.insertBefore(fx,document.body.firstChild);
+    /* تبديل سلس بين الوضع الليلي والنهاري (يُضاف فقط كلاس مؤقت للانتقال) */
+    document.addEventListener("click",function(e){
+      var t=e.target&&e.target.closest&&e.target.closest(".theme-toggle");
+      if(!t)return;
+      var r=document.documentElement;r.classList.add("lab-tx");
+      clearTimeout(r._labTx);r._labTx=setTimeout(function(){r.classList.remove("lab-tx")},650);
+    },true);
+  }catch(e){}
+})();
+</script>
+<script id="labV4Js">
+/* زر عرض/إخفاء بطاقات الصفوف — إضافة فقط، لا تغيّر أي دالة قائمة */
+(function(){
+  var g=document.getElementById("gradeCards"),b=document.getElementById("labCToggle");if(!g||!b)return;
+  var t;
+  function set(open){
+    g.classList.toggle("lab-open",open);clearTimeout(t);
+    if(open){t=setTimeout(function(){g.classList.add("lab-done")},750)}else g.classList.remove("lab-done");
+    b.classList.toggle("open",open);b.setAttribute("aria-expanded",open?"true":"false");
+    b.textContent=open?"🔼 إخفاء الكورسات":"📚 عرض جميع الكورسات ▾";
   }
-
-  function enterFullScreenSafe() {
-    if (isDeveloper()) return;
-    var el = document.documentElement;
-    try {
-      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-        if (el.requestFullscreen) el.requestFullscreen().catch(function() {});
-        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-      }
-    } catch (e) {}
-  }
-
-  function showShieldOverlay(mode) {
-    if (isDeveloper()) return;
-    var existing = document.getElementById('labSecurityShield');
-    if (existing) existing.remove();
-
-    var isCapture = (mode === 'capture');
-    var shield = document.createElement('div');
-    shield.id = 'labSecurityShield';
-    shield.style.cssText = 'position:fixed;inset:0;background:rgba(9,13,26,0.98);z-index:99999999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:inherit;backdrop-filter:blur(10px);';
-
-    if (isCapture) {
-      shield.innerHTML =
-        '<div style="position:fixed;top:18px;left:18px;display:flex;align-items:center;gap:10px;z-index:100000000;direction:ltr;">' +
-          '<button type="button" onclick="document.getElementById(\'labSecurityShield\').remove()" title="إغلاق" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:rgba(239,68,68,0.25);color:#fff;font-size:18px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>' +
-          '<span class="lab-anim-pulse" style="padding:6px 14px;border-radius:999px;background:#ef4444;color:#fff;font-weight:900;font-size:13px;box-shadow:0 4px 14px rgba(239,68,68,0.45);">هتتحظر لو اتكررت</span>' +
-        '</div>' +
-        '<div class="lab-anim-shake" style="max-width:430px;padding:28px 22px;border-radius:20px;background:rgba(239,68,68,0.12);border:2px solid #ef4444;box-shadow:0 0 40px rgba(239,68,68,0.35);">' +
-          '<div style="font-size:56px;margin-bottom:10px;">🚫⚠️</div>' +
-          '<h2 style="font-size:26px;font-weight:900;color:#fff;margin:0 0 12px;">ممنوع التصوير يا عم!</h2>' +
-          '<div class="lab-anim-pulse" style="display:inline-block;padding:8px 16px;border-radius:10px;background:#ef4444;color:#fff;font-weight:bold;font-size:15px;margin-bottom:14px;">' +
-            'لو اتكرر حسابك هيتحظر فورًا 🔒' +
-          '</div>' +
-          '<p style="font-size:13.5px;color:#fca5a5;line-height:1.7;margin:0;">' +
-            'تم تسجيل محاولة التصوير في سجل المخالفات، وتصوير المحتوى يعرضك للإيقاف والغرامة 2000 جنيه.' +
-          '</p>' +
-        '</div>';
-    } else {
-      shield.innerHTML =
-        '<div style="position:fixed;top:18px;left:18px;z-index:100000000;">' +
-          '<button type="button" onclick="document.getElementById(\'labSecurityShield\').remove()" title="إغلاق" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:rgba(56,189,248,0.2);color:#fff;font-size:18px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>' +
-        '</div>' +
-        '<div class="lab-anim-shake" style="max-width:420px;padding:28px 22px;border-radius:20px;background:rgba(56,189,248,0.1);border:2px solid #38bdf8;box-shadow:0 0 36px rgba(56,189,248,0.25);">' +
-          '<div style="font-size:54px;margin-bottom:12px;">🔒🛡️</div>' +
-          '<h2 style="font-size:24px;font-weight:900;color:#fff;margin:0 0 10px;">تأكد من أن البرنامج مغلق 🔒</h2>' +
-          '<p style="font-size:14px;color:#cbd5e1;line-height:1.7;margin:0;">' +
-            'تم رصد خروجك من نافذة المنصة أو سحب الستارة العلوية. أغلق أي برنامج خارجي أولًا ثم اضغط على علامة ✕ بالأعلى للمتابعة.' +
-          '</p>' +
-        '</div>';
-    }
-
-    document.body.appendChild(shield);
-
-    if (isCapture) {
-      try {
-        if (typeof reportViolation === 'function') reportViolation('ممنوع التصوير يا عم (زر الصوت/التصوير)');
-        else if (typeof logViolation_ === 'function') logViolation_('ممنوع التصوير يا عم (زر الصوت/التصوير)');
-      } catch (e) {}
-    }
-  }
-
-  // 1. تفعيل ملء الشاشة تلقائيًا عند فتح أي فيديو أو مذكرة
-  document.addEventListener('click', function(e) {
-    var target = e.target.closest('button, a');
-    if (!target) return;
-    var txt = (target.textContent || '').trim();
-    if (txt.indexOf('شاهد') > -1 || txt.indexOf('فيديو') > -1 || txt.indexOf('المذكرة') > -1 || txt.indexOf('المحاضرة') > -1) {
-      lessonActive = true;
-      enterFullScreenSafe();
-    }
-  }, true);
-
-  // 2. رصد أزرار رفع وخفض الصوت وزر التصوير
-  document.addEventListener('keydown', function(e) {
-    var k = e.key || '';
-    if (volKeys.indexOf(k) > -1 || e.keyCode === 44 || e.keyCode === 174 || e.keyCode === 175 || e.keyCode === 182 || e.keyCode === 183) {
-      var now = Date.now();
-      if (now - lastWarn > 2000) {
-        lastWarn = now;
-        showShieldOverlay('capture');
-      }
-    }
-  }, true);
-
-  // 3. رصد سحب الستارة أو الخروج من التطبيق أو الخروج من ملء الشاشة أثناء الحصة
-  document.addEventListener('visibilitychange', function() {
-    if (document.hidden) showShieldOverlay('leave');
-  });
-  window.addEventListener('blur', function() {
-    showShieldOverlay('leave');
-  });
-  document.addEventListener('fullscreenchange', function() {
-    if (lessonActive && !document.fullscreenElement) {
-      lessonActive = false;
-      showShieldOverlay('leave');
-    }
+  b.addEventListener("click",function(){set(!g.classList.contains("lab-open"))});
+  document.querySelectorAll('[data-go="coursesSec"],[data-go="gradeBadges"]').forEach(function(a){
+    a.addEventListener("click",function(){set(true)});
   });
 })();
 </script>
-<!-- نهاية نظام الحماية الشامل + ملء الشاشة التلقائي -->
 </body>
 </html>
