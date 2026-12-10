@@ -2,30 +2,68 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="google-site-verification" content="4SXDLb9mWBNL10x7z3EGTHX4cdCA2Tbj7pdJIHZMC5Q" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+html.lab-lock body>*:not(#labLock){display:none!important}
+#labLock{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:#0b0a24;color:#fff;font-family:Cairo,Tahoma,sans-serif;font-weight:800;line-height:2}
+#labLock .lk-ic{font-size:64px;user-select:none;-webkit-user-select:none;cursor:default;-webkit-tap-highlight-color:transparent}
+#labLock .lk-t{max-width:460px;font-size:1.05rem}
+#labLock .lk-dev{position:fixed;left:6px;bottom:6px;width:26px;height:26px;border:0;border-radius:6px;background:transparent;color:#fff;opacity:.08;font-size:14px;cursor:pointer}
+#labLock .lk-dev:hover,#labLock .lk-dev:focus{opacity:.5}
+#labLock .lk-box{display:none;flex-direction:column;gap:8px;width:min(320px,100%)}
+#labLock .lk-box.on{display:flex}
+#labLock input{padding:11px;border-radius:10px;border:1px solid #6366f1;background:#14123a;color:#fff;font:inherit;direction:ltr;text-align:center}
+#labLock .lk-go{padding:11px;border:0;border-radius:10px;background:#4F46E5;color:#fff;font:inherit;cursor:pointer}
+#labLock .lk-err{color:#ff6b6b;font-size:.85rem;min-height:1.4em}
+</style>
+<script>
+/* قفل الوصول: المنصة تعمل داخل تطبيق الأندرويد (ElMaamalAndroidApp) فقط.
+   فتح المطور من الكمبيوتر: 5 ضغطات على الأيقونة أو الزر الخفي بالزاوية ثم كلمة سر المطور (يتحقق منها الخادم، ولا تُخزَّن في الصفحة).
+   ملاحظة: LAB_LOCK_API يجب أن يطابق STUDENTS_API_URL في السكربت الرئيسي. */
+var LAB_LOCK_API="https://script.google.com/macros/s/AKfycbwMpQVsEEZYTug0gUqZKuT9WPMv-nyr0Ocm1iWqLBjqdrSM6iY4sacRwOsynUx7w4On/exec";
+var LAB_LOCK_PHONE="01009069893",LAB_LOCK_KEY="lab_dev_unlock",LAB_LOCK_TTL=24*3600*1000;
+(function(){
+  var app=false,dev=false;
+  try{app=/ElMaamalAndroidApp/.test(navigator.userAgent||"")}catch(e){}
+  try{var ts=Number(localStorage.getItem(LAB_LOCK_KEY)||0);dev=ts>0&&Date.now()-ts<LAB_LOCK_TTL}catch(e){}
+  window.__LAB_LOCK__=!(app||dev);
+  if(!window.__LAB_LOCK__)return;
+  document.documentElement.classList.add("lab-lock");
+  document.addEventListener("DOMContentLoaded",function(){
+    var d=document.createElement("div");d.id="labLock";d.dir="rtl";
+    d.innerHTML='<div class="lk-ic" id="lkIc">🧪</div>'+
+      '<div class="lk-t">🔒 هذه المنصة متاحة حصريًا عبر تطبيق «منصة المعمل» للأندرويد — حمّل التطبيق من جروب التليجرام الرسمي للدكتور بيتر مجدي</div>'+
+      '<div class="lk-box" id="lkBox"><input id="lkPw" type="password" placeholder="كلمة سر المطور" autocomplete="off"><button class="lk-go" id="lkGo" type="button">فتح</button><div class="lk-err" id="lkErr"></div></div>'+
+      '<button class="lk-dev" id="lkDev" type="button" aria-label="دخول المطور">•</button>';
+    document.body.appendChild(d);
+    var box=document.getElementById("lkBox"),pw=document.getElementById("lkPw"),er=document.getElementById("lkErr"),taps=0,tt=0,busy=false;
+    function show(){box.classList.add("on");pw.focus()}
+    document.getElementById("lkIc").onclick=function(){taps++;clearTimeout(tt);tt=setTimeout(function(){taps=0},1500);if(taps>=5){taps=0;show()}};
+    document.getElementById("lkDev").onclick=show;
+    function go(){
+      if(busy)return;var p=pw.value.trim();if(!p){er.textContent="اكتب كلمة السر";return}
+      busy=true;er.textContent="جارٍ التحقق...";
+      fetch(LAB_LOCK_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"adminLogin",phone:LAB_LOCK_PHONE,password:p})})
+        .then(function(r){return r.json()})
+        .then(function(j){
+          if(j&&j.ok&&j.role==="dev"){try{localStorage.setItem(LAB_LOCK_KEY,String(Date.now()))}catch(e){}location.reload()}
+          else{er.textContent="كلمة السر غير صحيحة";busy=false}
+        })
+        .catch(function(){er.textContent="تعذّر الاتصال بالخادم";busy=false});
+    }
+    document.getElementById("lkGo").onclick=go;
+    pw.addEventListener("keydown",function(e){if(e.key==="Enter")go()});
+  });
+})();
+</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("lab_theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <title>منصة المعمل - أ/ بيتر مجدي | كيمياء الثانوية العامة (1ث - 2ث - 3ث)</title>
-<meta name="description" content="منصة المعمل التعليمية للأستاذ بيتر مجدي لتدريس مادة الكيمياء لطلاب الصف الأول والثاني والثالث الثانوي - شروحات مسجلة، مذكرات، واختبارات إلكترونية.">
-<meta name="keywords" content="منصة المعمل، بيتر مجدي، كيمياء ثانوية عامة، منصة بيتر مجدي، كيمياء 3ث">
-<meta name="author" content="أ/ بيتر مجدي">
-<meta name="robots" content="index, follow">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ar_EG">
-<meta property="og:site_name" content="منصة المعمل">
-<meta property="og:title" content="منصة المعمل - أ/ بيتر مجدي | كيمياء الثانوية العامة (1ث - 2ث - 3ث)">
-<meta property="og:description" content="منصة المعمل التعليمية للأستاذ بيتر مجدي لتدريس مادة الكيمياء لطلاب الصف الأول والثاني والثالث الثانوي - شروحات مسجلة، مذكرات، واختبارات إلكترونية.">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="منصة المعمل - أ/ بيتر مجدي | كيمياء الثانوية العامة (1ث - 2ث - 3ث)">
-<meta name="twitter:description" content="منصة المعمل التعليمية للأستاذ بيتر مجدي لتدريس مادة الكيمياء لطلاب الصف الأول والثاني والثالث الثانوي - شروحات مسجلة، مذكرات، واختبارات إلكترونية.">
+<meta name="robots" content="noindex, nofollow, noarchive">
 
 <link rel="icon" type="image/png" href="peter.jpg">
 <link rel="apple-touch-icon" href="peter.jpg">
 <link rel="shortcut icon" href="peter.jpg">
 <meta name="theme-color" content="#4F46E5">
-<meta property="og:image" content="https://elmaamal-peter.github.io/peter.jpg">
-<meta name="twitter:image" content="https://elmaamal-peter.github.io/peter.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://elmaamal-peter.github.io/#website","url":"https://elmaamal-peter.github.io/","name":"منصة المعمل - د. بيتر مجدي","alternateName":"المعمل","inLanguage":"ar"},{"@type":"EducationalOrganization","@id":"https://elmaamal-peter.github.io/#org","name":"المعمل - د. بيتر مجدي","url":"https://elmaamal-peter.github.io/","logo":"https://elmaamal-peter.github.io/peter.jpg","image":"https://elmaamal-peter.github.io/peter.jpg","description":"منصة المعمل التعليمية لتدريس الكيمياء للصفوف الأول والثاني والثالث الثانوي و2 بكالوريا.","knowsAbout":["كيمياء 1ث","كيمياء 2ث","كيمياء 3ث","كيمياء 2 بكالوريا"]}]}</script>
 <script>
 /* PWA: manifest.json + sw.js بجوار index.html */
 (function(){try{var l=document.createElement("link");l.rel="manifest";l.href="manifest.json";document.head.appendChild(l);
@@ -1224,6 +1262,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
         <div id="pwPanel" class="ed hidden"><b id="pwWho"></b>
           <label for="pwNew">كلمة المرور الجديدة (6 أحرف على الأقل)</label><input id="pwNew" autocomplete="off" style="direction:ltr;text-align:right">
           <div class="err" id="pwErr"></div><button class="btn full" id="pwSave" type="button">حفظ كلمة المرور في الجدول</button></div>
+        <div id="avPanel" class="ed hidden"><div class="edh"><b id="avWho"></b><button class="btn ghost sm" id="avClose" type="button">✕ إغلاق</button></div>
+          <p class="note" id="avNote"></p><div id="avList"></div></div>
         <label for="stSearch">بحث في السجل</label><input id="stSearch" placeholder="اسم (أو جزء منه)، رقم الطالب، ولي الأمر، الكود، أو رقم الكشف..." autocomplete="off">
         <div class="areabar" id="areaBar"></div>
         <p class="note" id="stCount"></p>
@@ -1273,6 +1313,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
 <div id="prevBar" class="hidden"><span>👁️ وضع معاينة الطالب — أنت ترى المنصة كما يراها الطالب</span><button type="button" id="prevBack">↩️ العودة لوضع المطور</button></div>
 <div id="modMenu" class="hidden"><div class="mm"><h5 id="mmTitle"></h5><button type="button" id="mmPin"></button><button type="button" class="dn" id="mmDel">🗑️ حذف نهائي</button><button type="button" id="mmCancel">إلغاء</button></div></div>
 <script>
+if(window.__LAB_LOCK__)throw new Error("lab-locked");
 /* ===================== الإعدادات (عدّلها) ===================== */
 const TEACHER_WA = "201009069893"; /* رقم المطور (الدعم الفني) */
 const MASTER_WA = "201270825177";  /* رقم الأستاذ: سؤال علمي + دفع فودافون كاش للأونلاين */
@@ -1476,7 +1517,7 @@ $("logoutBtn").onclick=()=>{store.del(K_SESS);CUR=null;show("landing")};
 /* ===================== المشغل والعلامة المائية ===================== */
 let wmTimer=null;
 const VIEW_LIMIT=3,viewKey=l=>String(CUR.grade)+"|"+String(l.video||l.t||"");
-function showBadge(rem){const b=$("viewBadge");b.textContent=`👁️ المشاهدات المتبقية لك في هذه الحصة: ${rem} من ${VIEW_LIMIT}`;b.classList.toggle("zero",rem<=0);b.classList.remove("hidden")}
+function showBadge(rem,lim){const b=$("viewBadge");b.textContent=`👁️ المشاهدات المتبقية لك في هذه الحصة: ${rem} من ${Math.max(VIEW_LIMIT,Number(lim)||VIEW_LIMIT)}`;b.classList.toggle("zero",rem<=0);b.classList.remove("hidden")}
 function showUnl(){const b=$("viewBadge");b.textContent="♾️ حساب المطور: مشاهدات مفتوحة وغير محسوبة";b.classList.remove("zero","hidden")}
 function showBlock(t,msg,wa){$("vTitle").textContent=t;$("vBlockTxt").textContent=msg;$("vBlockWa").classList.toggle("hidden",!wa);$("vBlockWa").href=waLink(supportMsg()+"\n\nالمشكلة: الحصة «"+t+"» — "+msg);$("vBlock").classList.remove("hidden");$("vModal").classList.remove("hidden")}
 let viewBusy=false;
@@ -1488,8 +1529,8 @@ async function openVideo(u){
     if(r&&r.error==="maintenance"){$("viewBadge").classList.add("hidden");showBlock(u.t,"🛠️ المنصة في وضع الصيانة مؤقتًا، حاول بعد قليل.",false);return false}
     if(!r.ok){$("viewBadge").classList.add("hidden");showBlock(u.t,r.error==="network"?"تعذّر الاتصال بالخادم للتحقق من عدد المشاهدات، حاول مرة أخرى.":"تعذّر التحقق من عدد المشاهدات، تواصل مع الدعم الفني.",r.error!=="network");return false}
     if(r&&r.locked){$("viewBadge").classList.add("hidden");showBlock(u.t,"🔒 مقفلة — اجتز الامتحان المطلوب أولًا ثم أعد المحاولة.",false);exLoad();return false}
-    if(r.allowed===false){showBadge(0);showBlock(u.t,"⛔ استنفدت المشاهدات الثلاث المسموح بها لهذه الحصة. للمتابعة تواصل مع الدعم الفني.",true);return false}
-    if(r.unlimited)showUnl();else showBadge(Math.max(0,Number(r.remaining)||0));playVideo(u);return true;
+    if(r.allowed===false){showBadge(0,r.limit);showBlock(u.t,"⛔ استنفدت المشاهدات المسموح بها لهذه الحصة. للمتابعة تواصل مع الدعم الفني.",true);return false}
+    if(r.unlimited)showUnl();else showBadge(Math.max(0,Number(r.remaining)||0),r.limit);playVideo(u);return true;
   }finally{viewBusy=false}
 }
 function playVideo(u){
@@ -1619,7 +1660,7 @@ async function api(action,data){
   catch(e){return{ok:false,error:"network"}}
 }
 function applyRole(){const a=ROLE==="assistant";
-  ["tbCnt","tbGr","tbMsg","tbHon","tbVio","tbEx","tbHw","stExport"].forEach(id=>$(id).classList.toggle("hidden",a));$("pwPanel").classList.add("hidden")}
+  ["tbCnt","tbGr","tbMsg","tbHon","tbVio","tbEx","tbHw","stExport"].forEach(id=>$(id).classList.toggle("hidden",a));$("pwPanel").classList.add("hidden");$("avPanel").classList.add("hidden")}
 async function adminAuth(pass){
   if(!pass)return"اكتب كلمة السر";
   if(STUDENTS_API_URL){const r=await api("adminLogin",{phone:TEACHER_PHONE,password:pass});if(r.ok){ADMIN_PASS=pass;ROLE=r.role==="assistant"?"assistant":"dev";DEV_PROFILE=r.profile||null;return""}return r.error==="network"?"تعذّر الاتصال بالخادم":"بيانات المعلم غير صحيحة"}
@@ -1664,27 +1705,46 @@ function renderReg(){
   {const sb=$("labSBar");if(sb){sb.classList.toggle("hidden",!SQ.length);$("labSRes").textContent=`🔎 نتائج البحث: ${rows.length} طالب`;sb.classList.toggle("none",SQ.length>0&&!rows.length)}}
   $("stBody").innerHTML=rows.map(r=>`<tr><td>${hl(r.name)}</td><td>${esc(gShort(r.grade))}</td><td dir="ltr">${hl(r.phone)}</td><td dir="ltr">${hl(r.parent)}</td><td dir="ltr">${hl(r.mail)}</td><td dir="ltr">${hl(r.code)}</td><td>${esc(AREAS[r.area]||"")}${r.listNo?" · "+hl(r.listNo):""}</td>
    <td>${r.banned?'<b style="color:var(--err)">🚫 محظور (تصوير)</b>':r.active?'<b style="color:#22c55e">مفعل</b>':'<b style="color:var(--err)">غير مفعل</b>'}</td>
-   <td style="white-space:nowrap">${asst?"":`<button class="btn ghost sm" type="button" title="تغيير كلمة المرور" data-pw="${esc(r.code)}">🔑</button> `}${r.banned?`<button class="btn green sm" type="button" title="فك الحظر وإعادة تفعيل الحساب" data-unban="${esc(r.code)}">🔓 فك الحظر</button>`:`<button class="btn ${r.active?"ghost":"green"} sm" type="button" title="${r.active?"إيقاف الحساب":"تفعيل الحساب"}" data-act="${esc(r.code)}">${r.active?"⛔ إيقاف":"✅ تفعيل"}</button>`}${asst?"":` <button class="btn ghost sm" type="button" title="فك ارتباط الجهاز" data-dev="${esc(r.code)}">📱 فك ارتباط الجهاز</button> ${Number(r.rv)>=1?'<button class="btn green sm" type="button" disabled title="تم التصفير — لا يُسمح بتصفير ثانٍ">✅ تم التصفير (1/1)</button>':`<button class="btn ghost sm" type="button" title="تصفير مشاهدات الطالب (مرة واحدة فقط)" data-rv="${esc(r.code)}">🔄 تصفير المشاهدات</button>`} <button class="btn ghost sm" type="button" title="حذف" data-rdel="${esc(r.code)}">🗑️</button>`}</td></tr>`).join("");
+   <td style="white-space:nowrap">${asst?"":`<button class="btn ghost sm" type="button" title="تغيير كلمة المرور" data-pw="${esc(r.code)}">🔑</button> `}${r.banned?`<button class="btn green sm" type="button" title="فك الحظر وإعادة تفعيل الحساب" data-unban="${esc(r.code)}">🔓 فك الحظر</button>`:`<button class="btn ${r.active?"ghost":"green"} sm" type="button" title="${r.active?"إيقاف الحساب":"تفعيل الحساب"}" data-act="${esc(r.code)}">${r.active?"⛔ إيقاف":"✅ تفعيل"}</button>`}${asst?"":` <button class="btn ghost sm" type="button" title="فك ارتباط الجهاز" data-dev="${esc(r.code)}">📱 فك ارتباط الجهاز</button> <button class="btn ghost sm" type="button" title="حذف" data-rdel="${esc(r.code)}">🗑️</button>`} <button class="btn ghost sm" type="button" title="➕ إضافة مشاهدة (+1)" data-av="${esc(r.code)}">➕ إضافة مشاهدة (+1)</button></td></tr>`).join("");
 }
 $("areaBar").addEventListener("click",e=>{const b=e.target.closest("[data-area]");if(b){STAREA=b.dataset.area;renderReg()}});
 $("stSearch").addEventListener("input",renderReg);
 $("labSClear").addEventListener("click",()=>{$("stSearch").value="";renderReg();$("stSearch").focus()});$("stRefresh").onclick=loadStudents;
 $("stBody").addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b)return;
-  if(ROLE==="assistant"&&!b.dataset.act&&!b.dataset.unban)return;
+  if(ROLE==="assistant"&&!b.dataset.act&&!b.dataset.unban&&!b.dataset.av&&!b.dataset.avl)return;
   if(b.dataset.unban){const s=ST.find(x=>x.code===b.dataset.unban);b.disabled=true;const r=await api("unbanStudent",{adminPass:ADMIN_PASS,code:b.dataset.unban});
     if(r&&r.ok){if(s){s.banned=false;s.active=true}renderReg();$("stStatus").textContent="تم فك الحظر وإعادة تفعيل الحساب ✓ — وصُفِّر عدّاد مخالفات اليوم"}
     else{b.disabled=false;$("stStatus").textContent=r&&r.error==="network"?"تعذّر الاتصال بالخادم":"تعذّر فك الحظر، حاول مرة أخرى"}return}
   if(b.dataset.pw){const s=ST.find(x=>x.code===b.dataset.pw);PW_CODE=b.dataset.pw;$("pwWho").textContent="تغيير كلمة مرور: "+(s?s.name:"");$("pwNew").value="";$("pwErr").textContent="";$("pwPanel").classList.remove("hidden");$("pwNew").focus()}
   else if(b.dataset.dev)armed(b,async()=>{b.disabled=true;const r=await api("resetDevice",{adminPass:ADMIN_PASS,code:b.dataset.dev});b.disabled=false;$("stStatus").textContent=r.ok?"تم فك ارتباط جهاز الطالب ✓ — يستطيع الآن الدخول من هاتفه الجديد":"تعذّر فك الارتباط، حاول مرة أخرى"});
-  else if(b.dataset.rv){const s=ST.find(x=>x.code===b.dataset.rv);
-    if(s&&Number(s.rv)>=1){$("stStatus").textContent="سبق تصفير مشاهدات هذا الطالب (1/1) — لا يمكن تصفيرها مرة ثانية";return}
-    armed(b,async()=>{b.disabled=true;const r=await api("resetViews",{adminPass:ADMIN_PASS,code:b.dataset.rv});b.disabled=false;
-      if(r.ok){if(s)s.rv=1;renderReg();$("stStatus").textContent="تم تصفير مشاهدات الطالب ✓ (1/1) — له 3 مشاهدات جديدة لكل حصة"}
-      else if(r.error==="already_reset"){if(s)s.rv=1;renderReg();$("stStatus").textContent="سبق تصفير مشاهدات هذا الطالب (1/1) — لا يمكن تصفيرها مرة ثانية"}
-      else $("stStatus").textContent="تعذّر تصفير المشاهدات، حاول مرة أخرى"})}
+  else if(b.dataset.av){avOpen(b.dataset.av)}
   else if(b.dataset.act){const s=ST.find(x=>x.code===b.dataset.act);if(!s)return;b.disabled=true;const r=await api("setStatus",{adminPass:ADMIN_PASS,code:s.code,active:!s.active});if(r.ok){s.active=!s.active;renderReg()}else{b.disabled=false;$("stStatus").textContent="تعذّر حفظ التغيير"}}
   else if(b.dataset.rdel)armed(b,async()=>{const r=await api("delete",{adminPass:ADMIN_PASS,code:b.dataset.rdel});if(r.ok){ST=ST.filter(x=>x.code!==b.dataset.rdel);renderReg()}else $("stStatus").textContent="تعذّر الحذف"});
+});
+/* إضافة مشاهدة واحدة (+1) لحصة محددة من رصيد الطالب (المعلم أو المطور) */
+let AV_CODE="";
+function avClose(){$("avPanel").classList.add("hidden");AV_CODE=""}
+function avRender(rows){
+  const box=$("avList");
+  if(!rows.length){box.innerHTML="";$("avNote").textContent="لم يشاهد هذا الطالب أي حصة بعد — رصيده كامل (3 مشاهدات) في كل الحصص، لا حاجة لإضافة.";return}
+  $("avNote").textContent="اختر الحصة ثم اضغط «+1»: تُضاف مشاهدة واحدة فقط لرصيد الطالب في تلك الحصة.";
+  box.innerHTML=rows.map(v=>`<div class="row" style="align-items:center;justify-content:space-between;gap:8px;margin:6px 0"><span>${esc(v.title||v.lesson)} <small>(${v.grade?esc(gShort(v.grade))+" · ":""}المتبقي: <b>${Number(v.remaining)||0}</b> من ${Number(v.limit)||3})</small></span><button class="btn green sm" type="button" data-avl="${esc(v.lesson)}">➕ +1</button></div>`).join("")
+}
+async function avOpen(code){
+  const s=ST.find(x=>x.code===code);AV_CODE=code;
+  $("avWho").textContent="➕ إضافة مشاهدة: "+(s?s.name:code);$("avList").innerHTML="";$("avNote").textContent="جارٍ التحميل...";$("avPanel").classList.remove("hidden");
+  const r=await api("viewsOf",{adminPass:ADMIN_PASS,code});
+  if(AV_CODE!==code)return;
+  if(r&&r.ok)avRender(r.views||[]);else $("avNote").textContent="تعذّر تحميل مشاهدات الطالب، حاول مرة أخرى"
+}
+$("avClose").onclick=avClose;
+$("avList").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-avl]");if(!b||!AV_CODE)return;
+  b.disabled=true;const code=AV_CODE;
+  const r=await api("addView",{adminPass:ADMIN_PASS,code,lesson:b.dataset.avl});
+  if(r&&r.ok){$("stStatus").textContent="تمت إضافة مشاهدة واحدة (+1) للطالب ✓";avRender(r.views||[])}
+  else{b.disabled=false;$("avNote").textContent="تعذّرت الإضافة، حاول مرة أخرى"}
 });
 $("pwSave").onclick=async()=>{
   const p=$("pwNew").value;if(p.length<6){$("pwErr").textContent="6 أحرف على الأقل";return}
@@ -2915,6 +2975,7 @@ html[data-theme=light] .oh-mol *{stroke:#4f46e5}html[data-theme=light] .oh-mol g
 .ntfBtn.hidden{display:none}
 </style>
 <script>
+if(window.__LAB_LOCK__)throw new Error("lab-locked");
 (function() {
   setInterval(function() {
     document.querySelectorAll('button, label').forEach(function(el) {
@@ -2929,6 +2990,7 @@ html[data-theme=light] .oh-mol *{stroke:#4f46e5}html[data-theme=light] .oh-mol g
 <!-- نهاية إخفاء زر إرفاق صورة في المنتدى -->
 <!-- الحماية صارت داخل مشغّل الفيديو فقط (انظر Pro Max Video Protection في السكربت الرئيسي) -->
 <script id="labV3Fx">
+if(window.__LAB_LOCK__)throw new Error("lab-locked");
 /* تبديل سلس بين الوضعين (تمت إزالة الكرات والذرات العائمة) */
 (function(){
   try{
@@ -2943,6 +3005,7 @@ html[data-theme=light] .oh-mol *{stroke:#4f46e5}html[data-theme=light] .oh-mol g
 })();
 </script>
 <script id="labV4Js">
+if(window.__LAB_LOCK__)throw new Error("lab-locked");
 /* زر عرض/إخفاء بطاقات الصفوف — إضافة فقط، لا تغيّر أي دالة قائمة */
 (function(){
   var g=document.getElementById("gradeCards"),b=document.getElementById("labCToggle");if(!g||!b)return;
@@ -2961,6 +3024,7 @@ html[data-theme=light] .oh-mol *{stroke:#4f46e5}html[data-theme=light] .oh-mol g
 </script>
 
 <script>
+if(window.__LAB_LOCK__)throw new Error("lab-locked");
 /* ===================== PWA: شريط التثبيت + إشعارات الهاتف ===================== */
 (function(){
 "use strict";
