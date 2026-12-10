@@ -486,6 +486,7 @@ body.guarded iframe{visibility:hidden}
 </style>
 <style id="labV2Css">
 /* ===== الواجب السريع + شوف أخطاءك + حماية الفيديو ===== */
+.hwdone{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(34,197,94,.14);border:1px solid #22c55e}.hwdone b{color:#22c55e;font-weight:900;flex:1;min-width:180px}.hwdone .btn{width:auto;margin:0}
 .hwq{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;background:rgba(var(--card-rgb),.5)}
 .hwq>b,.hwq .edh b{display:block;margin-bottom:6px}
 .hwo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -2062,16 +2063,17 @@ function lActs(l,i,j){
     :`<div class="lockb">🔒 مقفلة — اجتز امتحان (${sEsc(lk.title)}) أولًا</div><button class="btn exgo" type="button" data-ex="${sEsc(lk.id)}">📝 ادخل الامتحان الآن</button>`}
   const isH=String(l.req||"").charAt(0)==="H",x=(l.req&&!isH)?exById(l.req):null;
   const tag=(!l.req||isH)?"":CUR.dev?'<div class="passb">🔓 مفتوحة للمطور — مرتبطة بامتحان</div>':x?`<div class="passb">✅ اجتزت امتحان (${sEsc(x.title)})</div>`:"";
-  const hw=hwOf(l,i),hwLock=!!hw&&!hw.done&&!CUR.dev;
+  const hw=hwOf(l,i),hwLock=!!hw&&!hw.done&&!CUR.dev,hwLocked=!!hw&&!!hw.done&&!CUR.dev;
   const hwTag=!hw?"":hwLock?'<div class="lockb">🔒 يجب حل الواجب أولًا لفتح فيديو الشرح</div>'
     :(CUR.dev&&!hw.done)?'<div class="passb">🔓 مفتوح للمطور — للمحاضرة واجب</div>'
-    :hw.done?`<div class="passb">✅ سلّمت الواجب — درجتك ${hw.score} / ${hw.count}</div>`:"";
-  const hwBtn=!hw?"":`<button class="btn exgo" type="button" data-hw="${sEsc(hw.id)}">${hw.done?"🔁 إعادة حل الواجب":CUR.dev?"📚 معاينة الواجب":"📚 حل الواجب أولًا"}</button>`;
+    :"";
+  const hwBtn=(!hw||hwLocked)?"":`<button class="btn exgo" type="button" data-hw="${sEsc(hw.id)}">${CUR.dev?"📚 معاينة الواجب":"📚 حل الواجب أولًا"}</button>`;
+  const hwCard=hwLocked?`<div class="hwdone"><b>✅ تم تسليم الواجب — درجتك: ${hw.score} / ${hw.count}</b><button class="btn exgo" type="button" data-hwrv="${sEsc(hw.id)}">🔍 شوف أخطاءك</button></div>`:"";
   const lk2=(h,t)=>okL(h)?`<a class="btn ghost" href="${sEsc(h)}" target="_blank" rel="noopener">${t}</a>`:`<button class="btn ghost" type="button" disabled>${t}</button>`;
   const vid=hwLock?`<button class="btn blue" type="button" disabled>🔒 فيديو الشرح — بعد حل الواجب</button>`
     :l.video?`<button class="btn blue" type="button" data-v="${i}-${j}">▶ مشاهدة فيديو الحصة</button>`:`<button class="btn blue" type="button" disabled>▶ الفيديو قريبًا</button>`;
   const lw=(!CUR.dev&&(HWERR||EXERR))?`<div class="lockb" style="border-style:solid">⚠️ تعذّر تحميل ${HWERR&&EXERR?"الواجب والامتحان":HWERR?"الواجب":"الامتحان"} لهذه المحاضرة (${sEsc(HWERR?HWERC:EXERC)}) <button class="btn ghost sm" type="button" data-labretry="1" style="margin-top:6px">🔄 إعادة المحاولة</button></div>`:"";
-  return lw+tag+hwTag+hwBtn+vid
+  return lw+tag+hwTag+hwCard+hwBtn+vid
     +(okL(l.pdf)?`<button class="btn ghost" type="button" data-p="${i}-${j}">📄 فتح المذكرة PDF</button>`:`<button class="btn ghost" type="button" disabled>📄 فتح المذكرة PDF</button>`)+lk2(l.quiz,"✎ حل اختبار الحصة")+exLessonCard(l,i)}
 function exStatusHtml(x){if(x.pending)return `<div class="exst">⏳ تم استلام إجاباتك — سيتم تصحيح المقالي وإعلان النتيجة النهائية خلال 42 ساعة</div>`;
   if(x.passed)return `<div class="passb">✅ اجتزت الامتحان — درجتك: ${x.passScore!=null?x.passScore:x.best} / ${x.max}</div>`;
@@ -2356,6 +2358,7 @@ async function hwOpen(id){
   if(!CUR||(EXR&&EXR.running&&!EXR.done))return;
   exShow('<div class="nl-busy" style="margin:40px 0"><span class="nl-spin"></span><span>جارٍ تحميل الواجب...</span></div>');
   const r=await api("hwGet",{hwId:id,code:CUR.code,deviceId:getDeviceId(),adminPass:devAP()});
+  if(r&&r.error==="hw_already_submitted"){hwLockedScreen(r,id);return}
   if(!r||!r.ok){const m={network:"تعذّر الاتصال بالخادم، حاول مرة أخرى.",maintenance:"🛠️ المنصة في وضع الصيانة مؤقتًا، حاول بعد قليل.",device_locked:"هذا الحساب مقفل على جهاز آخر.",forbidden:"هذا الواجب غير متاح لصفك.",missing:"الواجب غير موجود أو تم حذفه."}[r&&r.error]||"تعذّر تحميل الواجب، حاول مرة أخرى.";
     exShow(`<h3>تعذّر فتح الواجب</h3><p class="note">${esc(m)}</p><button class="btn ghost full" id="hwX" type="button">رجوع</button>`);$("hwX").onclick=exClose;return}
   const h=r.hw;HWR={id:h.id,title:h.title,lesson:h.lesson,count:h.count,ans:new Array(h.count).fill(-1),sent:false,warned:false};hwRender()}
@@ -2378,23 +2381,41 @@ async function hwSubmit(){
   exShow('<div class="nl-busy" style="margin:40px 0"><span class="nl-spin"></span><span>جارٍ تسليم الواجب وتصحيحه...</span></div>');
   const body={hwId:H.id,code:CUR.code,deviceId:getDeviceId(),adminPass:devAP(),answers:H.ans};
   let r=null;for(let t=0;t<3;t++){r=await api("hwSubmit",body);if(!(r&&r.error==="network"))break;await new Promise(z=>setTimeout(z,1200*(t+1)))}
+  if(r&&r.error==="hw_already_submitted"){H.sent=true;hwLockedScreen(r,H.id);return}
   if(!r||!r.ok){H.sent=false;
     exShow(`<h3>تعذّر تسليم الواجب</h3><p class="note">${r&&r.error==="network"?"تحقق من اتصالك بالإنترنت":"حدث خطأ غير متوقع"} — إجاباتك ما زالت محفوظة، اضغط لإعادة الإرسال.</p><button class="btn full" id="hwRetry" type="button">🔁 إعادة إرسال الإجابات</button><button class="btn ghost full" id="hwBack" type="button">رجوع للأسئلة</button>`);
     $("hwRetry").onclick=hwSubmit;$("hwBack").onclick=hwRender;return}
-  if(!r.preview&&HWS){const h=HWS.find(x=>x.id===r.hwId);if(h){h.done=true;h.score=r.score;h.best=r.best!=null?r.best:r.score;h.attempts=r.attempts||1}}
+  if(!r.preview&&HWS){const h=HWS.find(x=>x.id===r.hwId);if(h){h.done=true;h.score=r.score;h.best=r.best!=null?r.best:r.score;h.attempts=r.attempts||1;h.review=r.review;h.count=h.count||r.max}}
   hwResult(r);exRefreshLocks()}
 function hwResult(r){
   const sc=r.score,mx=r.max,pct=mx?Math.round(sc*100/mx):0,perfect=!!r.perfect,f=exFindLesson(CUR.grade,r.lesson||(HWR&&HWR.lesson)),canVid=!!(f&&f.l.video),H=HWR;
   exShow(`<h2 style="text-align:center">نتيجة الواجب</h2>
   <div class="exres ${perfect?"gold":pct>=50?"ok":"bad"}"><div class="exemo">${perfect?"🏆":pct>=50?"✅":"📚"}</div><h2>${perfect?"ممتاز! كل إجاباتك صحيحة 👏":"تم تسليم الواجب ✓"}</h2><div class="exscore" dir="ltr">${sc} / ${mx}</div>${(r.unlocked&&canVid)?'<div class="exunl">🔓 تم فتح فيديو الشرح — يمكنك مشاهدته الآن</div>':""}</div>
-  ${r.preview?'<p class="note">👁️ معاينة المطور — لم تُسجَّل هذه الدرجة.</p>':""}${(r.attempts>1&&r.best!=null)?`<p class="note">أفضل درجة لك: ${r.best} / ${mx} · عدد المحاولات: ${r.attempts}</p>`:""}
+  ${r.preview?'<p class="note">👁️ معاينة المطور — لم تُسجَّل هذه الدرجة.</p>':""}
   <button class="btn exgo full" id="hwRv" type="button">🔍 شوف أخطاءك</button>
   ${canVid?'<button class="btn green full" id="hwVid" type="button">▶ مشاهدة فيديو الشرح الآن</button>':""}
-  <button class="btn blue full" id="hwAgain" type="button">🔁 إعادة الواجب</button><button class="btn ghost full" id="hwOk" type="button">العودة للمحاضرات</button>`);
+  ${r.preview?'<button class="btn blue full" id="hwAgain" type="button">🔁 إعادة المعاينة</button>':""}<button class="btn ghost full" id="hwOk" type="button">العودة للمحاضرات</button>`);
   $("hwRv").onclick=()=>showMistakes(Array.isArray(r.review)?r.review:[],{},()=>hwResult(r));
   $("hwOk").onclick=exClose;
-  $("hwAgain").onclick=()=>{if(!H)return;H.ans.fill(-1);H.sent=false;H.warned=false;hwRender()};
+  if($("hwAgain"))$("hwAgain").onclick=()=>{if(!H)return;H.ans.fill(-1);H.sent=false;H.warned=false;hwRender()};
   if($("hwVid"))$("hwVid").onclick=()=>{exClose();(async()=>{if(await openVideo(f.l))autoDone(f.i,f.j)})()}}
+
+/* ---- الواجب يُحل مرة واحدة: شاشة المقفل + مراجعة الأخطاء (تعمل بعد تحديث الصفحة) ---- */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-hwrv]");if(b&&b.closest("#units"))hwReviewOpen(b.dataset.hwrv)});
+function hwLockedScreen(r,id){
+  const h=HWS&&HWS.find(x=>x.id===id);if(h){h.done=true;h.score=r.score;h.count=h.count||r.max}
+  exRefreshLocks();
+  exShow(`<h3 style="text-align:center">✅ تم تسليم هذا الواجب بالفعل</h3><div class="exres ok"><div class="exscore" dir="ltr">${r.score} / ${r.max}</div></div><p class="note">الواجب يُحل مرة واحدة فقط ولا يمكن إعادته.</p><button class="btn exgo full" id="hwLrv" type="button">🔍 شوف أخطاءك</button><button class="btn ghost full" id="hwLok" type="button">العودة للمحاضرات</button>`);
+  $("hwLrv").onclick=()=>hwReviewOpen(id);$("hwLok").onclick=exClose}
+async function hwReviewOpen(id){
+  if(!CUR||(EXR&&EXR.running&&!EXR.done))return;
+  const h=HWS&&HWS.find(x=>x.id===id),fin=()=>{const b=$("mkBk");if(b)b.textContent="العودة للمحاضرات"};
+  if(h&&Array.isArray(h.review)&&h.review.length){showMistakes(h.review,{},exClose);fin();return}
+  exShow('<div class="nl-busy" style="margin:40px 0"><span class="nl-spin"></span><span>جارٍ تحميل مراجعة الواجب...</span></div>');
+  const r=await api("hwReview",{hwId:id,code:CUR.code,deviceId:getDeviceId(),adminPass:devAP()});
+  if(!r||!r.ok){exShow(`<h3>تعذّر تحميل المراجعة</h3><p class="note">${r&&r.error==="network"?"تحقق من اتصالك بالإنترنت وحاول مرة أخرى.":"حدث خطأ، حاول مرة أخرى."}</p><button class="btn ghost full" id="hwX2" type="button">رجوع</button>`);$("hwX2").onclick=exClose;return}
+  if(r.legacy){exShow(`<h3 style="text-align:center">🔍 مراجعة الواجب</h3><p class="note">إجاباتك القديمة لم تُحفظ لأنك سلّمت قبل هذا التحديث — هذه هي الإجابات الصحيحة:</p>`+r.review.map(v=>`<div class="exrv"><b>سؤال ${v.n}</b><div class="r">✅ الإجابة الصحيحة: ${esc(v.correctL)}</div>${v.exp?`<div class="ex"><b>💡 التفسير:</b><br>${esc(v.exp)}</div>`:""}</div>`).join("")+'<button class="btn full" id="hwX3" type="button">العودة للمحاضرات</button>');$("hwX3").onclick=exClose;return}
+  if(h)h.review=r.review;showMistakes(r.review,{},exClose);fin()}
 
 /* ---- لوحة التحكم: «📚 إدارة الواجبات» ---- */
 const hwErrTxt=c=>({denied:"رُفض الطلب، أعد تسجيل دخول المطور",network:"تعذّر الاتصال بالخادم",missing:"بيانات ناقصة: العنوان والصف والمحاضرة مطلوبة",bad_questions:"بيانات الأسئلة غير صالحة (الحد الأقصى 100 سؤال)"}[c])||("تعذّر التنفيذ"+(c?" ("+c+")":"")+" — تأكد من لصق Code.gs الجديد ونشره كإصدار جديد");
