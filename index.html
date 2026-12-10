@@ -27,15 +27,11 @@
 <meta name="twitter:image" content="https://elmaamal-peter.github.io/peter.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://elmaamal-peter.github.io/#website","url":"https://elmaamal-peter.github.io/","name":"منصة المعمل - د. بيتر مجدي","alternateName":"المعمل","inLanguage":"ar"},{"@type":"EducationalOrganization","@id":"https://elmaamal-peter.github.io/#org","name":"المعمل - د. بيتر مجدي","url":"https://elmaamal-peter.github.io/","logo":"https://elmaamal-peter.github.io/peter.jpg","image":"https://elmaamal-peter.github.io/peter.jpg","description":"منصة المعمل التعليمية لتدريس الكيمياء للصفوف الأول والثاني والثالث الثانوي و2 بكالوريا.","knowsAbout":["كيمياء 1ث","كيمياء 2ث","كيمياء 3ث","كيمياء 2 بكالوريا"]}]}</script>
 <script>
-/* PWA: Manifest مدمج + Service Worker (الملف sw.js بجوار index.html) */
-(function(){try{var u=function(p){return new URL(p,location.href).href},ic=u("peter.jpg");
-var m={name:"منصة المعمل - د. بيتر مجدي",short_name:"المعمل",lang:"ar",dir:"rtl",start_url:u("./"),scope:u("./"),display:"standalone",background_color:"#000000",theme_color:"#4F46E5",icons:[{src:ic,sizes:"192x192",type:"image/png",purpose:"any"},{src:ic,sizes:"512x512",type:"image/png",purpose:"any"},{src:ic,sizes:"512x512",type:"image/png",purpose:"maskable"}]};
-var l=document.createElement("link");l.rel="manifest";l.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(m));document.head.appendChild(l);
+/* PWA: manifest.json + sw.js بجوار index.html */
+(function(){try{var l=document.createElement("link");l.rel="manifest";l.href="manifest.json";document.head.appendChild(l);
 if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}catch(e){}})();
 </script>
 <style>
-#guard{background:#000!important;-webkit-backdrop-filter:blur(30px)!important;backdrop-filter:blur(30px)!important}
-#guard p{color:#ff3b3b!important}
 .wm{color:#ff2a2a!important;opacity:.85!important;font-size:clamp(.8rem,2.6vw,1.25rem)!important;text-shadow:0 0 3px #000,0 0 6px #000}
 .player.pdfm{aspect-ratio:auto;height:min(82vh,900px);width:min(100%,900px)}
 .player.pdfm iframe{width:100%;height:100%;border:0;background:#fff}
@@ -316,11 +312,8 @@ table.rs td{padding:10px 8px;border-bottom:1px solid var(--line)}
 /* ===================== الدفعة الثالثة ===================== */
 body{-webkit-touch-callout:none}
 @media print{body{display:none!important}}
-#guard{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.97);-webkit-backdrop-filter:blur(25px);backdrop-filter:blur(25px);text-align:center;color:#fff}
-body.guarded #guard{display:flex}
 body.guarded .wrap,body.guarded .modal{filter:blur(25px)}
 body.guarded iframe{visibility:hidden}
-#guard .gbox{max-width:480px}#guard p{font-size:1.2rem;font-weight:800;line-height:1.9;margin-bottom:18px}
 .ibtn{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:1.1rem;cursor:pointer;flex:none}
 .bdg{position:absolute;top:-5px;left:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:#ef4444;color:#fff;font-size:.68rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--card)}
 .bdd{position:absolute;top:calc(100% + 8px);left:0;width:min(360px,100%);max-height:62vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 16px 40px rgba(0,0,0,.45);z-index:30}
@@ -754,10 +747,131 @@ body.guarded #labFx,body:has(#vModal:not(.hidden)) #labFx,body:has(#exModal:not(
 .lab-sclr:hover{transform:translateY(-1px);background:rgba(var(--gold-rgb),.2)}
 mark.lab-hl{background:rgba(250,204,21,.85);color:#1c1400;border-radius:4px;padding:0 2px}
 </style>
+<style id="labMinimalCss">
+/* =====================================================================
+   Clean & Minimal UI — طبقة تنسيق فقط (لا تغيّر أي دالة أو زر أو رابط)
+   تهدئة الألوان + حذف الكرات/الموجات/النبض + حركة ناعمة عند الضغط والتمرير فقط
+   ===================================================================== */
+:root,:root[data-theme=dark]{
+  --bg:#0b1120;--card:#0f172a;--card-rgb:15,23,42;--inp:#0b1120;--line:#1e293b;
+  --txt:#f1f5f9;--mut:#94a3b8;--gold:#818cf8;--blue:#a5b4fc;--btn:#4f46e5;--btn2:#4338ca;
+  --gold-rgb:129,140,248;--blue-rgb:165,180,252;--err:#f87171;
+  --lab-glass:#0f172a;--lab-glass-b:#1e293b;--lab-shadow:none;
+}
+:root[data-theme=light]{
+  --bg:#f8fafc;--card:#ffffff;--card-rgb:255,255,255;--inp:#ffffff;--line:#e2e8f0;
+  --txt:#0f172a;--mut:#64748b;--gold:#4f46e5;--blue:#6366f1;--btn:#4f46e5;--btn2:#4338ca;
+  --gold-rgb:79,70,229;--blue-rgb:99,102,241;--err:#dc2626;
+  --lab-glass:#ffffff;--lab-glass-b:#e2e8f0;--lab-shadow:0 1px 3px rgba(15,23,42,.08);
+}
+html,html[data-theme] body{background:var(--bg)!important;background-image:none!important;background-attachment:scroll!important}
+body::before,html[data-theme] body::before{display:none!important;content:none!important}
+#bg,#labFx,.lab-atom{display:none!important}
+html[data-theme=dark] select option{background:#0f172a;color:#f1f5f9}
+
+/* ---------- البطاقات: خلفية موحّدة + حدود رفيعة بدون زجاج أو توهج ---------- */
+html[data-theme] .card,html[data-theme] .unit,html[data-theme] .gc,html[data-theme] .pgbox,html[data-theme] .cont,html[data-theme] .idcard,html[data-theme] .exside,html[data-theme] .exmain,html[data-theme] .exq,html[data-theme] .ed,html[data-theme] .top,html[data-theme] .pubnav,html[data-theme] .stbar,html[data-theme] .eq,html[data-theme] .bdd,html[data-theme] .shero{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:var(--lab-shadow)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-theme] .card.fbox{background:#eef2f6!important;border:0!important;box-shadow:none!important}
+html[data-theme] .unit{border-right:3px solid var(--blue)!important}
+html[data-theme] .gc{border-top:3px solid var(--blue)!important}
+html[data-theme] .unit:hover,html[data-theme] .gc:hover{transform:none;border-color:rgba(var(--gold-rgb),.55)!important;box-shadow:var(--lab-shadow)!important}
+html[data-theme] .unit,html[data-theme] .gc,html[data-theme] .cont{transition:border-color .2s ease,background-color .2s ease}
+html[data-theme] #tModal .adm{background:var(--card)!important}
+html[data-theme] #tModal,html[data-theme] #fModal,html[data-theme] #exModal{background:rgba(2,6,23,.78)}
+html[data-theme] .tbl-w{background:var(--card);border-color:var(--line)}
+html[data-theme] .welcome{background:var(--btn);border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#fff;animation:none}
+html[data-theme] .shero{color:var(--txt)}
+html[data-theme] .shero::before,.hexwrap::before{display:none}
+html[data-theme] .quote{text-shadow:none}
+html[data-theme] .quote.sm{background:rgba(var(--gold-rgb),.08);border:1px solid var(--line)}
+h1,.sec-t,h2.sec-t,html[data-theme] h1,html[data-theme] .sec-t{text-shadow:none}
+.logo-btn svg,.stbar svg,.nb-right .logo-btn svg,.hexglow,.gl{filter:none!important}
+.idcard,.admbar{box-shadow:none}
+.admbar{background:var(--card);border-bottom:1px solid var(--line)}
+
+/* ---------- شريط التنقل / الأيقونات / الشارات ---------- */
+.theme-toggle,.ibtn{background:var(--card);border:1px solid var(--line);box-shadow:none;transition:background-color .2s ease,border-color .2s ease}
+.theme-toggle:hover,.ibtn:hover{transform:none;box-shadow:none;border-color:rgba(var(--gold-rgb),.55)}
+.nb-links a{transition:background-color .2s ease,color .2s ease}
+.nb-links a:hover{transform:none;background:rgba(var(--gold-rgb),.1)}
+.badges span{background:var(--card);border:1px solid var(--line);color:var(--txt);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;transition:border-color .2s ease}
+.badges span:hover{transform:none;background:var(--card);box-shadow:none;border-color:rgba(var(--gold-rgb),.55)}
+.hexframe{background:var(--gold)}
+.eq .fm{background:var(--btn);box-shadow:none}
+html[data-theme] .eqbar{background:var(--btn);border-top:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask-image:none;mask-image:none;color:#fff}
+.eqtrack span{text-shadow:none}
+
+/* ---------- الأزرار: ألوان هادئة موحّدة ---------- */
+.btn{background:var(--btn);color:#fff;border-radius:12px;box-shadow:none;filter:none;transition:background-color .2s ease,border-color .2s ease,transform .15s ease,opacity .2s ease}
+.btn::after{display:none!important}
+.btn.blue{background:#4338ca}
+.btn.royal{background:#6d28d9}
+.btn.green{background:#16a34a;color:#fff;box-shadow:none}
+.btn.exgo{background:#f59e0b;color:#1f1300}
+.btn.exwa{background:#25d366;color:#06310f}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--line);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.btn:hover{transform:none;box-shadow:none;filter:none;background:var(--btn2)}
+.btn.blue:hover{background:#3730a3}
+.btn.royal:hover{background:#5b21b6}
+.btn.green:hover{background:#15803d}
+.btn.exgo:hover{background:#d97706}
+.btn.exwa:hover{background:#1ebe5b}
+.btn.ghost:hover{background:rgba(var(--gold-rgb),.1);border-color:rgba(var(--gold-rgb),.5);box-shadow:none}
+.btn:active,.btn.ghost:active{transform:scale(.98)}
+.btn.lab-ctoggle,.btn.lab-ctoggle.open{box-shadow:none}
+.btn.lab-ctoggle.open{background:transparent;color:var(--gold);border:1px solid var(--line)}
+.hero-act .btn{min-height:58px;border-radius:12px;padding:14px 12px}
+.hero-act .btn.ghost{background:transparent;border-color:var(--line);color:var(--txt)}
+.fab{background:var(--btn);border:0;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#logoutBtn{background:var(--btn)}
+#enterBtn,#loginBtn,#navSignup,#navLogin,#toLogin,#tEnter,.fab,.eq .fm{animation:none!important}
+html[data-theme] #tModal .tabs .btn:not(.ghost){background:var(--btn);border-color:transparent;box-shadow:none;color:#fff}
+html[data-theme] #tModal .tabs .btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--txt)}
+#tModal .tabs .btn::before{filter:none}
+#tModal .tabs .btn{border-radius:14px}
+
+/* ---------- شريط الإحصائيات ---------- */
+.areabar .abtn,.areabar .abtn[data-area=samalut],.areabar .abtn[data-area=minya],.areabar .abtn[data-area=online]{background:var(--card);border:1px solid var(--line);color:var(--txt);box-shadow:none;border-radius:14px}
+.areabar .abtn:hover{transform:none;border-color:rgba(var(--gold-rgb),.55)}
+.areabar .abtn .acnt{background:rgba(var(--gold-rgb),.14)}
+.areabar .abtn.on,.areabar .abtn.on:not([data-area=all]){background:rgba(var(--gold-rgb),.12);box-shadow:0 0 0 2px var(--gold)}
+.areabar .abtn[data-area=all],.areabar .abtn[data-area=all].on{background:var(--btn);color:#fff;border-color:transparent;box-shadow:none}
+.areabar .abtn[data-area=all].on{box-shadow:0 0 0 2px var(--gold)}
+.areabar .abtn[data-area=all] .acnt{background:rgba(255,255,255,.2)}
+
+/* ---------- التقدم / الصور الرمزية / الحقول ---------- */
+.pg-bar,.ubar{background:var(--line)}
+#pgFill,.ufill{background:var(--gold);box-shadow:none}
+.av,.av.big{background:var(--btn);box-shadow:none}
+.hn .hc{background:rgba(var(--gold-rgb),.12)}
+input,select{background:var(--inp);border-color:var(--line);border-radius:12px}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(var(--gold-rgb),.2)}
+
+/* ---------- إيقاف الحركات الزائدة ---------- */
+.benz,.gl{animation:none!important}
+.rk.md::after,.medalb::after{animation:none!important;display:none}
+.exres.gold .exemo{animation:none}
+.exres.gold{box-shadow:none}
+.pubnav,.stbar,#regScreen,#waitScreen,#accScreen .card,#resScreen .card,.shero,.welcome,.ann,.cont,.pgbox,.hero2,.idcard,#tModal .adm,.exbox,
+.gc,.unit,.hn,.badges span,.exc,.areabar .abtn,#tModal .tabs .btn,#gradeCards.lab-open .gc{animation:none!important}
+
+/* ---------- مسافات أنظف وأسرع على الهاتف ---------- */
+.grid{gap:16px}
+.sec-t{margin:18px 0 10px}
+.sub{margin-bottom:16px}
+.card{padding:20px}
+.unit{padding:16px}
+.pgbox,.cont{margin-bottom:14px}
+@media(max-width:700px){
+  body{padding:12px}
+  .grid{gap:12px}
+  .card{padding:16px}
+  .hero-act .btn{min-height:54px}
+}
+@media(prefers-reduced-motion:reduce){.eqtrack{animation:none}}
+</style>
 </head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas>
-<div id="guard" role="alertdialog"><div class="gbox"><p id="gMsg"></p><button class="btn big" id="guardBtn" type="button">أنا الطالب — استئناف المشاهدة</button></div></div>
 <div class="wrap">
 
 <!-- ========== الشعار ========== -->
@@ -798,13 +912,18 @@ mark.lab-hl{background:rgba(250,204,21,.85);color:#1c1400;border-radius:4px;padd
       </div>
     </div>
     <div class="hero-vis">
-      <div class="hexwrap">
-        <svg class="benz" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 91.6,26 91.6,74 50,98 8.4,74 8.4,26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" opacity=".7"/><g stroke="currentColor" stroke-width="1.6" opacity=".7"><line x1="50" y1="9" x2="85.5" y2="29.5"/><line x1="85.5" y1="70.5" x2="50" y2="91"/><line x1="14.5" y1="70.5" x2="14.5" y2="29.5"/></g></svg>
-        <div class="hexglow"><div class="hexframe"><div class="hexin"><div class="photo2" id="tPhoto"></div></div></div></div>
-        <span class="gl gl1" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4h10M21 4v12L8 40a3 3 0 0 0 3 5h26a3 3 0 0 0 3-5L27 16V4"/><path d="M13 33h22"/></svg></span>
-        <span class="gl gl2" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6h26M14 6v32a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V6"/><path d="M14 24h20"/></svg></span>
-        <span class="gl gl3" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4h14M20 4v33a4 4 0 0 0 8 0V4"/><path d="M20 26h8"/></svg></span>
-        <span class="gl gl4" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4h10M21 4v12L8 40a3 3 0 0 0 3 5h26a3 3 0 0 0 3-5L27 16V4"/><path d="M13 33h22"/></svg></span>
+      <div class="orbit-hero" aria-hidden="false">
+        <svg class="oh-dots" viewBox="0 0 100 100" aria-hidden="true"><defs><pattern id="ohdot" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#b9a4ff" opacity=".35"/></pattern></defs><rect width="100" height="100" fill="url(#ohdot)"/></svg>
+        <div class="oh-ring oh-r1" aria-hidden="true"><i></i></div>
+        <div class="oh-ring oh-r2" aria-hidden="true"><i></i></div>
+        <div class="oh-circle"><div class="photo2" id="tPhoto"></div></div>
+        <span class="oh-dot d1" aria-hidden="true"></span><span class="oh-dot d2" aria-hidden="true"></span><span class="oh-dot d3" aria-hidden="true"></span>
+        <svg class="oh-mol" viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,6 55,19 55,45 32,58 9,45 9,19" fill="none" stroke="#b9a4ff" stroke-width="2.4" stroke-linejoin="round"/><polygon points="32,17 45,24.5 45,39.5 32,47 19,39.5 19,24.5" fill="none" stroke="#b9a4ff" stroke-width="1.4" stroke-dasharray="3 3" opacity=".8"/><g fill="#b9a4ff"><circle cx="32" cy="6" r="3"/><circle cx="55" cy="19" r="3"/><circle cx="55" cy="45" r="3"/><circle cx="32" cy="58" r="3"/><circle cx="9" cy="45" r="3"/><circle cx="9" cy="19" r="3"/></g></svg>
+        <svg class="oh-flask" viewBox="0 0 64 80" aria-hidden="true"><path d="M24 6h16M26 6v20L8 66a5 5 0 0 0 4.5 8h39a5 5 0 0 0 4.5-8L38 26V6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 52c8-5 14 4 22-1s12 0 16 2l5 12a4 4 0 0 1-3.6 6H12.6A4 4 0 0 1 9 65Z" fill="#7c6cf0" opacity=".85"/><circle cx="26" cy="58" r="2" fill="#d9ceff"/><circle cx="40" cy="62" r="1.6" fill="#d9ceff"/></svg>
+        <div class="oh-card c1"><span class="oh-ic">🎬</span><div><b>شرح + مراجعات</b><small>لكل المراحل الدراسية</small></div></div>
+        <div class="oh-card c2"><span class="oh-ic">🧪</span><div><b>امتحانات وواجبات</b><small>بتصحيح ومتابعة</small></div></div>
+        <div class="oh-card c3"><span class="oh-ic">🎓</span><div><b>4 مراحل دراسية</b><small>1ث • 2ث • 3ث • 2 بكالوريا</small></div></div>
+        <div class="oh-card c4"><span class="oh-ic oh-mg">Mg</span><div><b>دكتور بيتر مجدي</b><small>معاك لحد باب الكلية</small></div></div>
       </div>
       <div class="idcard"><b>دكتور بيتر مجدي</b><span>معاك لحد باب الكلية</span></div>
     </div>
@@ -1382,7 +1501,7 @@ function playVideo(u){
   setWm();
   moveWm();wmTimer=setInterval(moveWm,4000);
   $("vModal").classList.remove("hidden");
-  if(!(CUR&&CUR.dev))enterFs();          /* الطالب: ملء الشاشة تلقائيًا عند تشغيل أي حصة (المطور مستثنى) */
+  /* ملء الشاشة اختياري عبر زر المنصة */
 }
 function moveWm(){
   ["wm1","wm2"].forEach((id,i)=>{const el=$(id);
@@ -1840,53 +1959,36 @@ const vpOpen=()=>!$("vModal").classList.contains("hidden");
 const vpOn=()=>!!CUR&&!CUR.dev&&vpOpen()&&!VP_CLOSING&&!!$("player").querySelector("iframe");
 function vpPause(){document.querySelectorAll("#player iframe").forEach(f=>{if(f.src&&f.src!=="about:blank"){f.dataset.s=f.src;f.src="about:blank"}})}
 function vpResume(){document.querySelectorAll("#player iframe").forEach(f=>{if(f.dataset.s){f.src=f.dataset.s;delete f.dataset.s}})}
-function vpRemoveShield(){const x=document.getElementById("labSecurityShield");if(x)x.remove()}
-function vpShield(mode){
-  vpRemoveShield();
-  const cap=mode==="capture",el=document.createElement("div"),host=fsEl()||document.body;
-  el.id="labSecurityShield";el.dataset.mode=mode;el.setAttribute("role","alertdialog");
-  el.style.cssText="position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:inherit;direction:rtl;background:"+(cap?"radial-gradient(circle at 50% 30%,#7f1d1d,#1a0505 78%)":"#05070f");
-  const top='<div style="position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:10px;direction:ltr"><button type="button" data-x aria-label="إغلاق" style="width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:'+(cap?"#ef4444":"rgba(255,255,255,.14)")+';color:#fff;font-size:22px;font-weight:900;cursor:pointer;line-height:1">✕</button>'+(cap?'<span class="lab-anim-pulse" style="padding:7px 14px;border-radius:999px;background:#ef4444;color:#fff;font-weight:900;font-size:13px;box-shadow:0 4px 14px rgba(239,68,68,.5)">هتتحظر لو اتكررت</span>':"")+'</div>';
-  el.innerHTML=top+(cap
-    ?'<div class="lab-anim-shake" style="max-width:440px;padding:28px 22px;border-radius:22px;background:rgba(239,68,68,.14);border:2px solid #ef4444;box-shadow:0 0 50px rgba(239,68,68,.45)"><div class="lab-anim-pulse" style="font-size:60px;margin-bottom:8px">🚫</div><h2 style="font-size:28px;font-weight:900;color:#fff;margin:0 0 12px">ممنوع التصوير يا عم! 🚫</h2><div class="lab-anim-pulse" style="display:inline-block;padding:9px 18px;border-radius:12px;background:#ef4444;color:#fff;font-weight:900;font-size:16px;margin-bottom:14px">لو اتكرر حسابك هيتحظر فورًا 🔒</div><p id="labVioCnt" style="font-size:14px;color:#fecaca;font-weight:800;margin:0 0 6px"></p><p style="font-size:13.5px;color:#fca5a5;line-height:1.8;margin:0">تم إيقاف الفيديو وتسجيل المخالفة باسمك. عند تكرارها 3 مرات في اليوم يُحظر حسابك تلقائيًا ويتم إخراجك.</p></div>'
-    :'<div class="lab-anim-shake" style="max-width:420px;padding:28px 22px;border-radius:22px;background:rgba(56,189,248,.1);border:2px solid #38bdf8;box-shadow:0 0 36px rgba(56,189,248,.25)"><div style="font-size:54px;margin-bottom:12px">🔒🛡️</div><h2 style="font-size:25px;font-weight:900;color:#fff;margin:0 0 10px">تأكد من أن البرنامج مغلق 🔒</h2><p style="font-size:14px;color:#cbd5e1;line-height:1.8;margin:0">تم إيقاف الفيديو لأنه رُصد خروجك من الشاشة الكاملة أو من نافذة المنصة أو سحب الستارة العلوية. أغلق أي برنامج تسجيل أو تصوير ثم اضغط ✕ بالأعلى لاستئناف المشاهدة.</p></div>');
-  host.appendChild(el);
-  el.querySelector("[data-x]").onclick=()=>vpShieldClose(mode);
+function vpRemoveShield(){}
+const LOG_CAPTURE_ATTEMPTS=true;   /* تسجيل محاولات PrintScreen/تسجيل الشاشة فقط (أزرار الصوت لا تُسجَّل ولا تُحتسب) */
+let TOAST_T=null;
+function labToast(msg){
+  const host=fsEl()||document.body;let t=document.getElementById("labToast");
+  if(!t){t=document.createElement("div");t.id="labToast";t.setAttribute("role","status");t.setAttribute("aria-live","polite")}
+  if(t.parentNode!==host)host.appendChild(t);
+  t.textContent=msg;void t.offsetWidth;t.classList.add("on");
+  clearTimeout(TOAST_T);TOAST_T=setTimeout(()=>t.classList.remove("on"),3500);
 }
-function vpShieldClose(mode){
-  vpRemoveShield();
-  if(mode==="capture"){closeVideo();return}                         /* بعد مخالفة التصوير: العودة لصفحة المحاضرة */
-  vpResume();                                                       /* بعد ستارة الخروج: استئناف نفس المشاهدة بدون احتساب مشاهدة جديدة */
-  if(vpOn()&&!$("player").classList.contains("pdfm")&&!$("player").classList.contains("isfs"))enterFs();
+const CAP_MSG="🛡️ هذا التطبيق لا يسمح بتصوير الشاشة أو أخذ لقطة شاشة";
+function vpLeave(){}                       /* لا إيقاف ولا شاشات حماية عند الخروج/التصغير */
+function vpCapture(why,log){
+  labToast(CAP_MSG);
+  if(log&&LOG_CAPTURE_ATTEMPTS&&vpOn()&&Date.now()-VIO_T>2500){VIO_T=Date.now();
+    api("logViolation",{adminPass:devAP(),code:CUR.code,name:CUR.name,phone:CUR.phone,grade:CUR.grade,lesson:($("vTitle").textContent||"")+" — "+why}).catch(()=>{})}
 }
-function vpLeave(){                                                 /* خروج من الفيديو/النافذة/ملء الشاشة أو سحب الستارة */
-  if(!vpOn()||document.getElementById("labSecurityShield"))return;
-  vpPause();clipClear();vpShield("leave");
-}
-function vpCapture(why){                                            /* أزرار الصوت / PrintScreen / تسجيل الشاشة */
-  if(!vpOn())return;
-  vpPause();clipClear();
-  const x=document.getElementById("labSecurityShield");if(!x||x.dataset.mode!=="capture")vpShield("capture");
-  if(Date.now()-VIO_T>2500){VIO_T=Date.now();
-    api("logViolation",{adminPass:devAP(),code:CUR.code,name:CUR.name,phone:CUR.phone,grade:CUR.grade,lesson:($("vTitle").textContent||"")+" — "+why}).then(r=>{
-      if(r&&r.ok&&r.today!=null){const c=document.getElementById("labVioCnt");if(c)c.textContent="مخالفات اليوم: "+r.today+" من "+(r.limit||3)}})}
-}
-$("guardBtn").onclick=()=>{document.body.classList.remove("guarded");vpResume()};
 const VP_KEYS=["audiovolumedown","audiovolumeup","volumedown","volumeup","printscreen","snapshot"];
 function vpCapKey(e){
   const k=(typeof e.key==="string"?e.key:"").toLowerCase(),c=(typeof e.code==="string"?e.code:"").toLowerCase();
   return VP_KEYS.indexOf(k)>-1||VP_KEYS.indexOf(c)>-1||e.keyCode===44||e.keyCode===174||e.keyCode===175||(e.metaKey&&e.shiftKey&&(k==="s"||/^digit[345]$/.test(c)));
 }
-document.addEventListener("keydown",e=>{if(vpOn()&&vpCapKey(e)){e.preventDefault();vpCapture("زر تصوير أو صوت")}},true);
-document.addEventListener("keyup",e=>{if(vpOn()&&vpCapKey(e))vpCapture("زر تصوير أو صوت")},true);
-window.addEventListener("blur",()=>setTimeout(()=>{const a=document.activeElement;if(a&&a.tagName==="IFRAME")return;if(!document.hasFocus())vpLeave()},80));
-document.addEventListener("visibilitychange",()=>{if(document.hidden)vpLeave()});
-window.addEventListener("pagehide",vpLeave);
-function vpFsChange(){const on=!!fsEl();if(on){VP_FS=true;return}if(VP_FS){VP_FS=false;vpLeave()}}
+const isPrintKey=e=>{const k=(typeof e.key==="string"?e.key:"").toLowerCase(),c=(typeof e.code==="string"?e.code:"").toLowerCase();return k==="printscreen"||k==="snapshot"||c==="printscreen"||e.keyCode===44||(e.metaKey&&e.shiftKey)};
+document.addEventListener("keydown",e=>{if(vpCapKey(e))vpCapture("زر تصوير أو صوت",isPrintKey(e))},true);
+document.addEventListener("keyup",e=>{if(vpCapKey(e)&&isPrintKey(e))labToast(CAP_MSG)},true);
+function vpFsChange(){VP_FS=!!fsEl()}
 document.addEventListener("fullscreenchange",vpFsChange);document.addEventListener("webkitfullscreenchange",vpFsChange);
 /* تعطيل getDisplayMedia أثناء الفيديو فقط */
 try{const md=navigator.mediaDevices;if(md&&md.getDisplayMedia){const og=md.getDisplayMedia.bind(md);
-  md.getDisplayMedia=function(){if(vpOn()){vpCapture("محاولة تسجيل الشاشة");return Promise.reject(new DOMException("Permission denied","NotAllowedError"))}return og.apply(md,arguments)}}}catch(e){}
+  md.getDisplayMedia=function(){vpCapture("محاولة تسجيل الشاشة",true);if(vpOn())return Promise.reject(new DOMException("Permission denied","NotAllowedError"));return og.apply(md,arguments)}}}catch(e){}
 /* منع النسخ والاختصارات (كما كان سابقًا) — لا علاقة له بالتصوير أو الخروج */
 document.addEventListener("keydown",e=>{
   const k=(typeof e.key==="string"?e.key:"").toLowerCase();if(!k)return;
@@ -2754,86 +2856,63 @@ $("dvReset").onclick=()=>armed($("dvReset"),async()=>{const m=$("dvMsg");m.textC
 route();
 loadSheet();
 </script>
-<script>
-/* ===================== خلفية كيميائية تفاعلية (Canvas) ===================== */
-(function(){
-  const cv=document.getElementById("bg"),cx=cv.getContext("2d");if(!cx)return;
-  const COL=["99,102,241","129,140,248"],TAU=Math.PI*2;
-  const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let W=0,H=0,P=[],pulses=[],ptr={x:-999,y:-999,on:false},raf=0;
-  function size(){
-    const d=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
-    cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
-    const n=Math.max(24,Math.min(70,Math.round(W*H/17000)));P=[];
-    for(let i=0;i<n;i++){const ring=i%6===0;
-      P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,
-        r:ring?14+Math.random()*10:1.8+Math.random()*2.4,ring,a:Math.random()*TAU,va:(Math.random()-.5)*.004,
-        c:COL[Math.random()<.55?0:1]});}
-    if(reduce)frame(performance.now());
-  }
-  function hexPath(x,y,r,a,k0,k1){cx.beginPath();for(let k=k0;k<=k1;k++){const t=a+k*Math.PI/3;cx[k===k0?"moveTo":"lineTo"](x+Math.cos(t)*r,y+Math.sin(t)*r)}}
-  function drawRing(p,al,glow){
-    cx.strokeStyle=`rgba(${p.c},${al})`;cx.lineWidth=1.1;cx.shadowBlur=glow;cx.shadowColor=`rgba(${p.c},.9)`;
-    hexPath(p.x,p.y,p.r,p.a,0,6);cx.closePath();cx.stroke();
-    for(let k=0;k<6;k+=2){const t1=p.a+k*Math.PI/3,t2=t1+Math.PI/3,r=p.r*.68;
-      cx.beginPath();cx.moveTo(p.x+Math.cos(t1)*r,p.y+Math.sin(t1)*r);cx.lineTo(p.x+Math.cos(t2)*r,p.y+Math.sin(t2)*r);cx.stroke()}
-  }
-  function frame(now){
-    const modal=document.getElementById("vModal");
-    cx.clearRect(0,0,W,H);
-    if(modal&&!modal.classList.contains("hidden"))return;          /* توفير الأداء أثناء تشغيل الفيديو */
-    if(!reduce)for(const p of P){p.x+=p.vx;p.y+=p.vy;p.a+=p.va;
-      if(p.x<-40)p.x=W+40;else if(p.x>W+40)p.x=-40;if(p.y<-40)p.y=H+40;else if(p.y>H+40)p.y=-40}
-    cx.shadowBlur=0;cx.lineWidth=.7;
-    for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){
-      const a=P[i],b=P[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;
-      if(d2<12100){cx.strokeStyle=`rgba(${a.c},${(1-Math.sqrt(d2)/110)*.2})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
-    const near=[];
-    if(ptr.on)for(const p of P){const d=Math.hypot(p.x-ptr.x,p.y-ptr.y);if(d<190){p.pd=d;near.push(p)}}
-    if(near.length){
-      cx.lineWidth=1.5;
-      for(let i=0;i<near.length;i++)for(let j=i+1;j<near.length;j++){
-        const a=near[i],b=near[j],d=Math.hypot(a.x-b.x,a.y-b.y);
-        if(d<190){const al=.8*(1-Math.max(a.pd,b.pd)/190)*(1-d/260);
-          cx.shadowBlur=12;cx.shadowColor=`rgba(${a.c},.9)`;cx.strokeStyle=`rgba(${a.c},${al})`;
-          cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
-    }
-    for(const p of P){
-      const hot=near.indexOf(p)>-1,al=hot?.85:.4;
-      if(p.ring)drawRing(p,al,hot?14:0);
-      else{cx.shadowBlur=hot?16:0;cx.shadowColor=`rgba(${p.c},1)`;cx.fillStyle=`rgba(${p.c},${hot?.95:.5})`;
-        cx.beginPath();cx.arc(p.x,p.y,hot?p.r+1.2:p.r,0,TAU);cx.fill()}}
-    cx.shadowBlur=0;
-    for(let i=pulses.length-1;i>=0;i--){
-      const t=Math.max(0,(now-pulses[i].t)/1700);if(t>=1){pulses.splice(i,1);continue}
-      const e=1-Math.pow(1-t,3);
-      cx.lineWidth=1.6;cx.strokeStyle=`rgba(var(--gold-rgb),${(1-t)*.5})`;cx.beginPath();cx.arc(pulses[i].x,pulses[i].y,e*200,0,TAU);cx.stroke();
-      cx.strokeStyle=`rgba(var(--blue-rgb),${(1-t)*.45})`;cx.beginPath();cx.arc(pulses[i].x,pulses[i].y,e*120,0,TAU);cx.stroke();
-    }
-  }
-  function loop(now){frame(now);raf=requestAnimationFrame(loop)}
-  function start(){if(!reduce&&!raf)raf=requestAnimationFrame(loop)}
-  function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
-  const setP=(x,y)=>{ptr.x=x;ptr.y=y;ptr.on=true};
-  window.addEventListener("pointermove",e=>setP(e.clientX,e.clientY),{passive:true});
-  window.addEventListener("pointerdown",e=>{setP(e.clientX,e.clientY);if(!reduce)pulses.push({x:e.clientX,y:e.clientY,t:performance.now()})},{passive:true});
-  window.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse")ptr.on=false},{passive:true});
-  window.addEventListener("pointercancel",()=>{},{passive:true});
-  window.addEventListener("touchstart",e=>{const t=e.touches[0];if(t)setP(t.clientX,t.clientY)},{passive:true});
-  window.addEventListener("touchmove",e=>{const t=e.touches[0];if(t)setP(t.clientX,t.clientY)},{passive:true});
-  window.addEventListener("touchend",()=>{ptr.on=false},{passive:true});
-  document.documentElement.addEventListener("mouseleave",()=>{ptr.on=false});
-  window.addEventListener("resize",()=>{clearTimeout(size.t);size.t=setTimeout(size,150)});
-  document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
-  size();start();
-})();
-</script>
 <!-- بداية إخفاء زر إرفاق صورة في المنتدى -->
 <style>
   button:has(input[type="file"]),
   label:has(input[type="file"]) {
     display: none !important;
   }
+
+/* ===== الهيرو المداري المتحرك + اللون الداكن الجديد ===== */
+:root,:root[data-theme=dark]{
+  --bg:#16113a;--card:#1d1743;--card-rgb:29,23,67;--inp:#16113a;--line:#2a2060;
+  --txt:#f4f2ff;--mut:#b4aee0;--gold:#b9a4ff;--blue:#a99bff;--btn:#5b4bf0;--btn2:#4338ca;
+  --gold-rgb:185,164,255;--blue-rgb:169,155,255;
+  --lab-glass:#1d1743;--lab-glass-b:#3e366c;
+}
+html[data-theme=dark] select option{background:#1d1743;color:#f4f2ff}
+html[data-theme=dark] .eqbar{background:#2a2060}
+.orbit-hero{position:relative;width:min(400px,92vw);aspect-ratio:1/1;margin:0 auto 10px;color:#fff;direction:rtl}
+.oh-dots{position:absolute;inset:0;width:100%;height:100%;opacity:.7;-webkit-mask-image:radial-gradient(circle,#000 35%,transparent 72%);mask-image:radial-gradient(circle,#000 35%,transparent 72%)}
+.oh-circle{position:absolute;top:19%;left:19%;width:62%;height:62%;border-radius:50%;background:#2b2270;border:2px solid #b9a4ff;overflow:hidden;box-shadow:0 0 50px rgba(124,108,240,.45);animation:ohPulse 6s ease-in-out infinite}
+.oh-circle .photo2 img{object-fit:cover;object-position:center top}
+.oh-ring{position:absolute;inset:6%;border-radius:50%;border:1.5px solid rgba(185,164,255,.45);pointer-events:none}
+.oh-r1{transform:rotate(-24deg) scaleY(.72);animation:ohSpin 28s linear infinite}
+.oh-r2{inset:2%;transform:rotate(58deg) scaleY(.62);border-color:rgba(185,164,255,.3);animation:ohSpin2 36s linear infinite}
+.oh-ring i{position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:#d9ceff;box-shadow:0 0 12px #b9a4ff}
+.oh-dot{position:absolute;border-radius:50%;background:#d9ceff;box-shadow:0 0 12px #b9a4ff;animation:ohTw 4s ease-in-out infinite}
+.oh-dot.d1{width:10px;height:10px;top:58%;right:21%}.oh-dot.d2{width:16px;height:16px;top:66%;right:8%;animation-delay:-1.3s;background:#c9b8ff}.oh-dot.d3{width:6px;height:6px;top:6%;right:12%;animation-delay:-2.4s}
+.oh-mol{position:absolute;top:19%;left:2%;width:15%;animation:ohFloat 6s ease-in-out infinite}
+.oh-flask{position:absolute;bottom:17%;left:6%;width:15%;animation:ohFloat 7s ease-in-out infinite;animation-delay:-2s}
+.oh-card{position:absolute;display:flex;align-items:center;gap:9px;padding:8px 12px;border-radius:14px;background:rgba(36,28,86,.92);border:1px solid #3e366c;box-shadow:0 8px 24px rgba(8,5,30,.5);white-space:nowrap;animation:ohFloat 6s ease-in-out infinite}
+.oh-card b{display:block;font-size:.84rem;line-height:1.35;color:#fff}.oh-card small{display:block;font-size:.68rem;color:#b4aee0;line-height:1.3}
+.oh-ic{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#b9a4ff;font-size:1rem;color:#2b2270}
+.oh-mg{font:800 .8rem 'Courier New',monospace}
+.oh-card.c1{top:3%;left:1%;animation-delay:-.5s}
+.oh-card.c2{top:9%;right:0;animation-delay:-2.2s}
+.oh-card.c3{bottom:23%;right:-2%;animation-delay:-3.4s}
+.oh-card.c4{bottom:6%;left:3%;animation-delay:-1.4s}
+@keyframes ohFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes ohPulse{0%,100%{box-shadow:0 0 40px rgba(124,108,240,.35)}50%{box-shadow:0 0 70px rgba(124,108,240,.65)}}
+@keyframes ohSpin{to{transform:rotate(336deg) scaleY(.72)}}
+@keyframes ohSpin2{to{transform:rotate(-302deg) scaleY(.62)}}
+@keyframes ohTw{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+@media(max-width:480px){.oh-card{padding:6px 9px;gap:7px}.oh-card b{font-size:.72rem}.oh-card small{font-size:.6rem}.oh-ic{width:26px;height:26px;font-size:.85rem}}
+html[data-theme=light] .oh-card{background:#fff;border-color:#ddd6fe;box-shadow:0 8px 22px rgba(79,70,229,.15)}
+html[data-theme=light] .oh-card b{color:#1e1b4b}html[data-theme=light] .oh-card small{color:#6b6a8f}
+html[data-theme=light] .oh-circle{background:#ede9fe;border-color:#7c6cf0}
+html[data-theme=light] .oh-flask path:first-child{stroke:#4f46e5}
+html[data-theme=light] .oh-mol *{stroke:#4f46e5}html[data-theme=light] .oh-mol g{fill:#4f46e5}
+@media(prefers-reduced-motion:reduce){.orbit-hero *{animation:none!important}}
+
+/* ===== توست أندرويد السفلي + شريط التثبيت + زر الإشعارات ===== */
+#labToast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);z-index:2147483600;max-width:min(90vw,420px);padding:12px 20px;border-radius:999px;background:rgba(32,33,36,.96);color:#fff;font:600 .9rem/1.6 'Cairo',Tahoma,sans-serif;text-align:center;direction:rtl;box-shadow:0 6px 20px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+#labToast.on{opacity:1;transform:translate(-50%,0)}
+#instBar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(90deg,#4F46E5,#7C3AED);color:#fff;font-weight:800;font-size:.9rem;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#instBar button{border:0;border-radius:99px;padding:7px 16px;font:inherit;font-weight:800;cursor:pointer}
+#instGo{background:#fff;color:#4338ca}#instX{background:rgba(255,255,255,.22);color:#fff;padding:7px 12px!important}
+.ntfBtn{border:1px solid var(--gold);background:rgba(var(--gold-rgb),.12);color:var(--gold);border-radius:99px;padding:8px 14px;font:inherit;font-weight:800;font-size:.85rem;cursor:pointer}
+.ntfBtn.hidden{display:none}
 </style>
 <script>
 (function() {
@@ -2850,24 +2929,9 @@ loadSheet();
 <!-- نهاية إخفاء زر إرفاق صورة في المنتدى -->
 <!-- الحماية صارت داخل مشغّل الفيديو فقط (انظر Pro Max Video Protection في السكربت الرئيسي) -->
 <script id="labV3Fx">
-/* ===== الهوية البصرية V3: كرات/ذرات كيميائية عائمة + تبديل سلس للوضع (إضافة بصرية فقط، لا تلمس أي دالة) ===== */
+/* تبديل سلس بين الوضعين (تمت إزالة الكرات والذرات العائمة) */
 (function(){
   try{
-    var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var fx=document.createElement("div");fx.id="labFx";fx.setAttribute("aria-hidden","true");
-    var w=window.innerWidth||360;
-    var n=w<520?9:(w<900?13:18);                       /* عدد قليل = خفيف على الهاتف */
-    var rnd=function(a,b){return a+Math.random()*(b-a)};
-    for(var i=0;i<n;i++){
-      var a=document.createElement("span");
-      var kind=i%7===0?" ring":(i%3===0?" mol":"");
-      a.className="lab-atom"+kind+(i%2?" b":"");
-      var s=kind.indexOf("ring")>-1?rnd(16,26):(kind?rnd(8,13):rnd(5,11));
-      a.style.cssText="left:"+rnd(2,97).toFixed(1)+"%;--s:"+s.toFixed(1)+"px;--d:"+rnd(22,44).toFixed(1)+"s;--dl:-"+rnd(0,40).toFixed(1)+"s;--dx:"+rnd(-70,70).toFixed(0)+"px;--r:"+rnd(-160,160).toFixed(0)+"deg;--o:"+rnd(.35,.75).toFixed(2);
-      if(reduce){a.style.bottom=rnd(5,90).toFixed(0)+"%";a.style.opacity=".3"}
-      fx.appendChild(a);
-    }
-    document.body.insertBefore(fx,document.body.firstChild);
     /* تبديل سلس بين الوضع الليلي والنهاري (يُضاف فقط كلاس مؤقت للانتقال) */
     document.addEventListener("click",function(e){
       var t=e.target&&e.target.closest&&e.target.closest(".theme-toggle");
@@ -2893,6 +2957,94 @@ loadSheet();
   document.querySelectorAll('[data-go="coursesSec"],[data-go="gradeBadges"]').forEach(function(a){
     a.addEventListener("click",function(){set(true)});
   });
+})();
+</script>
+
+<script>
+/* ===================== PWA: شريط التثبيت + إشعارات الهاتف ===================== */
+(function(){
+"use strict";
+const LS={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isMobile=()=>/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const isIOS=()=>/iPhone|iPad|iPod/i.test(navigator.userAgent);
+let deferred=null;
+/* ---- شريط التثبيت ---- */
+function showBar(){
+  if(isStandalone()||!isMobile()||LS.g("lab_inst_x")==="1"||document.getElementById("instBar"))return;
+  const b=document.createElement("div");b.id="instBar";
+  b.innerHTML='<span>📲 ثبّت تطبيق منصة المعمل على هاتفك ليصلك كل جديد فورًا</span><button type="button" id="instGo">ثبّت الآن</button><button type="button" id="instX" aria-label="إغلاق">✕</button>';
+  document.body.insertBefore(b,document.body.firstChild);
+  document.getElementById("instX").onclick=()=>{LS.s("lab_inst_x","1");b.remove()};
+  document.getElementById("instGo").onclick=async()=>{
+    if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;b.remove()}
+    else if(isIOS())alert("من متصفح Safari اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».");
+    else alert("من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».");
+  };
+}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;showBar()});
+addEventListener("appinstalled",()=>{const b=document.getElementById("instBar");if(b)b.remove()});
+addEventListener("load",()=>setTimeout(showBar,1500));
+
+/* ---- زر تفعيل الإشعارات ---- */
+const supported=()=>"Notification" in window;
+function refreshBtns(){document.querySelectorAll(".ntfBtn").forEach(b=>b.classList.toggle("hidden",!supported()||Notification.permission==="granted"||Notification.permission==="denied"))}
+async function askPerm(){
+  if(!supported()){alert("متصفحك لا يدعم الإشعارات.");return}
+  let r=Notification.permission;if(r==="default")r=await Notification.requestPermission();
+  refreshBtns();
+  if(r==="granted")notify("🔔 تم تفعيل إشعارات منصة المعمل","هيوصلك كل جديد فورًا 🧪","lab-welcome");
+  else if(r==="denied")alert("الإشعارات محظورة من إعدادات المتصفح. فعّلها من إعدادات الموقع ثم أعد المحاولة.");
+}
+function mkBtn(){const b=document.createElement("button");b.type="button";b.className="ntfBtn";b.textContent="🔔 تفعيل إشعارات الهاتف";b.onclick=askPerm;return b}
+function placeBtns(){
+  [".nb-left",".sb-l","#accScreen .card"].forEach(sel=>{const h=document.querySelector(sel);if(h&&!h.querySelector(".ntfBtn")){const b=mkBtn();if(sel==="#accScreen .card"){b.style.margin="8px 0";h.insertBefore(b,h.firstChild)}else h.appendChild(b)}});
+  refreshBtns();
+}
+addEventListener("DOMContentLoaded",placeBtns);addEventListener("load",placeBtns);setInterval(placeBtns,4000);
+
+/* ---- إطلاق إشعار حقيقي (عبر الـ Service Worker ليظهر في شريط الإشعارات) ---- */
+async function notify(title,body,tag){
+  if(!supported()||Notification.permission!=="granted")return;
+  const o={body,icon:"peter.jpg",badge:"peter.jpg",tag:tag||("lab-"+Date.now()),renotify:true,silent:false,vibrate:[200,100,200,100,300],dir:"rtl",lang:"ar",data:{url:"./"}};
+  try{const reg=await navigator.serviceWorker.getRegistration();if(reg){await reg.showNotification(title,o);return}}catch(e){}
+  try{new Notification(title,o)}catch(e){}
+}
+window.labNotify=notify;
+
+/* ---- فحص التحديثات في الخلفية (كل دقيقة، حتى لو التبويب غير نشط) ---- */
+function keysFromData(D){
+  const k=[];
+  [1,2,3,4].forEach(g=>(D[g]||[]).forEach(u=>(u.lessons||[]).forEach(l=>{
+    const base=g+"|"+u.t+"|"+l.t;k.push("L:"+base);
+    if(l.quiz)k.push("Q:"+base+"|"+l.quiz);
+  })));
+  return k;
+}
+async function checkUpdates(){
+  try{
+    if(typeof SHEET_CSV_URL==="undefined"||!SHEET_CSV_URL)return;
+    const res=await fetch(SHEET_CSV_URL,{cache:"no-store"});if(!res.ok)return;
+    const D=dataFromRows(parseCSV(await res.text()));if(!D)return;
+    const now=keysFromData(D);let old=null;
+    try{old=JSON.parse(LS.g("lab_seen_keys")||"null")}catch(e){}
+    LS.s("lab_seen_keys",JSON.stringify(now));
+    if(!old)return;                                   /* أول مرة: نسجّل فقط بدون إشعار */
+    const set=new Set(old),fresh=now.filter(x=>!set.has(x));
+    if(!fresh.length)return;
+    const lec=fresh.some(x=>x[0]==="L"),q=fresh.some(x=>x[0]==="Q");
+    if(lec)notify("🧪 محاضرة جديدة نزلت الآن في منصة المعمل","اضغط للمشاهدة!","lab-lesson");
+    else if(q)notify("📝 امتحان / واجب جديد في منصة المعمل","ادخل حلّه الآن!","lab-quiz");
+    else notify("🚀 تحديث جديد في المنصة","ادخل جربه الآن!","lab-upd");
+  }catch(e){}
+}
+/* تنبيه عاجل من المطور/المستر (يصل عبر نبضة hb الموجودة) */
+addEventListener("load",()=>{
+  setTimeout(checkUpdates,4000);setInterval(checkUpdates,60000);
+  setInterval(()=>{try{const al=(typeof CFG!=="undefined")&&CFG.alert;if(al&&typeof CUR!=="undefined"&&CUR&&(al.grade==="all"||String(al.grade)===String(CUR.grade))&&LS.g("lab_ntf_alert")!==String(al.id)){LS.s("lab_ntf_alert",String(al.id));notify("📢 تنبيه عاجل من منصة المعمل",String(al.text||"").slice(0,120),"lab-alert")}}catch(e){}},15000);
+  /* فحص دوري حتى لو التطبيق مغلق (Chrome على أندرويد بعد التثبيت) */
+  navigator.serviceWorker&&navigator.serviceWorker.ready.then(async reg=>{try{if(reg.periodicSync&&(await navigator.permissions.query({name:"periodic-background-sync"})).state==="granted")await reg.periodicSync.register("lab-check",{minInterval:3600000})}catch(e){}}).catch(()=>{});
+});
 })();
 </script>
 </body>
