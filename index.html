@@ -2027,6 +2027,7 @@ $("vioBody").addEventListener("click",async e=>{const b=e.target.closest("[data-
   const r=await api("setStatus",{adminPass:ADMIN_PASS,code:b.dataset.vd,active:false});b.textContent=r.ok?"تم التعطيل ✓":"فشل";if(!r.ok)b.disabled=false});
 /* ===================== الامتحانات الإلكترونية بالصور + قفل الحصص بالنجاح + إشعار ولي الأمر ===================== */
 /* الأسئلة والإجابات الصحيحة في ورقة «الامتحانات»؛ الإجابات لا تصل المتصفح، والتصحيح داخل Code.gs عند التسليم */
+var EXERC="",HWERC="",LABRT=0;
 var EXAMS=null,EXERR=false,EXFOR="",EXR=null,EXADM=[],EXED=null,HWS=null,HWERR=false,HWADM=[],HWR=null,HWED=null;
 const EX_GL={1:"1 ثانوي",2:"2 ثانوي",3:"3 ثانوي",4:"2 بكالوريا"},EX_L=["أ","ب","ج","د"];
 const exById=id=>(EXAMS||[]).find(x=>x.id===id);
@@ -2069,7 +2070,8 @@ function lActs(l,i,j){
   const lk2=(h,t)=>okL(h)?`<a class="btn ghost" href="${sEsc(h)}" target="_blank" rel="noopener">${t}</a>`:`<button class="btn ghost" type="button" disabled>${t}</button>`;
   const vid=hwLock?`<button class="btn blue" type="button" disabled>🔒 فيديو الشرح — بعد حل الواجب</button>`
     :l.video?`<button class="btn blue" type="button" data-v="${i}-${j}">▶ مشاهدة فيديو الحصة</button>`:`<button class="btn blue" type="button" disabled>▶ الفيديو قريبًا</button>`;
-  return tag+hwTag+hwBtn+vid
+  const lw=(!CUR.dev&&(HWERR||EXERR))?`<div class="lockb" style="border-style:solid">⚠️ تعذّر تحميل ${HWERR&&EXERR?"الواجب والامتحان":HWERR?"الواجب":"الامتحان"} لهذه المحاضرة (${sEsc(HWERR?HWERC:EXERC)}) <button class="btn ghost sm" type="button" data-labretry="1" style="margin-top:6px">🔄 إعادة المحاولة</button></div>`:"";
+  return lw+tag+hwTag+hwBtn+vid
     +(okL(l.pdf)?`<button class="btn ghost" type="button" data-p="${i}-${j}">📄 فتح المذكرة PDF</button>`:`<button class="btn ghost" type="button" disabled>📄 فتح المذكرة PDF</button>`)+lk2(l.quiz,"✎ حل اختبار الحصة")+exLessonCard(l,i)}
 function exStatusHtml(x){if(x.pending)return `<div class="exst">⏳ تم استلام إجاباتك — سيتم تصحيح المقالي وإعلان النتيجة النهائية خلال 42 ساعة</div>`;
   if(x.passed)return `<div class="passb">✅ اجتزت الامتحان — درجتك: ${x.passScore!=null?x.passScore:x.best} / ${x.max}</div>`;
@@ -2088,11 +2090,13 @@ function exLessonCard(l,i){
   const meta=`<small>${x.max} سؤال · ${x.minutes} دقيقة · النجاح من ${x.pass} / ${x.max}</small>`;
   const unl=x.passed&&nxt.length?`<small>🔓 فُتحت لك المحاضرة التالية: ${sEsc(nxt.join(" - "))}</small>`:"";
   return `<div class="exc"><div class="exc-i"><b>📝 امتحان المحاضرة — ${sEsc(x.title)}</b>${meta}${exStatusHtml(x)}${unl}</div>${exBtnHtml(x,"📝 امتحان المحاضرة — ابدأ الامتحان الآن")}</div>`}
+function labRetry(){if(!CUR||CUR.dev||LABRT>=3)return;LABRT++;setTimeout(()=>{if(!CUR)return;if(EXERR)exLoad();if(HWERR)hwLoad()},2500*LABRT)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-labretry]");if(b&&CUR){b.disabled=true;LABRT=0;if(EXERR)exLoad();if(HWERR)hwLoad()}});
 function exRefreshLocks(){if(!CUR||!DATA[CUR.grade])return;document.querySelectorAll("[data-la]").forEach(el=>{const [i,j]=el.dataset.la.split("-").map(Number),u=DATA[CUR.grade].units[i],l=u&&u.lessons[j];if(l)el.innerHTML=lActs(l,i,j)})}
 async function exLoad(){
   if(!CUR||!STUDENTS_API_URL)return;
-  const r=await api("examList",{code:CUR.code,deviceId:getDeviceId(),adminPass:devAP()});
-  if(r&&r.ok){EXAMS=Array.isArray(r.exams)?r.exams:[];EXERR=false}else EXERR=true;
+  const r=await api("examList",{code:CUR.code,deviceId:getDeviceId(),grade:String(CUR.grade),adminPass:devAP()});
+  if(r&&r.ok){EXAMS=Array.isArray(r.exams)?r.exams:[];EXERR=false;EXERC=""}else{EXERR=true;EXERC=(r&&r.error)||"no_response";try{console.warn("examList failed:",r)}catch(_){}labRetry()}
   exRender();exRefreshLocks()}
 function exRender(){
   const s=$("exSec"),GEN=(EXAMS||[]).filter(x=>!x.lesson||!exFindLesson(x.grade,x.lesson));
@@ -2344,8 +2348,8 @@ $("nlList").addEventListener("change",async e=>{
 /* ===================== الواجب الاختياري السريع (بدون صور) ===================== */
 async function hwLoad(){
   if(!CUR||!STUDENTS_API_URL)return;
-  const r=await api("hwList",{code:CUR.code,deviceId:getDeviceId(),adminPass:devAP()});
-  if(r&&r.ok){HWS=Array.isArray(r.hws)?r.hws:[];HWERR=false}else HWERR=true;   /* عند الفشل تبقى الحصص مفتوحة (الخادم القديم بلا واجبات) */
+  const r=await api("hwList",{code:CUR.code,deviceId:getDeviceId(),grade:String(CUR.grade),adminPass:devAP()});
+  if(r&&r.ok){HWS=Array.isArray(r.hws)?r.hws:[];HWERR=false;HWERC=""}else{HWERR=true;HWERC=(r&&r.error)||"no_response";try{console.warn("hwList failed:",r)}catch(_){}labRetry()};   /* عند الفشل تبقى الحصص مفتوحة (الخادم القديم بلا واجبات) */
   exRefreshLocks()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-hw]");if(b&&b.closest("#units"))hwOpen(b.dataset.hw)});
 async function hwOpen(id){
