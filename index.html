@@ -15,6 +15,8 @@ html.lab-lock body>*:not(#labLock){display:none!important}
 #labLock input{padding:11px;border-radius:10px;border:1px solid #6366f1;background:#14123a;color:#fff;font:inherit;direction:ltr;text-align:center}
 #labLock .lk-go{padding:11px;border:0;border-radius:10px;background:#4F46E5;color:#fff;font:inherit;cursor:pointer}
 #labLock .lk-err{color:#ff6b6b;font-size:.85rem;min-height:1.4em}
+#labLock .lk-webbtn{padding:12px 18px;border:1px solid #6366f1;border-radius:12px;background:#1b1950;color:#fff;font:inherit;cursor:pointer;max-width:92%}
+#labLock .lk-webbtn:hover{background:#27247a}
 </style>
 <script>
 /* قفل الوصول: المنصة تعمل داخل تطبيق الأندرويد (ElMaamalAndroidApp) فقط.
@@ -22,17 +24,25 @@ html.lab-lock body>*:not(#labLock){display:none!important}
    ملاحظة: LAB_LOCK_API يجب أن يطابق STUDENTS_API_URL في السكربت الرئيسي. */
 var LAB_LOCK_API="https://script.google.com/macros/s/AKfycbwMpQVsEEZYTug0gUqZKuT9WPMv-nyr0Ocm1iWqLBjqdrSM6iY4sacRwOsynUx7w4On/exec";
 var LAB_LOCK_PHONE="01009069893",LAB_LOCK_KEY="lab_dev_unlock",LAB_LOCK_TTL=24*3600*1000;
+/* دخول الطلاب المصرّح لهم (allowWeb) من الكمبيوتر/المتصفح: يتحقق الخادم من الحساب، وتبقى الصلاحية سارية 7 أيام ما دامت الجلسة محفوظة */
+var LAB_WEB_KEY="lab_web_ok",LAB_WEB_TTL=7*24*3600*1000,LAB_SESS_KEY="lab_session";
+var LAB_WEB_DENIED="🔒 غير مصرح لحسابك بالدخول من الكمبيوتر — تواصل مع إدارة المنصة أو استخدم تطبيق الأندرويد";
 (function(){
-  var app=false,dev=false;
+  var app=false,dev=false,web=false;
   try{app=/ElMaamalAndroidApp/.test(navigator.userAgent||"")}catch(e){}
   try{var ts=Number(localStorage.getItem(LAB_LOCK_KEY)||0);dev=ts>0&&Date.now()-ts<LAB_LOCK_TTL}catch(e){}
-  window.__LAB_LOCK__=!(app||dev);
+  try{var w=JSON.parse(localStorage.getItem(LAB_WEB_KEY)||"null"),ss=JSON.parse(localStorage.getItem(LAB_SESS_KEY)||"null");
+    web=!!(w&&w.code&&Date.now()-Number(w.ts)<LAB_WEB_TTL&&ss&&ss.code===w.code)}catch(e){}
+  window.__LAB_WEB__=!app;            /* أي دخول من خارج التطبيق يُعلِم الخادم (web:true) ليتحقق من allowWeb */
+  window.__LAB_LOCK__=!(app||dev||web);
   if(!window.__LAB_LOCK__)return;
   document.documentElement.classList.add("lab-lock");
   document.addEventListener("DOMContentLoaded",function(){
     var d=document.createElement("div");d.id="labLock";d.dir="rtl";
     d.innerHTML='<div class="lk-ic" id="lkIc">🧪</div>'+
       '<div class="lk-t">🔒 هذه المنصة متاحة حصريًا عبر تطبيق «منصة المعمل» للأندرويد — حمّل التطبيق من جروب التليجرام الرسمي للدكتور بيتر مجدي</div>'+
+      '<button class="lk-webbtn" id="lkWebBtn" type="button">💻 دخول الطلاب المصرّح لهم بالكمبيوتر</button>'+
+      '<div class="lk-box" id="lkWebBox"><input id="lkWid" type="text" placeholder="كود الطالب أو رقم الهاتف" autocomplete="username"><input id="lkWpw" type="password" placeholder="كلمة المرور" autocomplete="current-password"><button class="lk-go" id="lkWgo" type="button">دخول</button><div class="lk-err" id="lkWerr"></div></div>'+
       '<div class="lk-box" id="lkBox"><input id="lkPw" type="password" placeholder="كلمة سر المطور" autocomplete="off"><button class="lk-go" id="lkGo" type="button">فتح</button><div class="lk-err" id="lkErr"></div></div>'+
       '<button class="lk-dev" id="lkDev" type="button" aria-label="دخول المطور">•</button>';
     document.body.appendChild(d);
@@ -53,6 +63,46 @@ var LAB_LOCK_PHONE="01009069893",LAB_LOCK_KEY="lab_dev_unlock",LAB_LOCK_TTL=24*3
     }
     document.getElementById("lkGo").onclick=go;
     pw.addEventListener("keydown",function(e){if(e.key==="Enter")go()});
+
+    /* ---- دخول الطالب المصرّح له بالكمبيوتر ---- */
+    var wBox=document.getElementById("lkWebBox"),wId=document.getElementById("lkWid"),wPw=document.getElementById("lkWpw"),wEr=document.getElementById("lkWerr"),wBusy=false;
+    function wShow(){wBox.classList.add("on");wId.focus()}
+    document.getElementById("lkWebBtn").onclick=wShow;
+    function devId(){
+      try{var x=localStorage.getItem("lab_device_id");if(x&&/^[\w-]{16,64}$/.test(x))return x;
+        var a="";for(var i=0;i<32;i++)a+=Math.floor(Math.random()*16).toString(16);
+        x="d-"+a;localStorage.setItem("lab_device_id",x);return x}catch(e){return "d-tmp-web-"+navigator.userAgent.length}
+    }
+    function wGo(){
+      if(wBusy)return;var id=wId.value.trim(),p=wPw.value;
+      if(!id||!p){wEr.textContent="اكتب كود الطالب أو رقم الهاتف وكلمة المرور";return}
+      wBusy=true;wEr.textContent="جارٍ التحقق...";
+      fetch(LAB_LOCK_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"login",id:id,password:p,deviceId:devId(),web:true})})
+        .then(function(r){return r.json()})
+        .then(function(j){
+          if(j&&j.ok&&j.student&&j.allowWeb===true){
+            var st=j.student,sess={name:st.name,phone:st.phone,parent:st.parent,mail:st.mail,grade:String(st.grade),code:st.code,dev:0,avatar:""};
+            try{
+              localStorage.setItem(LAB_SESS_KEY,JSON.stringify(sess));
+              localStorage.setItem("lab_has_acct","1");
+              localStorage.setItem(LAB_WEB_KEY,JSON.stringify({code:st.code,ts:Date.now()}));
+            }catch(e){wEr.textContent="تعذّر حفظ الجلسة: فعّل التخزين في المتصفح";wBusy=false;return}
+            location.reload();return;
+          }
+          var e=j&&j.error;
+          wEr.textContent=(e==="web_not_allowed"||(j&&j.ok&&j.allowWeb!==true))?LAB_WEB_DENIED
+            :e==="not_active"?"حسابك بانتظار تفعيل المستر."
+            :e==="banned_screenshot"?"🚫 حسابك محظور بسبب مخالفة التصوير — تواصل مع المستر لفك الحظر."
+            :e==="maintenance"?"🛠️ المنصة في وضع الصيانة مؤقتًا."
+            :"بيانات الدخول غير صحيحة";
+          wBusy=false;
+        })
+        .catch(function(){wEr.textContent="تعذّر الاتصال بالخادم";wBusy=false});
+    }
+    document.getElementById("lkWgo").onclick=wGo;
+    [wId,wPw].forEach(function(el){el.addEventListener("keydown",function(e){if(e.key==="Enter")wGo()})});
+    /* رسالة سبب الطرد (مثلًا سحب الصلاحية أثناء التصفح) */
+    try{var m=sessionStorage.getItem("lab_web_denied");if(m){sessionStorage.removeItem("lab_web_denied");wShow();wEr.textContent=m}}catch(e){}
   });
 })();
 </script>
@@ -1512,7 +1562,7 @@ $("units").addEventListener("click",async e=>{
   const b=e.target.closest("[data-v]");
   if(b){const [i,j]=b.dataset.v.split("-").map(Number);const l=DATA[CUR.grade].units[i].lessons[j];if(l&&l.video){if(await openVideo(l))autoDone(i,j)}}
 });
-$("logoutBtn").onclick=()=>{store.del(K_SESS);CUR=null;show("landing")};
+$("logoutBtn").onclick=()=>{store.del(K_SESS);CUR=null;let w=false;try{w=!!localStorage.getItem("lab_web_ok");localStorage.removeItem("lab_web_ok")}catch(e){}if(w){location.reload();return}show("landing")};
 
 /* ===================== المشغل والعلامة المائية ===================== */
 let wmTimer=null;
@@ -1654,9 +1704,17 @@ $("edExport").onclick=async()=>{
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
 let ADMIN_PASS="",ST=[],PW_CODE="",ROLE="dev",DEV_PROFILE=null,PREVIEW=false;
 const DEV_KEY="lab_dev_pw",devPw=()=>{try{return sessionStorage.getItem(DEV_KEY)||""}catch(e){return""}},devAP=()=>(CUR&&CUR.dev&&ADMIN_PASS)?ADMIN_PASS:"",isStaff=()=>!!ADMIN_PASS&&!PREVIEW;
+/* سُحبت صلاحية الدخول من الكمبيوتر (أو لم تكن موجودة): امسح الجلسة وارجع لشاشة القفل برسالة واضحة */
+let WEB_KICK=false;
+function webDenied(){
+  if(WEB_KICK)return;WEB_KICK=true;
+  try{sessionStorage.setItem("lab_web_denied",LAB_WEB_DENIED)}catch(e){}
+  try{store.del(K_SESS);localStorage.removeItem("lab_web_ok")}catch(e){}
+  location.reload();
+}
 async function api(action,data){
   if(!STUDENTS_API_URL)return{ok:false,error:"no_api"};
-  try{const r=await fetch(STUDENTS_API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action},data||{}))});const j=await r.json();if(j&&(j.error==="banned_screenshot"||j.banned===true)){try{banHit()}catch(_){}}return j}
+  try{const r=await fetch(STUDENTS_API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action},data||{},window.__LAB_WEB__?{web:true}:{}))});const j=await r.json();if(j&&j.error==="web_not_allowed"&&action!=="login"){webDenied();return j}if(j&&(j.error==="banned_screenshot"||j.banned===true)){try{banHit()}catch(_){}}return j}
   catch(e){return{ok:false,error:"network"}}
 }
 function applyRole(){const a=ROLE==="assistant";
@@ -1705,17 +1763,20 @@ function renderReg(){
   {const sb=$("labSBar");if(sb){sb.classList.toggle("hidden",!SQ.length);$("labSRes").textContent=`🔎 نتائج البحث: ${rows.length} طالب`;sb.classList.toggle("none",SQ.length>0&&!rows.length)}}
   $("stBody").innerHTML=rows.map(r=>`<tr><td>${hl(r.name)}</td><td>${esc(gShort(r.grade))}</td><td dir="ltr">${hl(r.phone)}</td><td dir="ltr">${hl(r.parent)}</td><td dir="ltr">${hl(r.mail)}</td><td dir="ltr">${hl(r.code)}</td><td>${esc(AREAS[r.area]||"")}${r.listNo?" · "+hl(r.listNo):""}</td>
    <td>${r.banned?'<b style="color:var(--err)">🚫 محظور (تصوير)</b>':r.active?'<b style="color:#22c55e">مفعل</b>':'<b style="color:var(--err)">غير مفعل</b>'}</td>
-   <td style="white-space:nowrap">${asst?"":`<button class="btn ghost sm" type="button" title="تغيير كلمة المرور" data-pw="${esc(r.code)}">🔑</button> `}${r.banned?`<button class="btn green sm" type="button" title="فك الحظر وإعادة تفعيل الحساب" data-unban="${esc(r.code)}">🔓 فك الحظر</button>`:`<button class="btn ${r.active?"ghost":"green"} sm" type="button" title="${r.active?"إيقاف الحساب":"تفعيل الحساب"}" data-act="${esc(r.code)}">${r.active?"⛔ إيقاف":"✅ تفعيل"}</button>`}${asst?"":` <button class="btn ghost sm" type="button" title="فك ارتباط الجهاز" data-dev="${esc(r.code)}">📱 فك ارتباط الجهاز</button> <button class="btn ghost sm" type="button" title="حذف" data-rdel="${esc(r.code)}">🗑️</button>`} <button class="btn ghost sm" type="button" title="➕ إضافة مشاهدة (+1)" data-av="${esc(r.code)}">➕ إضافة مشاهدة (+1)</button></td></tr>`).join("");
+   <td style="white-space:nowrap">${asst?"":`<button class="btn ghost sm" type="button" title="تغيير كلمة المرور" data-pw="${esc(r.code)}">🔑</button> `}${r.banned?`<button class="btn green sm" type="button" title="فك الحظر وإعادة تفعيل الحساب" data-unban="${esc(r.code)}">🔓 فك الحظر</button>`:`<button class="btn ${r.active?"ghost":"green"} sm" type="button" title="${r.active?"إيقاف الحساب":"تفعيل الحساب"}" data-act="${esc(r.code)}">${r.active?"⛔ إيقاف":"✅ تفعيل"}</button>`}${asst?"":` <button class="btn ghost sm" type="button" title="فك ارتباط الجهاز" data-dev="${esc(r.code)}">📱 فك ارتباط الجهاز</button> <button class="btn ghost sm" type="button" title="حذف" data-rdel="${esc(r.code)}">🗑️</button>`} <button class="btn ghost sm" type="button" title="➕ إضافة مشاهدة (+1)" data-av="${esc(r.code)}">➕ إضافة مشاهدة (+1)</button> <button class="btn ${r.allowWeb?"green":"ghost"} sm" type="button" title="السماح/المنع من الدخول عبر الكمبيوتر" data-web="${esc(r.code)}">${r.allowWeb?"✅ مسموح بالكمبيوتر":"💻 السماح بالكمبيوتر"}</button></td></tr>`).join("");
 }
 $("areaBar").addEventListener("click",e=>{const b=e.target.closest("[data-area]");if(b){STAREA=b.dataset.area;renderReg()}});
 $("stSearch").addEventListener("input",renderReg);
 $("labSClear").addEventListener("click",()=>{$("stSearch").value="";renderReg();$("stSearch").focus()});$("stRefresh").onclick=loadStudents;
 $("stBody").addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b)return;
-  if(ROLE==="assistant"&&!b.dataset.act&&!b.dataset.unban&&!b.dataset.av&&!b.dataset.avl)return;
+  if(ROLE==="assistant"&&!b.dataset.act&&!b.dataset.unban&&!b.dataset.av&&!b.dataset.avl&&!b.dataset.web)return;
   if(b.dataset.unban){const s=ST.find(x=>x.code===b.dataset.unban);b.disabled=true;const r=await api("unbanStudent",{adminPass:ADMIN_PASS,code:b.dataset.unban});
     if(r&&r.ok){if(s){s.banned=false;s.active=true}renderReg();$("stStatus").textContent="تم فك الحظر وإعادة تفعيل الحساب ✓ — وصُفِّر عدّاد مخالفات اليوم"}
     else{b.disabled=false;$("stStatus").textContent=r&&r.error==="network"?"تعذّر الاتصال بالخادم":"تعذّر فك الحظر، حاول مرة أخرى"}return}
+  if(b.dataset.web){const s=ST.find(x=>x.code===b.dataset.web);if(!s)return;b.disabled=true;const r=await api("toggleWebAccess",{adminPass:ADMIN_PASS,code:s.code,allow:!s.allowWeb});
+    if(r&&r.ok){s.allowWeb=!!r.allowWeb;renderReg();$("stStatus").textContent=s.allowWeb?"✅ تم السماح للطالب بالدخول من الكمبيوتر: "+s.name:"تم إلغاء السماح بالكمبيوتر للطالب: "+s.name}
+    else{b.disabled=false;$("stStatus").textContent=r&&r.error==="network"?"تعذّر الاتصال بالخادم":"تعذّر حفظ التغيير، حاول مرة أخرى"}return}
   if(b.dataset.pw){const s=ST.find(x=>x.code===b.dataset.pw);PW_CODE=b.dataset.pw;$("pwWho").textContent="تغيير كلمة مرور: "+(s?s.name:"");$("pwNew").value="";$("pwErr").textContent="";$("pwPanel").classList.remove("hidden");$("pwNew").focus()}
   else if(b.dataset.dev)armed(b,async()=>{b.disabled=true;const r=await api("resetDevice",{adminPass:ADMIN_PASS,code:b.dataset.dev});b.disabled=false;$("stStatus").textContent=r.ok?"تم فك ارتباط جهاز الطالب ✓ — يستطيع الآن الدخول من هاتفه الجديد":"تعذّر فك الارتباط، حاول مرة أخرى"});
   else if(b.dataset.av){avOpen(b.dataset.av)}
@@ -2656,9 +2717,10 @@ const fgLabel=g=>{const f=FORUM_GRADES.find(x=>x[0]===String(g));return f?f[1]:"
 async function fmApi(action,data){
   if(!STUDENTS_API_URL)return{ok:false,error:"no_api"};
   try{
-    const resp=await fetch(STUDENTS_API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action},data||{}))});
+    const resp=await fetch(STUDENTS_API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action},data||{},window.__LAB_WEB__?{web:true}:{}))});
     const txt=await resp.text();let j;
     try{j=JSON.parse(txt)}catch(e){return{ok:false,error:"bad_response",detail:"HTTP "+resp.status+" — "+txt.replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim().slice(0,140)}}
+    if(j&&j.error==="web_not_allowed"){webDenied()}
     if(j&&(j.error==="banned_screenshot"||j.banned===true)){try{banHit()}catch(_){}}return(j&&typeof j==="object")?j:{ok:false,error:"bad_response",detail:"رد غير متوقع من الخادم"};
   }catch(e){return{ok:false,error:"network",detail:String((e&&e.message)||e)}}
 }
