@@ -92,6 +92,7 @@ var LAB_WEB_DENIED="🔒 غير مصرح لحسابك بالدخول من الك
           var e=j&&j.error;
           wEr.textContent=(e==="web_not_allowed"||(j&&j.ok&&j.allowWeb!==true))?LAB_WEB_DENIED
             :e==="not_active"?"حسابك بانتظار تفعيل المستر."
+            :e==="not_verified"?"أكمل تأكيد حسابك (التليجرام + البريد) من التطبيق أولًا."
             :e==="banned_screenshot"?"🚫 حسابك محظور بسبب مخالفة التصوير — تواصل مع المستر لفك الحظر."
             :e==="maintenance"?"🛠️ المنصة في وضع الصيانة مؤقتًا."
             :"بيانات الدخول غير صحيحة";
@@ -135,6 +136,12 @@ if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("
 .vblock.hidden,.vbadge.hidden{display:none!important}
 .player.isfs .shield{background:transparent!important}.player.isfs .shield span{display:none}
 .player.isfs .fsx{top:6px;left:6px;padding:3px 8px;font-size:.68rem;border-radius:8px}
+.vstep{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.vstep .vh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.vstep p{margin:6px 0 10px;line-height:1.9;font-size:.92rem}
+.vstep .btn{margin-top:6px}
+.vst{font-weight:800;font-size:.85rem}
+.vbot{font-size:.8rem;color:var(--mut);text-align:center;line-height:1.8;margin-top:10px}
 .vio-t{width:100%;border-collapse:collapse;font-size:.88rem}.vio-t th,.vio-t td{border-bottom:1px solid var(--line);padding:8px;text-align:right}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -1094,6 +1101,27 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
   <button class="btn full" id="toLogin" type="button">الذهاب لتسجيل الدخول</button>
 </section>
 
+<!-- ========== 3) التحقق المزدوج: تليجرام + بريد إلكتروني ========== -->
+<section id="verifyScreen" class="card hidden">
+  <button class="btn ghost back" id="backTopVerify" type="button">← العودة للصفحة الرئيسية</button>
+  <h2 style="text-align:center;color:var(--gold)">🔐 تأكيد حسابك</h2>
+  <p class="note" id="vIntro">أكمل الخطوتين التاليتين: تأكيد رقم هاتفك عبر التليجرام، وتأكيد بريدك الإلكتروني. بمجرد اكتمالهما يُفتح حسابك تلقائيًا.</p>
+  <div class="vstep" id="vTg">
+    <div class="vh"><b>١) تأكيد رقم الهاتف</b><span class="vst" id="vTgSt">⏳ بانتظار التأكيد</span></div>
+    <p>اضغط الزر لفتح البوت، شارك رقم هاتفك الحقيقي (نفس الرقم المسجّل)، ثم اضغط «✅ تأكيد تسجيل الدخول».</p>
+    <a class="btn blue full" id="vTgBtn" target="_blank" rel="noopener">✈️ تفعيل / تأكيد الدخول عبر التليجرام (@elmaamal_app_bot)</a>
+    <button class="btn ghost full" id="vTgRe" type="button">إنشاء رابط جديد للتليجرام</button>
+  </div>
+  <div class="vstep" id="vEm">
+    <div class="vh"><b>٢) تأكيد البريد الإلكتروني</b><span class="vst" id="vEmSt">⏳ بانتظار التأكيد</span></div>
+    <p id="vEmTxt">أرسلنا رسالة إلى <b id="vMail" style="direction:ltr;unicode-bidi:embed"></b> — افتحها واضغط «✅ تأكيد تسجيل الدخول» (راجع البريد المزعج Spam أيضًا).</p>
+    <button class="btn ghost full" id="vEmRe" type="button">إعادة إرسال رسالة البريد</button>
+  </div>
+  <div class="err" id="vMsg" style="text-align:center"></div>
+  <button class="btn full" id="vNow" type="button">🔄 إعادة الفحص الآن</button>
+  <p class="vbot">⚠️ بوت التليجرام آلي ومخصص لتأكيد تسجيل الدخول وتفعيل الحسابات فقط، وغير مخصص لإرسال أو استقبال الرسائل.</p>
+</section>
+
 <!-- ========== 4) صفحة الصف ========== -->
 <header id="stTop" class="stbar hidden">
   <div class="sb-r">
@@ -1432,7 +1460,7 @@ const logoSVG=(txt,size)=>`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2
 
 
 /* ===================== العرض ===================== */
-function show(id){["landing","regScreen","waitScreen","classScreen","accScreen","resScreen"].forEach(s=>$(s).classList.toggle("hidden",s!==id));const st=["classScreen","accScreen","resScreen"].includes(id);$("brand").classList.toggle("hidden",st);$("stTop").classList.toggle("hidden",!st)}
+function show(id){["landing","regScreen","waitScreen","verifyScreen","classScreen","accScreen","resScreen"].forEach(s=>$(s).classList.toggle("hidden",s!==id));const st=["classScreen","accScreen","resScreen"].includes(id);$("brand").classList.toggle("hidden",st);$("stTop").classList.toggle("hidden",!st)}
 function route(){
   const s=store.get(K_SESS);
   if(s&&s.code&&DATA[s.grade]){if(s.dev){const pw=devPw();if(!pw){store.del(K_SESS);show("landing");return}ADMIN_PASS=pw;ROLE="dev"}openClass(s);verifySession(s)}else show("landing");
@@ -1444,6 +1472,13 @@ const K_SESS="lab_session";
 const fields=["f_name","f_phone","f_parent","f_mail","f_grade","f_pass","f_pass2"];
 const noApi="نظام حسابات الطلاب غير مفعّل بعد: اربط STUDENTS_API_URL أولًا.";
 const AREAS={minya:"المنيا",samalut:"سمالوط",online:"أونلاين"};
+/* التحقق الصارم من الصيغة (مطابق لما في Code.gs) */
+const EG_PHONE=/^01[0125]\d{8}$/;   /* 11 رقمًا: 010 / 011 / 012 / 015 */
+function fakePhone(p){const t=String(p).slice(3);
+  if(/^(\d)\1+$/.test(t)||/(\d)\1{5,}/.test(p))return true;                      /* 01000000000 أو تكرار 6 أرقام فأكثر */
+  if("0123456789".includes(t)||"9876543210".includes(t))return true;               /* تسلسل 12345678 */
+  return /^(\d\d)\1{3}$/.test(t)||/^(\d{4})\1$/.test(t)}                           /* 12121212 / 12341234 */
+function validMail(m){m=String(m||"").trim().toLowerCase();return m.length<=254&&/^[a-z0-9._%+\-]+@[a-z0-9\-]+(\.[a-z0-9\-]+)*\.[a-z]{2,}$/.test(m)&&!/\.\./.test(m)&&m.charAt(0)!=="."&&!m.includes(".@")}
 function getDeviceId(){
   try{let d=localStorage.getItem("lab_device_id");if(d&&/^[\w-]{16,64}$/.test(d))return d;
     let a;if(window.crypto&&crypto.randomUUID)a=crypto.randomUUID();
@@ -1475,9 +1510,9 @@ $("regForm").addEventListener("submit",async e=>{
     area=$("f_area").value,online=area==="online",listNo=online?"":toLatin($("f_list").value.trim());
   let ok=true;const chk=(id,bad,msg)=>{setErr(id,bad?msg:"");if(bad)ok=false};
   chk("f_name",name.split(" ").filter(Boolean).length<4,"يرجى كتابة اسم الطالب رباعيًا بالكامل.");
-  chk("f_phone",!/^\d{11}$/.test(phone),"رقم الهاتف يجب أن يكون 11 رقمًا");
-  chk("f_parent",!/^\d{11}$/.test(parent)?true:parent===phone,!/^\d{11}$/.test(parent)?"رقم ولي الأمر يجب أن يكون 11 رقمًا":"يجب أن يختلف عن رقم الطالب");
-  chk("f_mail",!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail),"اكتب بريدًا إلكترونيًا صحيحًا");
+  chk("f_phone",!EG_PHONE.test(phone)||fakePhone(phone),!EG_PHONE.test(phone)?"اكتب رقم هاتف مصري صحيحًا من 11 رقمًا (يبدأ بـ 010 أو 011 أو 012 أو 015)":"هذا رقم غير صالح، اكتب رقمك الحقيقي");
+  chk("f_parent",!EG_PHONE.test(parent)||fakePhone(parent)||parent===phone,!EG_PHONE.test(parent)?"اكتب رقم ولي أمر مصري صحيحًا من 11 رقمًا":fakePhone(parent)?"هذا رقم غير صالح، اكتب رقم ولي الأمر الحقيقي":"يجب أن يختلف عن رقم الطالب");
+  chk("f_mail",!validMail(mail),"اكتب بريدًا إلكترونيًا صحيحًا (مثال: name@gmail.com)");
   chk("f_grade",!grade,"اختر الصف الدراسي");
   chk("f_area",!area,"اختر المنطقة");
   chk("f_list",!!area&&!online&&!/^\d{1,5}$/.test(listNo),"اكتب رقمك في الكشف (أرقام فقط)");
@@ -1489,11 +1524,13 @@ $("regForm").addEventListener("submit",async e=>{
   const btn=$("regBtn");btn.disabled=true;
   const r=await api("register",{name,grade,phone,parent,email:mail,password:pass,area,listNo});
   btn.disabled=!$("f_agree").checked;
-  if(r.ok){store.set("lab_has_acct",1);fields.concat(["f_area","f_list"]).forEach(f=>$(f).value="");$("listWrap").classList.add("hidden");resetTerms();openWait({name,grade,phone,parent,mail,code:r.code,online});return}
+  if(r.ok){store.set("lab_has_acct",1);fields.concat(["f_area","f_list"]).forEach(f=>$(f).value="");$("listWrap").classList.add("hidden");resetTerms();const info={name,grade,phone,parent,mail,code:r.code,online};if(r.verifyKey)openVerify(Object.assign(info,{pollKey:r.verifyKey,tgLink:r.tgLink,emailSent:r.emailSent!==false,tg:false,email:false}));else openWait(info);return}
   if(r.error==="phone_exists"){setErr("f_phone","هذا الرقم مسجّل بالفعل");$("dupWa").href=waLink(`أريد إعادة تعيين كلمة المرور لحسابي. رقم الطالب: ${phone}`);$("dupBox").classList.remove("hidden")}
   else if(r.error==="list_exists")setErr("f_list","⚠️ رقم الكشف هذا مسجل لطالب آخر بالفعل، يرجى التأكد من رقمك في الكشف.");
   else if(r.error==="name_short")setErr("f_name","يرجى كتابة اسم الطالب رباعيًا بالكامل.");
   else if(r.error==="email_exists")setErr("f_mail","هذا البريد مسجّل بالفعل، سجّل الدخول من تبويب تسجيل الدخول");
+  else if(r.error==="bad_phone"||r.error==="fake_phone")setErr("f_phone","رقم الهاتف غير صالح، اكتب رقمك الحقيقي المكوّن من 11 رقمًا");
+  else if(r.error==="bad_email")setErr("f_mail","البريد الإلكتروني غير صالح");
   else setErr("f_pass2",r.error==="network"?"تعذّر الاتصال بالخادم، حاول مرة أخرى":"تعذّر إنشاء الحساب، راجع البيانات وحاول مجددًا");
 });
 function openWait(r){
@@ -1509,6 +1546,64 @@ function openWait(r){
   }
   show("waitScreen");
 }
+/* ===================== التحقق المزدوج (تليجرام + بريد) — استعلام تلقائي كل ثانيتين ===================== */
+let VF=null,VF_T=null,VF_BUSY=false,VF_END=0;
+const vMsg=(t,ok)=>{$("vMsg").textContent=t||"";$("vMsg").style.color=ok?"var(--ok,#4ade80)":""};
+function openVerify(o){VF=o;VF_END=Date.now()+30*60*1000;vMsg("");vRender();show("verifyScreen");vPoll(true)}
+function vRender(){
+  const o=VF||{};
+  $("vTgBtn").href=o.tgLink||("https://t.me/elmaamal_app_bot");
+  $("vTgBtn").classList.toggle("hidden",!!o.tg);$("vTgRe").classList.toggle("hidden",!!o.tg);
+  $("vTgSt").textContent=o.tg?"✅ تم تأكيد رقم الهاتف":o.tgRejected?"❌ تم إلغاء الطلب":"⏳ بانتظار التأكيد";
+  $("vEmRe").classList.toggle("hidden",!!o.email);
+  $("vEmSt").textContent=o.email?"✅ تم تأكيد البريد":o.emailRejected?"❌ تم إلغاء الطلب":"⏳ بانتظار التأكيد";
+  $("vMail").textContent=o.mail||"بريدك";
+  $("vEmTxt").classList.toggle("hidden",!!o.email);
+  if(!o.email&&o.emailSent===false)vMsg("تعذّر إرسال رسالة البريد، اضغط «إعادة إرسال رسالة البريد».");
+}
+function vPoll(first){
+  clearTimeout(VF_T);
+  if(!VF||$("verifyScreen").classList.contains("hidden"))return;
+  if(Date.now()>VF_END){vMsg("انتهت مهلة الانتظار التلقائي — اضغط «إعادة الفحص الآن» أو سجّل الدخول لاحقًا لمتابعة التأكيد.");return}
+  VF_T=setTimeout(vTick,first?700:2000);
+}
+async function vTick(){
+  if(!VF||VF_BUSY||$("verifyScreen").classList.contains("hidden"))return;
+  if(document.hidden){vPoll();return}
+  VF_BUSY=true;
+  try{
+    const r=await api("verifyStatus",{code:VF.code,pollKey:VF.pollKey,deviceId:getDeviceId()});
+    if(r&&r.ok){
+      VF.tg=!!r.tg;VF.email=!!r.email;VF.tgRejected=!!r.tgRejected;VF.emailRejected=!!r.emailRejected;vRender();
+      if(r.done){
+        const st=r.student;VF=null;
+        if(r.active&&st){saveSession(st);return}                       /* دخول فوري للمنصة */
+        if(st){openWait({name:st.name,grade:st.grade,phone:st.phone,parent:st.parent,mail:st.mail,code:st.code,online:st.area==="online"});return}
+      }
+    }else if(r){
+      const e=r.error;
+      if(e==="device_locked"){VF=null;authTab("login");show("regScreen");$("l_passErr").textContent=DEVICE_MSG;return}
+      if(e==="banned_screenshot"){VF=null;return}
+      if(e==="auth"){VF=null;authTab("login");show("regScreen");$("l_idErr").textContent="انتهت جلسة التحقق، سجّل الدخول لمتابعة تأكيد حسابك.";return}
+    }
+  }finally{VF_BUSY=false}
+  vPoll();
+}
+async function vResend(which){
+  if(!VF)return;const b=which==="tg"?$("vTgRe"):$("vEmRe");b.disabled=true;setTimeout(()=>{b.disabled=false},4000);
+  const r=await api("verifyResend",{code:VF.code,pollKey:VF.pollKey,which});
+  if(r&&r.ok){
+    if(r.tgLink)VF.tgLink=r.tgLink;
+    if(which==="tg")VF.tgRejected=false;else{VF.emailRejected=false;VF.emailSent=r.emailSent!==false}
+    VF_END=Date.now()+30*60*1000;vRender();
+    vMsg(which==="tg"?"تم إنشاء رابط جديد، اضغط زر التليجرام.":(r.emailSent===false?"تعذّر إرسال البريد الآن، حاول بعد قليل.":"تم إرسال الرسالة من جديد ✓"),which==="tg"||r.emailSent!==false);
+    vPoll(true);
+  }else vMsg(r&&r.error==="wait"?"انتظر نصف دقيقة قبل المحاولة مرة أخرى.":r&&r.error==="mail_quota"?"تعذّر الإرسال حاليًا (حد الإرسال اليومي)، تواصل مع المستر.":"تعذّر تنفيذ الطلب، حاول مرة أخرى.");
+}
+$("vTgRe").onclick=()=>vResend("tg");$("vEmRe").onclick=()=>vResend("email");
+$("vNow").onclick=()=>{if(VF){VF_END=Math.max(VF_END,Date.now()+30*60*1000);vMsg("");vPoll(true)}};
+$("backTopVerify").onclick=()=>{clearTimeout(VF_T);show("landing")};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&VF)vPoll(true)});
 $("copyBtn").onclick=async()=>{const ok=await copyTxt($("myCode").textContent);$("copyBtn").textContent=ok?"تم النسخ ✓":"انسخه يدويًا";setTimeout(()=>$("copyBtn").textContent="نسخ الكود",1800)};
 function saveSession(st){
   const s={name:st.name,phone:st.phone,parent:st.parent,mail:st.mail,grade:String(st.grade),code:st.code,dev:st.dev?1:0,avatar:safeImg(st.avatar)||safeImg(store.get(avK(st.code)))};
@@ -1526,6 +1621,7 @@ async function doLogin(){
     const r=await api("login",{id,password:pw,deviceId:getDeviceId()});
     if(r.ok){saveSession(r.student);return}
     if(r.error==="not_active"){$("l_passErr").textContent="حسابك بانتظار تفعيل المستر.";$("actWa").href=waLink(`أريد تفعيل حسابي في منصة المعمل. الاسم: ${r.name} — كود الطالب: ${r.code}`);$("actWa").classList.remove("hidden")}
+    else if(r.error==="not_verified")openVerify({name:r.name,code:r.code,pollKey:r.pollKey,tgLink:r.tgLink,tg:!!r.tg,email:!!r.email,mail:r.mailHint||"",emailSent:true,resume:true});
     else if(r.error==="device_locked")$("l_passErr").textContent=DEVICE_MSG;
     else if(r.error==="banned_screenshot"){$("l_passErr").textContent=BAN_MSG;$("actWa").href=waLink(`أريد فك حظر حسابي في منصة المعمل. الاسم: ${r.name||""} — كود الطالب: ${r.code||""}`);$("actWa").textContent="تواصل مع المستر لفك الحظر 📲";$("actWa").classList.remove("hidden")}
     else $("l_passErr").textContent=r.error==="network"?"تعذّر الاتصال بالخادم، حاول مرة أخرى":"بيانات الدخول غير صحيحة";
